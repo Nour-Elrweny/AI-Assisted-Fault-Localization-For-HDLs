@@ -1,0 +1,167 @@
+DEBUG: true
+start_time: 0
+end_time: 1000
+time_step: 10
+OUTPUT: cov_test
+REPORT: CoverageReport
+THREAD_NUM: 6
+origin_source_files:
+- accu.v
+testbench: new_testbench_enhanced.v
+testbench_read_only: testbench.v
+source_dir: ''
+project_dir: .
+project_name: accu
+overall_base_dir: overall_coverage_analysis
+buggy_versions:
+  accu_AssignN2B_201_73:
+  - mantra/accu_AssignN2B_201_73/accu_AssignN2B_201_73.v
+  accu_AssignN2B_85_31:
+  - mantra/accu_AssignN2B_85_31/accu_AssignN2B_85_31.v
+  accu_EdgeDelete_131_49:
+  - mantra/accu_EdgeDelete_131_49/accu_EdgeDelete_131_49.v
+  accu_EdgeDelete_177_65:
+  - mantra/accu_EdgeDelete_177_65/accu_EdgeDelete_177_65.v
+  accu_EdgeFlip_132_49:
+  - mantra/accu_EdgeFlip_132_49/accu_EdgeFlip_132_49.v
+  accu_EdgeFlip_134_49:
+  - mantra/accu_EdgeFlip_134_49/accu_EdgeFlip_134_49.v
+  accu_EdgeFlip_178_65:
+  - mantra/accu_EdgeFlip_178_65/accu_EdgeFlip_178_65.v
+  accu_EdgeFlip_180_65:
+  - mantra/accu_EdgeFlip_180_65/accu_EdgeFlip_180_65.v
+  accu_EdgeInsert_131_49:
+  - mantra/accu_EdgeInsert_131_49/accu_EdgeInsert_131_49.v
+  accu_EdgeInsert_177_65:
+  - mantra/accu_EdgeInsert_177_65/accu_EdgeInsert_177_65.v
+  accu_EdgeInsert_59_23:
+  - mantra/accu_EdgeInsert_59_23/accu_EdgeInsert_59_23.v
+  accu_ExprDelete_138_50:
+  - mantra/accu_ExprDelete_138_50/accu_ExprDelete_138_50.v
+  accu_ExprDelete_147_53:
+  - mantra/accu_ExprDelete_147_53/accu_ExprDelete_147_53.v
+  accu_ExprDelete_165_57:
+  - mantra/accu_ExprDelete_165_57/accu_ExprDelete_165_57.v
+  accu_ExprDelete_172_62:
+  - mantra/accu_ExprDelete_172_62/accu_ExprDelete_172_62.v
+  accu_ExprDelete_173_62:
+  - mantra/accu_ExprDelete_173_62/accu_ExprDelete_173_62.v
+  accu_ExprDelete_184_66:
+  - mantra/accu_ExprDelete_184_66/accu_ExprDelete_184_66.v
+  accu_ExprDelete_66_24:
+  - mantra/accu_ExprDelete_66_24/accu_ExprDelete_66_24.v
+  accu_ExprDelete_89_31:
+  - mantra/accu_ExprDelete_89_31/accu_ExprDelete_89_31.v
+  accu_ExprInsert_147_53:
+  - mantra/accu_ExprInsert_147_53/accu_ExprInsert_147_53.v
+  accu_ExprInsert_149_53:
+  - mantra/accu_ExprInsert_149_53/accu_ExprInsert_149_53.v
+  accu_ExprInsert_165_57:
+  - mantra/accu_ExprInsert_165_57/accu_ExprInsert_165_57.v
+  accu_ExprInsert_172_62:
+  - mantra/accu_ExprInsert_172_62/accu_ExprInsert_172_62.v
+  accu_ExprInsert_173_62:
+  - mantra/accu_ExprInsert_173_62/accu_ExprInsert_173_62.v
+  accu_ExprInsert_53_20:
+  - mantra/accu_ExprInsert_53_20/accu_ExprInsert_53_20.v
+  accu_ExprInsert_66_24:
+  - mantra/accu_ExprInsert_66_24/accu_ExprInsert_66_24.v
+  accu_ExprInsert_89_31:
+  - mantra/accu_ExprInsert_89_31/accu_ExprInsert_89_31.v
+  accu_NSubDelete_141_51:
+  - mantra/accu_NSubDelete_141_51/accu_NSubDelete_141_51.v
+  accu_NSubDelete_153_54:
+  - mantra/accu_NSubDelete_153_54/accu_NSubDelete_153_54.v
+  accu_NSubDelete_161_57:
+  - mantra/accu_NSubDelete_161_57/accu_NSubDelete_161_57.v
+  accu_NSubDelete_187_67:
+  - mantra/accu_NSubDelete_187_67/accu_NSubDelete_187_67.v
+  accu_NSubDelete_195_70:
+  - mantra/accu_NSubDelete_195_70/accu_NSubDelete_195_70.v
+  accu_NSubDelete_201_73:
+  - mantra/accu_NSubDelete_201_73/accu_NSubDelete_201_73.v
+  accu_NSubDelete_69_25:
+  - mantra/accu_NSubDelete_69_25/accu_NSubDelete_69_25.v
+  accu_NSubDelete_77_28:
+  - mantra/accu_NSubDelete_77_28/accu_NSubDelete_77_28.v
+  accu_NSubInsert_136_49:
+  - mantra/accu_NSubInsert_136_49/accu_NSubInsert_136_49.v
+  accu_NSubInsert_140_50:
+  - mantra/accu_NSubInsert_140_50/accu_NSubInsert_140_50.v
+  accu_NSubInsert_152_53:
+  - mantra/accu_NSubInsert_152_53/accu_NSubInsert_152_53.v
+  accu_NSubInsert_194_69:
+  - mantra/accu_NSubInsert_194_69/accu_NSubInsert_194_69.v
+  accu_NSubInsert_200_72:
+  - mantra/accu_NSubInsert_200_72/accu_NSubInsert_200_72.v
+  accu_NSubInsert_64_23:
+  - mantra/accu_NSubInsert_64_23/accu_NSubInsert_64_23.v
+  accu_NSubInsert_68_24:
+  - mantra/accu_NSubInsert_68_24/accu_NSubInsert_68_24.v
+  accu_NSubInsert_IF_108_40:
+  - mantra/accu_NSubInsert_IF_108_40/accu_NSubInsert_IF_108_40.v
+  accu_NSubInsert_IF_137_50:
+  - mantra/accu_NSubInsert_IF_137_50/accu_NSubInsert_IF_137_50.v
+  accu_NSubInsert_IF_65_24:
+  - mantra/accu_NSubInsert_IF_65_24/accu_NSubInsert_IF_65_24.v
+  accu_NSubInsert_IF_74_27:
+  - mantra/accu_NSubInsert_IF_74_27/accu_NSubInsert_IF_74_27.v
+  accu_NSubMove_137_50:
+  - mantra/accu_NSubMove_137_50/accu_NSubMove_137_50.v
+  accu_NSubMove_146_53:
+  - mantra/accu_NSubMove_146_53/accu_NSubMove_146_53.v
+  accu_NSubMove_183_66:
+  - mantra/accu_NSubMove_183_66/accu_NSubMove_183_66.v
+  accu_NSubMove_192_69:
+  - mantra/accu_NSubMove_192_69/accu_NSubMove_192_69.v
+  accu_NSubMove_65_24:
+  - mantra/accu_NSubMove_65_24/accu_NSubMove_65_24.v
+  accu_NSubMove_74_27:
+  - mantra/accu_NSubMove_74_27/accu_NSubMove_74_27.v
+  accu_NSubMove_82_30:
+  - mantra/accu_NSubMove_82_30/accu_NSubMove_82_30.v
+  accu_NSubUpdate_115_41:
+  - mantra/accu_NSubUpdate_115_41/accu_NSubUpdate_115_41.v
+  accu_NSubUpdate_123_44:
+  - mantra/accu_NSubUpdate_123_44/accu_NSubUpdate_123_44.v
+  accu_NSubUpdate_141_51:
+  - mantra/accu_NSubUpdate_141_51/accu_NSubUpdate_141_51.v
+  accu_NSubUpdate_153_54:
+  - mantra/accu_NSubUpdate_153_54/accu_NSubUpdate_153_54.v
+  accu_NSubUpdate_161_57:
+  - mantra/accu_NSubUpdate_161_57/accu_NSubUpdate_161_57.v
+  accu_NSubUpdate_187_67:
+  - mantra/accu_NSubUpdate_187_67/accu_NSubUpdate_187_67.v
+  accu_NSubUpdate_195_70:
+  - mantra/accu_NSubUpdate_195_70/accu_NSubUpdate_195_70.v
+  accu_NSubUpdate_69_25:
+  - mantra/accu_NSubUpdate_69_25/accu_NSubUpdate_69_25.v
+  accu_NSubUpdate_77_28:
+  - mantra/accu_NSubUpdate_77_28/accu_NSubUpdate_77_28.v
+  accu_NSubUpdate_85_31:
+  - mantra/accu_NSubUpdate_85_31/accu_NSubUpdate_85_31.v
+  accu_PointerInsert_155_54:
+  - mantra/accu_PointerInsert_155_54/accu_PointerInsert_155_54.v
+  accu_PointerInsert_163_57:
+  - mantra/accu_PointerInsert_163_57/accu_PointerInsert_163_57.v
+  accu_PointerInsert_166_57:
+  - mantra/accu_PointerInsert_166_57/accu_PointerInsert_166_57.v
+  accu_ExprUpdate_172_62:
+  - mantra/accu_ExprUpdate_172_62/accu_ExprUpdate_172_62.v
+  accu_ExprUpdate_173_62:
+  - mantra/accu_ExprUpdate_173_62/accu_ExprUpdate_173_62.v
+  accu_ExprUpdate_53_20:
+  - mantra/accu_ExprUpdate_53_20/accu_ExprUpdate_53_20.v
+  accu_ExprUpdate_55_20:
+  - mantra/accu_ExprUpdate_55_20/accu_ExprUpdate_55_20.v
+  accu_ExprUpdate_89_31:
+  - mantra/accu_ExprUpdate_89_31/accu_ExprUpdate_89_31.v
+output_filename: output.txt
+got_df_matrix_errors: null
+versions_got_exam_result: null
+origin_origin_build_directory: null
+origin_origin_project_dir: null
+origin_version_name: v0_origin
+origin_base_dir: overall_coverage_analysis/v0_origin
+origin_build_directory: overall_coverage_analysis/v0_origin/build
+mantra_base_dir: overall_coverage_analysis/v0_origin/mantra
