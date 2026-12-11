@@ -1,0 +1,133 @@
+DEBUG: true
+start_time: 0
+end_time: 1000
+time_step: 10
+OUTPUT: cov_test
+REPORT: CoverageReport
+THREAD_NUM: 6
+origin_source_files:
+- width_8to16.v
+testbench: new_testbench_enhanced.v
+testbench_read_only: testbench.v
+source_dir: ''
+project_dir: .
+project_name: width_8to16
+overall_base_dir: overall_coverage_analysis
+buggy_versions:
+  width_8to16_AssignN2B_77_25:
+  - mantra/width_8to16_AssignN2B_77_25/width_8to16_AssignN2B_77_25.v
+  width_8to16_EdgeDelete_113_37:
+  - mantra/width_8to16_EdgeDelete_113_37/width_8to16_EdgeDelete_113_37.v
+  width_8to16_EdgeDelete_36_14:
+  - mantra/width_8to16_EdgeDelete_36_14/width_8to16_EdgeDelete_36_14.v
+  width_8to16_EdgeDelete_84_28:
+  - mantra/width_8to16_EdgeDelete_84_28/width_8to16_EdgeDelete_84_28.v
+  width_8to16_EdgeFlip_114_37:
+  - mantra/width_8to16_EdgeFlip_114_37/width_8to16_EdgeFlip_114_37.v
+  width_8to16_EdgeFlip_116_37:
+  - mantra/width_8to16_EdgeFlip_116_37/width_8to16_EdgeFlip_116_37.v
+  width_8to16_EdgeFlip_62_21:
+  - mantra/width_8to16_EdgeFlip_62_21/width_8to16_EdgeFlip_62_21.v
+  width_8to16_EdgeFlip_64_21:
+  - mantra/width_8to16_EdgeFlip_64_21/width_8to16_EdgeFlip_64_21.v
+  width_8to16_EdgeFlip_85_28:
+  - mantra/width_8to16_EdgeFlip_85_28/width_8to16_EdgeFlip_85_28.v
+  width_8to16_EdgeInsert_113_37:
+  - mantra/width_8to16_EdgeInsert_113_37/width_8to16_EdgeInsert_113_37.v
+  width_8to16_ExprDelete_120_38:
+  - mantra/width_8to16_ExprDelete_120_38/width_8to16_ExprDelete_120_38.v
+  width_8to16_ExprDelete_128_40:
+  - mantra/width_8to16_ExprDelete_128_40/width_8to16_ExprDelete_128_40.v
+  width_8to16_ExprDelete_43_15:
+  - mantra/width_8to16_ExprDelete_43_15/width_8to16_ExprDelete_43_15.v
+  width_8to16_ExprDelete_53_17:
+  - mantra/width_8to16_ExprDelete_53_17/width_8to16_ExprDelete_53_17.v
+  width_8to16_ExprDelete_68_22:
+  - mantra/width_8to16_ExprDelete_68_22/width_8to16_ExprDelete_68_22.v
+  width_8to16_ExprDelete_81_25:
+  - mantra/width_8to16_ExprDelete_81_25/width_8to16_ExprDelete_81_25.v
+  width_8to16_ExprDelete_91_29:
+  - mantra/width_8to16_ExprDelete_91_29/width_8to16_ExprDelete_91_29.v
+  width_8to16_ExprDelete_99_31:
+  - mantra/width_8to16_ExprDelete_99_31/width_8to16_ExprDelete_99_31.v
+  width_8to16_ExprInsert_120_38:
+  - mantra/width_8to16_ExprInsert_120_38/width_8to16_ExprInsert_120_38.v
+  width_8to16_ExprInsert_128_40:
+  - mantra/width_8to16_ExprInsert_128_40/width_8to16_ExprInsert_128_40.v
+  width_8to16_ExprInsert_68_22:
+  - mantra/width_8to16_ExprInsert_68_22/width_8to16_ExprInsert_68_22.v
+  width_8to16_ExprInsert_81_25:
+  - mantra/width_8to16_ExprInsert_81_25/width_8to16_ExprInsert_81_25.v
+  width_8to16_ExprInsert_99_31:
+  - mantra/width_8to16_ExprInsert_99_31/width_8to16_ExprInsert_99_31.v
+  width_8to16_NSubDelete_102_32:
+  - mantra/width_8to16_NSubDelete_102_32/width_8to16_NSubDelete_102_32.v
+  width_8to16_NSubDelete_122_39:
+  - mantra/width_8to16_NSubDelete_122_39/width_8to16_NSubDelete_122_39.v
+  width_8to16_NSubDelete_131_41:
+  - mantra/width_8to16_NSubDelete_131_41/width_8to16_NSubDelete_131_41.v
+  width_8to16_NSubDelete_55_18:
+  - mantra/width_8to16_NSubDelete_55_18/width_8to16_NSubDelete_55_18.v
+  width_8to16_NSubDelete_70_23:
+  - mantra/width_8to16_NSubDelete_70_23/width_8to16_NSubDelete_70_23.v
+  width_8to16_NSubDelete_77_25:
+  - mantra/width_8to16_NSubDelete_77_25/width_8to16_NSubDelete_77_25.v
+  width_8to16_NSubDelete_93_30:
+  - mantra/width_8to16_NSubDelete_93_30/width_8to16_NSubDelete_93_30.v
+  width_8to16_NSubInsert_118_37:
+  - mantra/width_8to16_NSubInsert_118_37/width_8to16_NSubInsert_118_37.v
+  width_8to16_NSubInsert_66_21:
+  - mantra/width_8to16_NSubInsert_66_21/width_8to16_NSubInsert_66_21.v
+  width_8to16_NSubInsert_89_28:
+  - mantra/width_8to16_NSubInsert_89_28/width_8to16_NSubInsert_89_28.v
+  width_8to16_NSubInsert_IF_119_38:
+  - mantra/width_8to16_NSubInsert_IF_119_38/width_8to16_NSubInsert_IF_119_38.v
+  width_8to16_NSubInsert_IF_67_22:
+  - mantra/width_8to16_NSubInsert_IF_67_22/width_8to16_NSubInsert_IF_67_22.v
+  width_8to16_NSubInsert_IF_90_29:
+  - mantra/width_8to16_NSubInsert_IF_90_29/width_8to16_NSubInsert_IF_90_29.v
+  width_8to16_NSubMove_119_38:
+  - mantra/width_8to16_NSubMove_119_38/width_8to16_NSubMove_119_38.v
+  width_8to16_NSubMove_127_40:
+  - mantra/width_8to16_NSubMove_127_40/width_8to16_NSubMove_127_40.v
+  width_8to16_NSubMove_42_15:
+  - mantra/width_8to16_NSubMove_42_15/width_8to16_NSubMove_42_15.v
+  width_8to16_NSubMove_67_22:
+  - mantra/width_8to16_NSubMove_67_22/width_8to16_NSubMove_67_22.v
+  width_8to16_NSubMove_75_24:
+  - mantra/width_8to16_NSubMove_75_24/width_8to16_NSubMove_75_24.v
+  width_8to16_NSubMove_90_29:
+  - mantra/width_8to16_NSubMove_90_29/width_8to16_NSubMove_90_29.v
+  width_8to16_NSubMove_98_31:
+  - mantra/width_8to16_NSubMove_98_31/width_8to16_NSubMove_98_31.v
+  width_8to16_NSubUpdate_102_32:
+  - mantra/width_8to16_NSubUpdate_102_32/width_8to16_NSubUpdate_102_32.v
+  width_8to16_NSubUpdate_107_34:
+  - mantra/width_8to16_NSubUpdate_107_34/width_8to16_NSubUpdate_107_34.v
+  width_8to16_NSubUpdate_131_41:
+  - mantra/width_8to16_NSubUpdate_131_41/width_8to16_NSubUpdate_131_41.v
+  width_8to16_NSubUpdate_55_18:
+  - mantra/width_8to16_NSubUpdate_55_18/width_8to16_NSubUpdate_55_18.v
+  width_8to16_NSubUpdate_70_23:
+  - mantra/width_8to16_NSubUpdate_70_23/width_8to16_NSubUpdate_70_23.v
+  width_8to16_NSubUpdate_77_25:
+  - mantra/width_8to16_NSubUpdate_77_25/width_8to16_NSubUpdate_77_25.v
+  width_8to16_PointerInsert_124_39:
+  - mantra/width_8to16_PointerInsert_124_39/width_8to16_PointerInsert_124_39.v
+  width_8to16_ExprUpdate_51_17:
+  - mantra/width_8to16_ExprUpdate_51_17/width_8to16_ExprUpdate_51_17.v
+  width_8to16_ExprUpdate_53_17:
+  - mantra/width_8to16_ExprUpdate_53_17/width_8to16_ExprUpdate_53_17.v
+  width_8to16_ExprUpdate_91_29:
+  - mantra/width_8to16_ExprUpdate_91_29/width_8to16_ExprUpdate_91_29.v
+  width_8to16_ExprUpdate_99_31:
+  - mantra/width_8to16_ExprUpdate_99_31/width_8to16_ExprUpdate_99_31.v
+output_filename: output.txt
+got_df_matrix_errors: null
+versions_got_exam_result: null
+origin_origin_build_directory: null
+origin_origin_project_dir: null
+origin_version_name: v0_origin
+origin_base_dir: overall_coverage_analysis/v0_origin
+origin_build_directory: overall_coverage_analysis/v0_origin/build
+mantra_base_dir: overall_coverage_analysis/v0_origin/mantra

@@ -1,0 +1,111 @@
+DEBUG: true
+start_time: 0
+end_time: 1000
+time_step: 10
+OUTPUT: cov_test
+REPORT: CoverageReport
+THREAD_NUM: 6
+origin_source_files:
+- pulse_detect.v
+testbench: new_testbench_enhanced.v
+testbench_read_only: testbench.v
+source_dir: ''
+project_dir: .
+project_name: pulse_detect
+overall_base_dir: overall_coverage_analysis
+buggy_versions:
+  pulse_detect_EdgeFlip_41_17:
+  - mantra/pulse_detect_EdgeFlip_41_17/pulse_detect_EdgeFlip_41_17.v
+  pulse_detect_ExprDelete_120_48:
+  - mantra/pulse_detect_ExprDelete_120_48/pulse_detect_ExprDelete_120_48.v
+  pulse_detect_ExprDelete_146_70:
+  - mantra/pulse_detect_ExprDelete_146_70/pulse_detect_ExprDelete_146_70.v
+  pulse_detect_ExprDelete_147_70:
+  - mantra/pulse_detect_ExprDelete_147_70/pulse_detect_ExprDelete_147_70.v
+  pulse_detect_ExprDelete_150_70:
+  - mantra/pulse_detect_ExprDelete_150_70/pulse_detect_ExprDelete_150_70.v
+  pulse_detect_ExprDelete_47_18:
+  - mantra/pulse_detect_ExprDelete_47_18/pulse_detect_ExprDelete_47_18.v
+  pulse_detect_ExprDelete_69_27:
+  - mantra/pulse_detect_ExprDelete_69_27/pulse_detect_ExprDelete_69_27.v
+  pulse_detect_ExprDelete_86_34:
+  - mantra/pulse_detect_ExprDelete_86_34/pulse_detect_ExprDelete_86_34.v
+  pulse_detect_ExprInsert_120_48:
+  - mantra/pulse_detect_ExprInsert_120_48/pulse_detect_ExprInsert_120_48.v
+  pulse_detect_ExprInsert_146_70:
+  - mantra/pulse_detect_ExprInsert_146_70/pulse_detect_ExprInsert_146_70.v
+  pulse_detect_ExprInsert_47_18:
+  - mantra/pulse_detect_ExprInsert_47_18/pulse_detect_ExprInsert_47_18.v
+  pulse_detect_ExprInsert_86_34:
+  - mantra/pulse_detect_ExprInsert_86_34/pulse_detect_ExprInsert_86_34.v
+  pulse_detect_NSubDelete_49_19:
+  - mantra/pulse_detect_NSubDelete_49_19/pulse_detect_NSubDelete_49_19.v
+  pulse_detect_NSubDelete_54_21:
+  - mantra/pulse_detect_NSubDelete_54_21/pulse_detect_NSubDelete_54_21.v
+  pulse_detect_NSubInsert_101_40:
+  - mantra/pulse_detect_NSubInsert_101_40/pulse_detect_NSubInsert_101_40.v
+  pulse_detect_NSubInsert_118_47:
+  - mantra/pulse_detect_NSubInsert_118_47/pulse_detect_NSubInsert_118_47.v
+  pulse_detect_NSubInsert_136_67:
+  - mantra/pulse_detect_NSubInsert_136_67/pulse_detect_NSubInsert_136_67.v
+  pulse_detect_NSubInsert_62_24:
+  - mantra/pulse_detect_NSubInsert_62_24/pulse_detect_NSubInsert_62_24.v
+  pulse_detect_NSubInsert_84_33:
+  - mantra/pulse_detect_NSubInsert_84_33/pulse_detect_NSubInsert_84_33.v
+  pulse_detect_NSubInsert_Case_82_33:
+  - mantra/pulse_detect_NSubInsert_Case_82_33/pulse_detect_NSubInsert_Case_82_33.v
+  pulse_detect_NSubInsert_Case_99_40:
+  - mantra/pulse_detect_NSubInsert_Case_99_40/pulse_detect_NSubInsert_Case_99_40.v
+  pulse_detect_NSubInsert_IF_102_41:
+  - mantra/pulse_detect_NSubInsert_IF_102_41/pulse_detect_NSubInsert_IF_102_41.v
+  pulse_detect_NSubInsert_IF_119_48:
+  - mantra/pulse_detect_NSubInsert_IF_119_48/pulse_detect_NSubInsert_IF_119_48.v
+  pulse_detect_NSubInsert_IF_145_70:
+  - mantra/pulse_detect_NSubInsert_IF_145_70/pulse_detect_NSubInsert_IF_145_70.v
+  pulse_detect_NSubInsert_IF_85_34:
+  - mantra/pulse_detect_NSubInsert_IF_85_34/pulse_detect_NSubInsert_IF_85_34.v
+  pulse_detect_NSubMove_119_48:
+  - mantra/pulse_detect_NSubMove_119_48/pulse_detect_NSubMove_119_48.v
+  pulse_detect_NSubMove_145_70:
+  - mantra/pulse_detect_NSubMove_145_70/pulse_detect_NSubMove_145_70.v
+  pulse_detect_NSubMove_46_18:
+  - mantra/pulse_detect_NSubMove_46_18/pulse_detect_NSubMove_46_18.v
+  pulse_detect_NSubMove_68_27:
+  - mantra/pulse_detect_NSubMove_68_27/pulse_detect_NSubMove_68_27.v
+  pulse_detect_NSubMove_85_34:
+  - mantra/pulse_detect_NSubMove_85_34/pulse_detect_NSubMove_85_34.v
+  pulse_detect_NSubUpdate_49_19:
+  - mantra/pulse_detect_NSubUpdate_49_19/pulse_detect_NSubUpdate_49_19.v
+  pulse_detect_PointerInsert_108_42:
+  - mantra/pulse_detect_PointerInsert_108_42/pulse_detect_PointerInsert_108_42.v
+  pulse_detect_PointerInsert_125_49:
+  - mantra/pulse_detect_PointerInsert_125_49/pulse_detect_PointerInsert_125_49.v
+  pulse_detect_PointerInsert_149_70:
+  - mantra/pulse_detect_PointerInsert_149_70/pulse_detect_PointerInsert_149_70.v
+  pulse_detect_PointerInsert_56_21:
+  - mantra/pulse_detect_PointerInsert_56_21/pulse_detect_PointerInsert_56_21.v
+  pulse_detect_PointerInsert_74_28:
+  - mantra/pulse_detect_PointerInsert_74_28/pulse_detect_PointerInsert_74_28.v
+  pulse_detect_PointerInsert_98_37:
+  - mantra/pulse_detect_PointerInsert_98_37/pulse_detect_PointerInsert_98_37.v
+  pulse_detect_ExprUpdate_103_41:
+  - mantra/pulse_detect_ExprUpdate_103_41/pulse_detect_ExprUpdate_103_41.v
+  pulse_detect_ExprUpdate_120_48:
+  - mantra/pulse_detect_ExprUpdate_120_48/pulse_detect_ExprUpdate_120_48.v
+  pulse_detect_ExprUpdate_147_70:
+  - mantra/pulse_detect_ExprUpdate_147_70/pulse_detect_ExprUpdate_147_70.v
+  pulse_detect_ExprUpdate_150_70:
+  - mantra/pulse_detect_ExprUpdate_150_70/pulse_detect_ExprUpdate_150_70.v
+  pulse_detect_ExprUpdate_69_27:
+  - mantra/pulse_detect_ExprUpdate_69_27/pulse_detect_ExprUpdate_69_27.v
+  pulse_detect_ExprUpdate_86_34:
+  - mantra/pulse_detect_ExprUpdate_86_34/pulse_detect_ExprUpdate_86_34.v
+output_filename: output.txt
+got_df_matrix_errors: null
+versions_got_exam_result: null
+origin_origin_build_directory: null
+origin_origin_project_dir: null
+origin_version_name: v0_origin
+origin_base_dir: overall_coverage_analysis/v0_origin
+origin_build_directory: overall_coverage_analysis/v0_origin/build
+mantra_base_dir: overall_coverage_analysis/v0_origin/mantra

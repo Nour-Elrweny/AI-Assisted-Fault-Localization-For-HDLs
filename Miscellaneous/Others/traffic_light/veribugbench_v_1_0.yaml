@@ -1,0 +1,199 @@
+DEBUG: true
+start_time: 0
+end_time: 1000
+time_step: 10
+OUTPUT: cov_test
+REPORT: CoverageReport
+THREAD_NUM: 6
+origin_source_files:
+- traffic_light.v
+testbench: new_testbench_enhanced.v
+testbench_read_only: testbench.v
+source_dir: ''
+project_dir: .
+project_name: traffic_light
+overall_base_dir: overall_coverage_analysis
+buggy_versions:
+  traffic_light_AssignN2B_115_42:
+  - mantra/traffic_light_AssignN2B_115_42/traffic_light_AssignN2B_115_42.v
+  traffic_light_EdgeDelete_209_73:
+  - mantra/traffic_light_EdgeDelete_209_73/traffic_light_EdgeDelete_209_73.v
+  traffic_light_EdgeDelete_278_87:
+  - mantra/traffic_light_EdgeDelete_278_87/traffic_light_EdgeDelete_278_87.v
+  traffic_light_EdgeDelete_57_23:
+  - mantra/traffic_light_EdgeDelete_57_23/traffic_light_EdgeDelete_57_23.v
+  traffic_light_EdgeFlip_210_73:
+  - mantra/traffic_light_EdgeFlip_210_73/traffic_light_EdgeFlip_210_73.v
+  traffic_light_EdgeFlip_212_73:
+  - mantra/traffic_light_EdgeFlip_212_73/traffic_light_EdgeFlip_212_73.v
+  traffic_light_EdgeFlip_279_87:
+  - mantra/traffic_light_EdgeFlip_279_87/traffic_light_EdgeFlip_279_87.v
+  traffic_light_EdgeFlip_281_87:
+  - mantra/traffic_light_EdgeFlip_281_87/traffic_light_EdgeFlip_281_87.v
+  traffic_light_EdgeFlip_58_23:
+  - mantra/traffic_light_EdgeFlip_58_23/traffic_light_EdgeFlip_58_23.v
+  traffic_light_EdgeInsert_209_73:
+  - mantra/traffic_light_EdgeInsert_209_73/traffic_light_EdgeInsert_209_73.v
+  traffic_light_EdgeInsert_57_23:
+  - mantra/traffic_light_EdgeInsert_57_23/traffic_light_EdgeInsert_57_23.v
+  traffic_light_ExprDelete_195_65:
+  - mantra/traffic_light_ExprDelete_195_65/traffic_light_ExprDelete_195_65.v
+  traffic_light_ExprDelete_215_74:
+  - mantra/traffic_light_ExprDelete_215_74/traffic_light_ExprDelete_215_74.v
+  traffic_light_ExprDelete_223_76:
+  - mantra/traffic_light_ExprDelete_223_76/traffic_light_ExprDelete_223_76.v
+  traffic_light_ExprDelete_224_76:
+  - mantra/traffic_light_ExprDelete_224_76/traffic_light_ExprDelete_224_76.v
+  traffic_light_ExprDelete_236_78:
+  - mantra/traffic_light_ExprDelete_236_78/traffic_light_ExprDelete_236_78.v
+  traffic_light_ExprDelete_237_78:
+  - mantra/traffic_light_ExprDelete_237_78/traffic_light_ExprDelete_237_78.v
+  traffic_light_ExprDelete_246_80:
+  - mantra/traffic_light_ExprDelete_246_80/traffic_light_ExprDelete_246_80.v
+  traffic_light_ExprDelete_247_80:
+  - mantra/traffic_light_ExprDelete_247_80/traffic_light_ExprDelete_247_80.v
+  traffic_light_ExprDelete_257_82:
+  - mantra/traffic_light_ExprDelete_257_82/traffic_light_ExprDelete_257_82.v
+  traffic_light_ExprDelete_269_84:
+  - mantra/traffic_light_ExprDelete_269_84/traffic_light_ExprDelete_269_84.v
+  traffic_light_ExprDelete_284_88:
+  - mantra/traffic_light_ExprDelete_284_88/traffic_light_ExprDelete_284_88.v
+  traffic_light_ExprDelete_64_25:
+  - mantra/traffic_light_ExprDelete_64_25/traffic_light_ExprDelete_64_25.v
+  traffic_light_ExprInsert_163_55:
+  - mantra/traffic_light_ExprInsert_163_55/traffic_light_ExprInsert_163_55.v
+  traffic_light_ExprInsert_195_65:
+  - mantra/traffic_light_ExprInsert_195_65/traffic_light_ExprInsert_195_65.v
+  traffic_light_ExprInsert_223_76:
+  - mantra/traffic_light_ExprInsert_223_76/traffic_light_ExprInsert_223_76.v
+  traffic_light_ExprInsert_224_76:
+  - mantra/traffic_light_ExprInsert_224_76/traffic_light_ExprInsert_224_76.v
+  traffic_light_ExprInsert_227_76:
+  - mantra/traffic_light_ExprInsert_227_76/traffic_light_ExprInsert_227_76.v
+  traffic_light_ExprInsert_269_84:
+  - mantra/traffic_light_ExprInsert_269_84/traffic_light_ExprInsert_269_84.v
+  traffic_light_ExprInsert_284_88:
+  - mantra/traffic_light_ExprInsert_284_88/traffic_light_ExprInsert_284_88.v
+  traffic_light_ExprInsert_64_25:
+  - mantra/traffic_light_ExprInsert_64_25/traffic_light_ExprInsert_64_25.v
+  traffic_light_IOFlip2_12_8:
+  - mantra/traffic_light_IOFlip2_12_8/traffic_light_IOFlip2_12_8.v
+  traffic_light_NSubDelete_152_53:
+  - mantra/traffic_light_NSubDelete_152_53/traffic_light_NSubDelete_152_53.v
+  traffic_light_NSubDelete_157_54:
+  - mantra/traffic_light_NSubDelete_157_54/traffic_light_NSubDelete_157_54.v
+  traffic_light_NSubDelete_166_56:
+  - mantra/traffic_light_NSubDelete_166_56/traffic_light_NSubDelete_166_56.v
+  traffic_light_NSubDelete_198_66:
+  - mantra/traffic_light_NSubDelete_198_66/traffic_light_NSubDelete_198_66.v
+  traffic_light_NSubDelete_250_81:
+  - mantra/traffic_light_NSubDelete_250_81/traffic_light_NSubDelete_250_81.v
+  traffic_light_NSubDelete_265_84:
+  - mantra/traffic_light_NSubDelete_265_84/traffic_light_NSubDelete_265_84.v
+  traffic_light_NSubDelete_292_91:
+  - mantra/traffic_light_NSubDelete_292_91/traffic_light_NSubDelete_292_91.v
+  traffic_light_NSubDelete_308_97:
+  - mantra/traffic_light_NSubDelete_308_97/traffic_light_NSubDelete_308_97.v
+  traffic_light_NSubDelete_67_27:
+  - mantra/traffic_light_NSubDelete_67_27/traffic_light_NSubDelete_67_27.v
+  traffic_light_NSubDelete_72_28:
+  - mantra/traffic_light_NSubDelete_72_28/traffic_light_NSubDelete_72_28.v
+  traffic_light_NSubDelete_77_29:
+  - mantra/traffic_light_NSubDelete_77_29/traffic_light_NSubDelete_77_29.v
+  traffic_light_NSubDelete_82_30:
+  - mantra/traffic_light_NSubDelete_82_30/traffic_light_NSubDelete_82_30.v
+  traffic_light_NSubInsert_146_51:
+  - mantra/traffic_light_NSubInsert_146_51/traffic_light_NSubInsert_146_51.v
+  traffic_light_NSubInsert_91_34:
+  - mantra/traffic_light_NSubInsert_91_34/traffic_light_NSubInsert_91_34.v
+  traffic_light_NSubInsert_IF_130_45:
+  - mantra/traffic_light_NSubInsert_IF_130_45/traffic_light_NSubInsert_IF_130_45.v
+  traffic_light_NSubInsert_IF_162_55:
+  - mantra/traffic_light_NSubInsert_IF_162_55/traffic_light_NSubInsert_IF_162_55.v
+  traffic_light_NSubInsert_IF_214_74:
+  - mantra/traffic_light_NSubInsert_IF_214_74/traffic_light_NSubInsert_IF_214_74.v
+  traffic_light_NSubInsert_IF_222_76:
+  - mantra/traffic_light_NSubInsert_IF_222_76/traffic_light_NSubInsert_IF_222_76.v
+  traffic_light_NSubInsert_IF_245_80:
+  - mantra/traffic_light_NSubInsert_IF_245_80/traffic_light_NSubInsert_IF_245_80.v
+  traffic_light_NSubInsert_IF_283_88:
+  - mantra/traffic_light_NSubInsert_IF_283_88/traffic_light_NSubInsert_IF_283_88.v
+  traffic_light_NSubInsert_IF_63_25:
+  - mantra/traffic_light_NSubInsert_IF_63_25/traffic_light_NSubInsert_IF_63_25.v
+  traffic_light_NSubMove_130_45:
+  - mantra/traffic_light_NSubMove_130_45/traffic_light_NSubMove_130_45.v
+  traffic_light_NSubMove_162_55:
+  - mantra/traffic_light_NSubMove_162_55/traffic_light_NSubMove_162_55.v
+  traffic_light_NSubMove_194_65:
+  - mantra/traffic_light_NSubMove_194_65/traffic_light_NSubMove_194_65.v
+  traffic_light_NSubMove_214_74:
+  - mantra/traffic_light_NSubMove_214_74/traffic_light_NSubMove_214_74.v
+  traffic_light_NSubMove_222_76:
+  - mantra/traffic_light_NSubMove_222_76/traffic_light_NSubMove_222_76.v
+  traffic_light_NSubMove_235_78:
+  - mantra/traffic_light_NSubMove_235_78/traffic_light_NSubMove_235_78.v
+  traffic_light_NSubMove_245_80:
+  - mantra/traffic_light_NSubMove_245_80/traffic_light_NSubMove_245_80.v
+  traffic_light_NSubMove_255_82:
+  - mantra/traffic_light_NSubMove_255_82/traffic_light_NSubMove_255_82.v
+  traffic_light_NSubMove_283_88:
+  - mantra/traffic_light_NSubMove_283_88/traffic_light_NSubMove_283_88.v
+  traffic_light_NSubMove_63_25:
+  - mantra/traffic_light_NSubMove_63_25/traffic_light_NSubMove_63_25.v
+  traffic_light_NSubUpdate_179_62:
+  - mantra/traffic_light_NSubUpdate_179_62/traffic_light_NSubUpdate_179_62.v
+  traffic_light_NSubUpdate_184_63:
+  - mantra/traffic_light_NSubUpdate_184_63/traffic_light_NSubUpdate_184_63.v
+  traffic_light_NSubUpdate_217_75:
+  - mantra/traffic_light_NSubUpdate_217_75/traffic_light_NSubUpdate_217_75.v
+  traffic_light_NSubUpdate_240_79:
+  - mantra/traffic_light_NSubUpdate_240_79/traffic_light_NSubUpdate_240_79.v
+  traffic_light_NSubUpdate_250_81:
+  - mantra/traffic_light_NSubUpdate_250_81/traffic_light_NSubUpdate_250_81.v
+  traffic_light_NSubUpdate_260_83:
+  - mantra/traffic_light_NSubUpdate_260_83/traffic_light_NSubUpdate_260_83.v
+  traffic_light_NSubUpdate_265_84:
+  - mantra/traffic_light_NSubUpdate_265_84/traffic_light_NSubUpdate_265_84.v
+  traffic_light_NSubUpdate_287_90:
+  - mantra/traffic_light_NSubUpdate_287_90/traffic_light_NSubUpdate_287_90.v
+  traffic_light_NSubUpdate_313_98:
+  - mantra/traffic_light_NSubUpdate_313_98/traffic_light_NSubUpdate_313_98.v
+  traffic_light_NSubUpdate_77_29:
+  - mantra/traffic_light_NSubUpdate_77_29/traffic_light_NSubUpdate_77_29.v
+  traffic_light_PointerInsert_164_55:
+  - mantra/traffic_light_PointerInsert_164_55/traffic_light_PointerInsert_164_55.v
+  traffic_light_PointerInsert_196_65:
+  - mantra/traffic_light_PointerInsert_196_65/traffic_light_PointerInsert_196_65.v
+  traffic_light_PointerInsert_200_66:
+  - mantra/traffic_light_PointerInsert_200_66/traffic_light_PointerInsert_200_66.v
+  traffic_light_PointerInsert_202_66:
+  - mantra/traffic_light_PointerInsert_202_66/traffic_light_PointerInsert_202_66.v
+  traffic_light_PointerInsert_228_76:
+  - mantra/traffic_light_PointerInsert_228_76/traffic_light_PointerInsert_228_76.v
+  traffic_light_PointerInsert_242_79:
+  - mantra/traffic_light_PointerInsert_242_79/traffic_light_PointerInsert_242_79.v
+  traffic_light_PointerInsert_276_85:
+  - mantra/traffic_light_PointerInsert_276_85/traffic_light_PointerInsert_276_85.v
+  traffic_light_ExprUpdate_131_45:
+  - mantra/traffic_light_ExprUpdate_131_45/traffic_light_ExprUpdate_131_45.v
+  traffic_light_ExprUpdate_215_74:
+  - mantra/traffic_light_ExprUpdate_215_74/traffic_light_ExprUpdate_215_74.v
+  traffic_light_ExprUpdate_236_78:
+  - mantra/traffic_light_ExprUpdate_236_78/traffic_light_ExprUpdate_236_78.v
+  traffic_light_ExprUpdate_237_78:
+  - mantra/traffic_light_ExprUpdate_237_78/traffic_light_ExprUpdate_237_78.v
+  traffic_light_ExprUpdate_246_80:
+  - mantra/traffic_light_ExprUpdate_246_80/traffic_light_ExprUpdate_246_80.v
+  traffic_light_ExprUpdate_257_82:
+  - mantra/traffic_light_ExprUpdate_257_82/traffic_light_ExprUpdate_257_82.v
+  traffic_light_ExprUpdate_284_88:
+  - mantra/traffic_light_ExprUpdate_284_88/traffic_light_ExprUpdate_284_88.v
+output_filename: output.txt
+got_df_matrix_errors: null
+versions_got_exam_result: null
+origin_origin_build_directory: null
+origin_origin_project_dir: null
+origin_version_name: v0_origin
+origin_base_dir: overall_coverage_analysis/v0_origin
+origin_build_directory: overall_coverage_analysis/v0_origin/build
+mantra_base_dir: overall_coverage_analysis/v0_origin/mantra
