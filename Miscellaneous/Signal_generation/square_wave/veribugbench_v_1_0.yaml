@@ -1,0 +1,79 @@
+DEBUG: true
+start_time: 0
+end_time: 1000
+time_step: 10
+OUTPUT: cov_test
+REPORT: CoverageReport
+THREAD_NUM: 6
+origin_source_files:
+- square_wave.v
+testbench: new_testbench_enhanced.v
+testbench_read_only: testbench.v
+source_dir: ''
+project_dir: .
+project_name: square_wave
+overall_base_dir: overall_coverage_analysis
+buggy_versions:
+  square_wave_EdgeFlip_34_14:
+  - mantra/square_wave_EdgeFlip_34_14/square_wave_EdgeFlip_34_14.v
+  square_wave_EdgeInsert_33_14:
+  - mantra/square_wave_EdgeInsert_33_14/square_wave_EdgeInsert_33_14.v
+  square_wave_ExprDelete_38_15:
+  - mantra/square_wave_ExprDelete_38_15/square_wave_ExprDelete_38_15.v
+  square_wave_ExprDelete_40_15:
+  - mantra/square_wave_ExprDelete_40_15/square_wave_ExprDelete_40_15.v
+  square_wave_ExprDelete_53_17:
+  - mantra/square_wave_ExprDelete_53_17/square_wave_ExprDelete_53_17.v
+  square_wave_ExprDelete_60_20:
+  - mantra/square_wave_ExprDelete_60_20/square_wave_ExprDelete_60_20.v
+  square_wave_ExprInsert_40_15:
+  - mantra/square_wave_ExprInsert_40_15/square_wave_ExprInsert_40_15.v
+  square_wave_ExprInsert_53_17:
+  - mantra/square_wave_ExprInsert_53_17/square_wave_ExprInsert_53_17.v
+  square_wave_ExprInsert_60_20:
+  - mantra/square_wave_ExprInsert_60_20/square_wave_ExprInsert_60_20.v
+  square_wave_NSubDelete_44_16:
+  - mantra/square_wave_NSubDelete_44_16/square_wave_NSubDelete_44_16.v
+  square_wave_NSubDelete_49_17:
+  - mantra/square_wave_NSubDelete_49_17/square_wave_NSubDelete_49_17.v
+  square_wave_NSubDelete_56_20:
+  - mantra/square_wave_NSubDelete_56_20/square_wave_NSubDelete_56_20.v
+  square_wave_NSubInsert_36_14:
+  - mantra/square_wave_NSubInsert_36_14/square_wave_NSubInsert_36_14.v
+  square_wave_NSubInsert_43_15:
+  - mantra/square_wave_NSubInsert_43_15/square_wave_NSubInsert_43_15.v
+  square_wave_NSubInsert_55_19:
+  - mantra/square_wave_NSubInsert_55_19/square_wave_NSubInsert_55_19.v
+  square_wave_NSubInsert_IF_37_15:
+  - mantra/square_wave_NSubInsert_IF_37_15/square_wave_NSubInsert_IF_37_15.v
+  square_wave_NSubMove_37_15:
+  - mantra/square_wave_NSubMove_37_15/square_wave_NSubMove_37_15.v
+  square_wave_NSubUpdate_49_17:
+  - mantra/square_wave_NSubUpdate_49_17/square_wave_NSubUpdate_49_17.v
+  square_wave_PointerInsert_39_15:
+  - mantra/square_wave_PointerInsert_39_15/square_wave_PointerInsert_39_15.v
+  square_wave_PointerInsert_41_15:
+  - mantra/square_wave_PointerInsert_41_15/square_wave_PointerInsert_41_15.v
+  square_wave_PointerInsert_46_16:
+  - mantra/square_wave_PointerInsert_46_16/square_wave_PointerInsert_46_16.v
+  square_wave_PointerInsert_58_20:
+  - mantra/square_wave_PointerInsert_58_20/square_wave_PointerInsert_58_20.v
+  square_wave_PointerInsert_61_20:
+  - mantra/square_wave_PointerInsert_61_20/square_wave_PointerInsert_61_20.v
+  square_wave_ExprUpdate_38_15:
+  - mantra/square_wave_ExprUpdate_38_15/square_wave_ExprUpdate_38_15.v
+  square_wave_ExprUpdate_40_15:
+  - mantra/square_wave_ExprUpdate_40_15/square_wave_ExprUpdate_40_15.v
+  square_wave_ExprUpdate_53_17:
+  - mantra/square_wave_ExprUpdate_53_17/square_wave_ExprUpdate_53_17.v
+  square_wave_ExprUpdate_60_20:
+  - mantra/square_wave_ExprUpdate_60_20/square_wave_ExprUpdate_60_20.v
+output_filename: output.txt
+got_df_matrix_errors: null
+versions_got_exam_result: null
+origin_origin_build_directory: null
+origin_origin_project_dir: null
+origin_version_name: v0_origin
+origin_base_dir: overall_coverage_analysis/v0_origin
+origin_build_directory: overall_coverage_analysis/v0_origin/build
+mantra_base_dir: overall_coverage_analysis/v0_origin/mantra

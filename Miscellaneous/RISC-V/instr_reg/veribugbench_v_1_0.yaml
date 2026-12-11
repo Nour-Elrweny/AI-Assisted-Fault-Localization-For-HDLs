@@ -1,0 +1,119 @@
+DEBUG: true
+start_time: 0
+end_time: 1000
+time_step: 10
+OUTPUT: cov_test
+REPORT: CoverageReport
+THREAD_NUM: 6
+origin_source_files:
+- instr_reg.v
+testbench: new_testbench_enhanced.v
+testbench_read_only: testbench.v
+source_dir: ''
+project_dir: .
+project_name: instr_reg
+overall_base_dir: overall_coverage_analysis
+buggy_versions:
+  instr_reg_EdgeDelete_49_14:
+  - mantra/instr_reg_EdgeDelete_49_14/instr_reg_EdgeDelete_49_14.v
+  instr_reg_EdgeFlip_50_14:
+  - mantra/instr_reg_EdgeFlip_50_14/instr_reg_EdgeFlip_50_14.v
+  instr_reg_EdgeFlip_52_14:
+  - mantra/instr_reg_EdgeFlip_52_14/instr_reg_EdgeFlip_52_14.v
+  instr_reg_ExprDelete_56_15:
+  - mantra/instr_reg_ExprDelete_56_15/instr_reg_ExprDelete_56_15.v
+  instr_reg_ExprDelete_71_19:
+  - mantra/instr_reg_ExprDelete_71_19/instr_reg_ExprDelete_71_19.v
+  instr_reg_ExprDelete_86_22:
+  - mantra/instr_reg_ExprDelete_86_22/instr_reg_ExprDelete_86_22.v
+  instr_reg_ExprInsert_56_15:
+  - mantra/instr_reg_ExprInsert_56_15/instr_reg_ExprInsert_56_15.v
+  instr_reg_ExprInsert_71_19:
+  - mantra/instr_reg_ExprInsert_71_19/instr_reg_ExprInsert_71_19.v
+  instr_reg_ExprInsert_86_22:
+  - mantra/instr_reg_ExprInsert_86_22/instr_reg_ExprInsert_86_22.v
+  instr_reg_IOFlip2_20_6:
+  - mantra/instr_reg_IOFlip2_20_6/instr_reg_IOFlip2_20_6.v
+  instr_reg_IOFlip2_25_7:
+  - mantra/instr_reg_IOFlip2_25_7/instr_reg_IOFlip2_25_7.v
+  instr_reg_IOFlip2_30_8:
+  - mantra/instr_reg_IOFlip2_30_8/instr_reg_IOFlip2_30_8.v
+  instr_reg_NSubDelete_59_16:
+  - mantra/instr_reg_NSubDelete_59_16/instr_reg_NSubDelete_59_16.v
+  instr_reg_NSubDelete_64_17:
+  - mantra/instr_reg_NSubDelete_64_17/instr_reg_NSubDelete_64_17.v
+  instr_reg_NSubDelete_75_20:
+  - mantra/instr_reg_NSubDelete_75_20/instr_reg_NSubDelete_75_20.v
+  instr_reg_NSubDelete_95_24:
+  - mantra/instr_reg_NSubDelete_95_24/instr_reg_NSubDelete_95_24.v
+  instr_reg_NSubInsert_100_25:
+  - mantra/instr_reg_NSubInsert_100_25/instr_reg_NSubInsert_100_25.v
+  instr_reg_NSubInsert_54_14:
+  - mantra/instr_reg_NSubInsert_54_14/instr_reg_NSubInsert_54_14.v
+  instr_reg_NSubInsert_58_15:
+  - mantra/instr_reg_NSubInsert_58_15/instr_reg_NSubInsert_58_15.v
+  instr_reg_NSubInsert_69_18:
+  - mantra/instr_reg_NSubInsert_69_18/instr_reg_NSubInsert_69_18.v
+  instr_reg_NSubInsert_74_19:
+  - mantra/instr_reg_NSubInsert_74_19/instr_reg_NSubInsert_74_19.v
+  instr_reg_NSubInsert_89_22:
+  - mantra/instr_reg_NSubInsert_89_22/instr_reg_NSubInsert_89_22.v
+  instr_reg_NSubInsert_IF_55_15:
+  - mantra/instr_reg_NSubInsert_IF_55_15/instr_reg_NSubInsert_IF_55_15.v
+  instr_reg_NSubInsert_IF_70_19:
+  - mantra/instr_reg_NSubInsert_IF_70_19/instr_reg_NSubInsert_IF_70_19.v
+  instr_reg_NSubInsert_IF_85_22:
+  - mantra/instr_reg_NSubInsert_IF_85_22/instr_reg_NSubInsert_IF_85_22.v
+  instr_reg_NSubMove_55_15:
+  - mantra/instr_reg_NSubMove_55_15/instr_reg_NSubMove_55_15.v
+  instr_reg_NSubMove_70_19:
+  - mantra/instr_reg_NSubMove_70_19/instr_reg_NSubMove_70_19.v
+  instr_reg_NSubUpdate_106_27:
+  - mantra/instr_reg_NSubUpdate_106_27/instr_reg_NSubUpdate_106_27.v
+  instr_reg_NSubUpdate_59_16:
+  - mantra/instr_reg_NSubUpdate_59_16/instr_reg_NSubUpdate_59_16.v
+  instr_reg_NSubUpdate_75_20:
+  - mantra/instr_reg_NSubUpdate_75_20/instr_reg_NSubUpdate_75_20.v
+  instr_reg_NSubUpdate_90_23:
+  - mantra/instr_reg_NSubUpdate_90_23/instr_reg_NSubUpdate_90_23.v
+  instr_reg_NSubUpdate_95_24:
+  - mantra/instr_reg_NSubUpdate_95_24/instr_reg_NSubUpdate_95_24.v
+  instr_reg_PartselectDelete_115_32:
+  - mantra/instr_reg_PartselectDelete_115_32/instr_reg_PartselectDelete_115_32.v
+  instr_reg_PartselectInsert_82_21:
+  - mantra/instr_reg_PartselectInsert_82_21/instr_reg_PartselectInsert_82_21.v
+  instr_reg_PartselectUpdate_118_32:
+  - mantra/instr_reg_PartselectUpdate_118_32/instr_reg_PartselectUpdate_118_32.v
+  instr_reg_PointerInsert_105_26:
+  - mantra/instr_reg_PointerInsert_105_26/instr_reg_PointerInsert_105_26.v
+  instr_reg_PointerInsert_110_27:
+  - mantra/instr_reg_PointerInsert_110_27/instr_reg_PointerInsert_110_27.v
+  instr_reg_PointerInsert_121_33:
+  - mantra/instr_reg_PointerInsert_121_33/instr_reg_PointerInsert_121_33.v
+  instr_reg_PointerInsert_129_34:
+  - mantra/instr_reg_PointerInsert_129_34/instr_reg_PointerInsert_129_34.v
+  instr_reg_PointerInsert_131_34:
+  - mantra/instr_reg_PointerInsert_131_34/instr_reg_PointerInsert_131_34.v
+  instr_reg_PointerInsert_61_16:
+  - mantra/instr_reg_PointerInsert_61_16/instr_reg_PointerInsert_61_16.v
+  instr_reg_PointerInsert_66_17:
+  - mantra/instr_reg_PointerInsert_66_17/instr_reg_PointerInsert_66_17.v
+  instr_reg_PointerInsert_77_20:
+  - mantra/instr_reg_PointerInsert_77_20/instr_reg_PointerInsert_77_20.v
+  instr_reg_PointerInsert_84_21:
+  - mantra/instr_reg_PointerInsert_84_21/instr_reg_PointerInsert_84_21.v
+  instr_reg_PointerInsert_94_23:
+  - mantra/instr_reg_PointerInsert_94_23/instr_reg_PointerInsert_94_23.v
+  instr_reg_ExprUpdate_71_19:
+  - mantra/instr_reg_ExprUpdate_71_19/instr_reg_ExprUpdate_71_19.v
+  instr_reg_ExprUpdate_86_22:
+  - mantra/instr_reg_ExprUpdate_86_22/instr_reg_ExprUpdate_86_22.v
+output_filename: output.txt
+got_df_matrix_errors: null
+versions_got_exam_result: null
+origin_origin_build_directory: null
+origin_origin_project_dir: null
+origin_version_name: v0_origin
+origin_base_dir: overall_coverage_analysis/v0_origin
+origin_build_directory: overall_coverage_analysis/v0_origin/build
+mantra_base_dir: overall_coverage_analysis/v0_origin/mantra

@@ -1,0 +1,47 @@
+DEBUG: true
+start_time: 0
+end_time: 1000
+time_step: 10
+OUTPUT: cov_test
+REPORT: CoverageReport
+THREAD_NUM: 6
+origin_source_files:
+- ROM.v
+testbench: new_testbench_enhanced.v
+testbench_read_only: testbench.v
+source_dir: ''
+project_dir: .
+project_name: ROM
+overall_base_dir: overall_coverage_analysis
+buggy_versions:
+  ROM_PointerInsert_37_11:
+  - mantra/ROM_PointerInsert_37_11/ROM_PointerInsert_37_11.v
+  ROM_PointerInsert_44_12:
+  - mantra/ROM_PointerInsert_44_12/ROM_PointerInsert_44_12.v
+  ROM_PointerInsert_51_13:
+  - mantra/ROM_PointerInsert_51_13/ROM_PointerInsert_51_13.v
+  ROM_PointerInsert_58_14:
+  - mantra/ROM_PointerInsert_58_14/ROM_PointerInsert_58_14.v
+  ROM_PointerInsert_68_20:
+  - mantra/ROM_PointerInsert_68_20/ROM_PointerInsert_68_20.v
+  ROM_PointerInsert_71_20:
+  - mantra/ROM_PointerInsert_71_20/ROM_PointerInsert_71_20.v
+  ROM_PointerInsert_72_20:
+  - mantra/ROM_PointerInsert_72_20/ROM_PointerInsert_72_20.v
+  ROM_PointerUpdate_38_11:
+  - mantra/ROM_PointerUpdate_38_11/ROM_PointerUpdate_38_11.v
+  ROM_PointerUpdate_45_12:
+  - mantra/ROM_PointerUpdate_45_12/ROM_PointerUpdate_45_12.v
+  ROM_PointerUpdate_52_13:
+  - mantra/ROM_PointerUpdate_52_13/ROM_PointerUpdate_52_13.v
+  ROM_PointerUpdate_59_14:
+  - mantra/ROM_PointerUpdate_59_14/ROM_PointerUpdate_59_14.v
+output_filename: output.txt
+got_df_matrix_errors: null
+versions_got_exam_result: null
+origin_origin_build_directory: null
+origin_origin_project_dir: null
+origin_version_name: v0_origin
+origin_base_dir: overall_coverage_analysis/v0_origin
+origin_build_directory: overall_coverage_analysis/v0_origin/build
+mantra_base_dir: overall_coverage_analysis/v0_origin/mantra

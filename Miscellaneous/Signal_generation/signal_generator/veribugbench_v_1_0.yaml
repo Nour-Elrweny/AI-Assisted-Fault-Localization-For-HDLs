@@ -1,0 +1,119 @@
+DEBUG: true
+start_time: 0
+end_time: 1000
+time_step: 10
+OUTPUT: cov_test
+REPORT: CoverageReport
+THREAD_NUM: 6
+origin_source_files:
+- signal_generator.v
+testbench: new_testbench_enhanced.v
+testbench_read_only: testbench.v
+source_dir: ''
+project_dir: .
+project_name: signal_generator
+overall_base_dir: overall_coverage_analysis
+buggy_versions:
+  signal_generator_EdgeDelete_24_9:
+  - mantra/signal_generator_EdgeDelete_24_9/signal_generator_EdgeDelete_24_9.v
+  signal_generator_EdgeFlip_25_9:
+  - mantra/signal_generator_EdgeFlip_25_9/signal_generator_EdgeFlip_25_9.v
+  signal_generator_EdgeFlip_27_9:
+  - mantra/signal_generator_EdgeFlip_27_9/signal_generator_EdgeFlip_27_9.v
+  signal_generator_EdgeInsert_24_9:
+  - mantra/signal_generator_EdgeInsert_24_9/signal_generator_EdgeInsert_24_9.v
+  signal_generator_ExprDelete_31_10:
+  - mantra/signal_generator_ExprDelete_31_10/signal_generator_ExprDelete_31_10.v
+  signal_generator_ExprDelete_51_18:
+  - mantra/signal_generator_ExprDelete_51_18/signal_generator_ExprDelete_51_18.v
+  signal_generator_ExprDelete_63_21:
+  - mantra/signal_generator_ExprDelete_63_21/signal_generator_ExprDelete_63_21.v
+  signal_generator_ExprDelete_70_26:
+  - mantra/signal_generator_ExprDelete_70_26/signal_generator_ExprDelete_70_26.v
+  signal_generator_ExprDelete_82_29:
+  - mantra/signal_generator_ExprDelete_82_29/signal_generator_ExprDelete_82_29.v
+  signal_generator_ExprInsert_31_10:
+  - mantra/signal_generator_ExprInsert_31_10/signal_generator_ExprInsert_31_10.v
+  signal_generator_ExprInsert_51_18:
+  - mantra/signal_generator_ExprInsert_51_18/signal_generator_ExprInsert_51_18.v
+  signal_generator_ExprInsert_63_21:
+  - mantra/signal_generator_ExprInsert_63_21/signal_generator_ExprInsert_63_21.v
+  signal_generator_ExprInsert_70_26:
+  - mantra/signal_generator_ExprInsert_70_26/signal_generator_ExprInsert_70_26.v
+  signal_generator_ExprInsert_82_29:
+  - mantra/signal_generator_ExprInsert_82_29/signal_generator_ExprInsert_82_29.v
+  signal_generator_NSubDelete_34_11:
+  - mantra/signal_generator_NSubDelete_34_11/signal_generator_NSubDelete_34_11.v
+  signal_generator_NSubDelete_39_12:
+  - mantra/signal_generator_NSubDelete_39_12/signal_generator_NSubDelete_39_12.v
+  signal_generator_NSubDelete_54_19:
+  - mantra/signal_generator_NSubDelete_54_19/signal_generator_NSubDelete_54_19.v
+  signal_generator_NSubDelete_59_21:
+  - mantra/signal_generator_NSubDelete_59_21/signal_generator_NSubDelete_59_21.v
+  signal_generator_NSubDelete_73_27:
+  - mantra/signal_generator_NSubDelete_73_27/signal_generator_NSubDelete_73_27.v
+  signal_generator_NSubDelete_78_29:
+  - mantra/signal_generator_NSubDelete_78_29/signal_generator_NSubDelete_78_29.v
+  signal_generator_NSubInsert_29_9:
+  - mantra/signal_generator_NSubInsert_29_9/signal_generator_NSubInsert_29_9.v
+  signal_generator_NSubInsert_44_14:
+  - mantra/signal_generator_NSubInsert_44_14/signal_generator_NSubInsert_44_14.v
+  signal_generator_NSubInsert_49_17:
+  - mantra/signal_generator_NSubInsert_49_17/signal_generator_NSubInsert_49_17.v
+  signal_generator_NSubInsert_68_25:
+  - mantra/signal_generator_NSubInsert_68_25/signal_generator_NSubInsert_68_25.v
+  signal_generator_NSubInsert_Case_47_16:
+  - mantra/signal_generator_NSubInsert_Case_47_16/signal_generator_NSubInsert_Case_47_16.v
+  signal_generator_NSubInsert_Case_66_24:
+  - mantra/signal_generator_NSubInsert_Case_66_24/signal_generator_NSubInsert_Case_66_24.v
+  signal_generator_NSubInsert_IF_30_10:
+  - mantra/signal_generator_NSubInsert_IF_30_10/signal_generator_NSubInsert_IF_30_10.v
+  signal_generator_NSubInsert_IF_50_18:
+  - mantra/signal_generator_NSubInsert_IF_50_18/signal_generator_NSubInsert_IF_50_18.v
+  signal_generator_NSubMove_30_10:
+  - mantra/signal_generator_NSubMove_30_10/signal_generator_NSubMove_30_10.v
+  signal_generator_NSubMove_50_18:
+  - mantra/signal_generator_NSubMove_50_18/signal_generator_NSubMove_50_18.v
+  signal_generator_NSubMove_69_26:
+  - mantra/signal_generator_NSubMove_69_26/signal_generator_NSubMove_69_26.v
+  signal_generator_NSubUpdate_34_11:
+  - mantra/signal_generator_NSubUpdate_34_11/signal_generator_NSubUpdate_34_11.v
+  signal_generator_NSubUpdate_39_12:
+  - mantra/signal_generator_NSubUpdate_39_12/signal_generator_NSubUpdate_39_12.v
+  signal_generator_NSubUpdate_59_21:
+  - mantra/signal_generator_NSubUpdate_59_21/signal_generator_NSubUpdate_59_21.v
+  signal_generator_NSubUpdate_78_29:
+  - mantra/signal_generator_NSubUpdate_78_29/signal_generator_NSubUpdate_78_29.v
+  signal_generator_PointerInsert_36_11:
+  - mantra/signal_generator_PointerInsert_36_11/signal_generator_PointerInsert_36_11.v
+  signal_generator_PointerInsert_41_12:
+  - mantra/signal_generator_PointerInsert_41_12/signal_generator_PointerInsert_41_12.v
+  signal_generator_PointerInsert_52_18:
+  - mantra/signal_generator_PointerInsert_52_18/signal_generator_PointerInsert_52_18.v
+  signal_generator_PointerInsert_56_19:
+  - mantra/signal_generator_PointerInsert_56_19/signal_generator_PointerInsert_56_19.v
+  signal_generator_PointerInsert_71_26:
+  - mantra/signal_generator_PointerInsert_71_26/signal_generator_PointerInsert_71_26.v
+  signal_generator_PointerInsert_75_27:
+  - mantra/signal_generator_PointerInsert_75_27/signal_generator_PointerInsert_75_27.v
+  signal_generator_PointerInsert_80_29:
+  - mantra/signal_generator_PointerInsert_80_29/signal_generator_PointerInsert_80_29.v
+  signal_generator_ExprUpdate_31_10:
+  - mantra/signal_generator_ExprUpdate_31_10/signal_generator_ExprUpdate_31_10.v
+  signal_generator_ExprUpdate_51_18:
+  - mantra/signal_generator_ExprUpdate_51_18/signal_generator_ExprUpdate_51_18.v
+  signal_generator_ExprUpdate_63_21:
+  - mantra/signal_generator_ExprUpdate_63_21/signal_generator_ExprUpdate_63_21.v
+  signal_generator_ExprUpdate_70_26:
+  - mantra/signal_generator_ExprUpdate_70_26/signal_generator_ExprUpdate_70_26.v
+  signal_generator_ExprUpdate_82_29:
+  - mantra/signal_generator_ExprUpdate_82_29/signal_generator_ExprUpdate_82_29.v
+output_filename: output.txt
+got_df_matrix_errors: null
+versions_got_exam_result: null
+origin_origin_build_directory: null
+origin_origin_project_dir: null
+origin_version_name: v0_origin
+origin_base_dir: overall_coverage_analysis/v0_origin
+origin_build_directory: overall_coverage_analysis/v0_origin/build
+mantra_base_dir: overall_coverage_analysis/v0_origin/mantra

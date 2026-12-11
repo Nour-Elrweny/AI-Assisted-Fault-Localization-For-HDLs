@@ -1,0 +1,95 @@
+DEBUG: true
+start_time: 0
+end_time: 1000
+time_step: 10
+OUTPUT: cov_test
+REPORT: CoverageReport
+THREAD_NUM: 6
+origin_source_files:
+- freq_divbyeven.v
+testbench: new_testbench_enhanced.v
+testbench_read_only: testbench.v
+source_dir: ''
+project_dir: .
+project_name: freq_divbyeven
+overall_base_dir: overall_coverage_analysis
+buggy_versions:
+  freq_divbyeven_EdgeDelete_26_14:
+  - mantra/freq_divbyeven_EdgeDelete_26_14/freq_divbyeven_EdgeDelete_26_14.v
+  freq_divbyeven_EdgeFlip_27_14:
+  - mantra/freq_divbyeven_EdgeFlip_27_14/freq_divbyeven_EdgeFlip_27_14.v
+  freq_divbyeven_EdgeFlip_29_14:
+  - mantra/freq_divbyeven_EdgeFlip_29_14/freq_divbyeven_EdgeFlip_29_14.v
+  freq_divbyeven_ExprDelete_32_15:
+  - mantra/freq_divbyeven_ExprDelete_32_15/freq_divbyeven_ExprDelete_32_15.v
+  freq_divbyeven_ExprDelete_46_19:
+  - mantra/freq_divbyeven_ExprDelete_46_19/freq_divbyeven_ExprDelete_46_19.v
+  freq_divbyeven_ExprDelete_48_19:
+  - mantra/freq_divbyeven_ExprDelete_48_19/freq_divbyeven_ExprDelete_48_19.v
+  freq_divbyeven_ExprDelete_49_19:
+  - mantra/freq_divbyeven_ExprDelete_49_19/freq_divbyeven_ExprDelete_49_19.v
+  freq_divbyeven_ExprDelete_58_20:
+  - mantra/freq_divbyeven_ExprDelete_58_20/freq_divbyeven_ExprDelete_58_20.v
+  freq_divbyeven_ExprDelete_76_25:
+  - mantra/freq_divbyeven_ExprDelete_76_25/freq_divbyeven_ExprDelete_76_25.v
+  freq_divbyeven_ExprInsert_32_15:
+  - mantra/freq_divbyeven_ExprInsert_32_15/freq_divbyeven_ExprInsert_32_15.v
+  freq_divbyeven_ExprInsert_46_19:
+  - mantra/freq_divbyeven_ExprInsert_46_19/freq_divbyeven_ExprInsert_46_19.v
+  freq_divbyeven_ExprInsert_48_19:
+  - mantra/freq_divbyeven_ExprInsert_48_19/freq_divbyeven_ExprInsert_48_19.v
+  freq_divbyeven_ExprInsert_58_20:
+  - mantra/freq_divbyeven_ExprInsert_58_20/freq_divbyeven_ExprInsert_58_20.v
+  freq_divbyeven_ExprInsert_76_25:
+  - mantra/freq_divbyeven_ExprInsert_76_25/freq_divbyeven_ExprInsert_76_25.v
+  freq_divbyeven_NSubDelete_35_16:
+  - mantra/freq_divbyeven_NSubDelete_35_16/freq_divbyeven_NSubDelete_35_16.v
+  freq_divbyeven_NSubDelete_54_20:
+  - mantra/freq_divbyeven_NSubDelete_54_20/freq_divbyeven_NSubDelete_54_20.v
+  freq_divbyeven_NSubDelete_67_24:
+  - mantra/freq_divbyeven_NSubDelete_67_24/freq_divbyeven_NSubDelete_67_24.v
+  freq_divbyeven_NSubDelete_72_25:
+  - mantra/freq_divbyeven_NSubDelete_72_25/freq_divbyeven_NSubDelete_72_25.v
+  freq_divbyeven_NSubInsert_IF_45_19:
+  - mantra/freq_divbyeven_NSubInsert_IF_45_19/freq_divbyeven_NSubInsert_IF_45_19.v
+  freq_divbyeven_NSubMove_31_15:
+  - mantra/freq_divbyeven_NSubMove_31_15/freq_divbyeven_NSubMove_31_15.v
+  freq_divbyeven_NSubMove_45_19:
+  - mantra/freq_divbyeven_NSubMove_45_19/freq_divbyeven_NSubMove_45_19.v
+  freq_divbyeven_NSubUpdate_40_17:
+  - mantra/freq_divbyeven_NSubUpdate_40_17/freq_divbyeven_NSubUpdate_40_17.v
+  freq_divbyeven_NSubUpdate_54_20:
+  - mantra/freq_divbyeven_NSubUpdate_54_20/freq_divbyeven_NSubUpdate_54_20.v
+  freq_divbyeven_NSubUpdate_61_21:
+  - mantra/freq_divbyeven_NSubUpdate_61_21/freq_divbyeven_NSubUpdate_61_21.v
+  freq_divbyeven_NSubUpdate_67_24:
+  - mantra/freq_divbyeven_NSubUpdate_67_24/freq_divbyeven_NSubUpdate_67_24.v
+  freq_divbyeven_NSubUpdate_72_25:
+  - mantra/freq_divbyeven_NSubUpdate_72_25/freq_divbyeven_NSubUpdate_72_25.v
+  freq_divbyeven_PointerInsert_37_16:
+  - mantra/freq_divbyeven_PointerInsert_37_16/freq_divbyeven_PointerInsert_37_16.v
+  freq_divbyeven_PointerInsert_50_19:
+  - mantra/freq_divbyeven_PointerInsert_50_19/freq_divbyeven_PointerInsert_50_19.v
+  freq_divbyeven_PointerInsert_56_20:
+  - mantra/freq_divbyeven_PointerInsert_56_20/freq_divbyeven_PointerInsert_56_20.v
+  freq_divbyeven_PointerInsert_69_24:
+  - mantra/freq_divbyeven_PointerInsert_69_24/freq_divbyeven_PointerInsert_69_24.v
+  freq_divbyeven_ExprUpdate_46_19:
+  - mantra/freq_divbyeven_ExprUpdate_46_19/freq_divbyeven_ExprUpdate_46_19.v
+  freq_divbyeven_ExprUpdate_48_19:
+  - mantra/freq_divbyeven_ExprUpdate_48_19/freq_divbyeven_ExprUpdate_48_19.v
+  freq_divbyeven_ExprUpdate_49_19:
+  - mantra/freq_divbyeven_ExprUpdate_49_19/freq_divbyeven_ExprUpdate_49_19.v
+  freq_divbyeven_ExprUpdate_58_20:
+  - mantra/freq_divbyeven_ExprUpdate_58_20/freq_divbyeven_ExprUpdate_58_20.v
+  freq_divbyeven_ExprUpdate_76_25:
+  - mantra/freq_divbyeven_ExprUpdate_76_25/freq_divbyeven_ExprUpdate_76_25.v
+output_filename: output.txt
+got_df_matrix_errors: null
+versions_got_exam_result: null
+origin_origin_build_directory: null
+origin_origin_project_dir: null
+origin_version_name: v0_origin
+origin_base_dir: overall_coverage_analysis/v0_origin
+origin_build_directory: overall_coverage_analysis/v0_origin/build
+mantra_base_dir: overall_coverage_analysis/v0_origin/mantra
