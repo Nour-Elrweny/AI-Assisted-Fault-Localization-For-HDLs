@@ -1,0 +1,87 @@
+DEBUG: true
+start_time: 0
+end_time: 1000
+time_step: 10
+OUTPUT: cov_test
+REPORT: CoverageReport
+THREAD_NUM: 6
+origin_source_files:
+- RAM.v
+testbench: new_testbench_enhanced.v
+testbench_read_only: testbench.v
+source_dir: ''
+project_dir: .
+project_name: RAM
+overall_base_dir: overall_coverage_analysis
+buggy_versions:
+  RAM_AssignN2B_88_26:
+  - mantra/RAM_AssignN2B_88_26/RAM_AssignN2B_88_26.v
+  RAM_EdgeDelete_52_19:
+  - mantra/RAM_EdgeDelete_52_19/RAM_EdgeDelete_52_19.v
+  RAM_EdgeFlip_53_19:
+  - mantra/RAM_EdgeFlip_53_19/RAM_EdgeFlip_53_19.v
+  RAM_EdgeFlip_97_28:
+  - mantra/RAM_EdgeFlip_97_28/RAM_EdgeFlip_97_28.v
+  RAM_EdgeFlip_99_28:
+  - mantra/RAM_EdgeFlip_99_28/RAM_EdgeFlip_99_28.v
+  RAM_EdgeInsert_96_28:
+  - mantra/RAM_EdgeInsert_96_28/RAM_EdgeInsert_96_28.v
+  RAM_ExprDelete_103_29:
+  - mantra/RAM_ExprDelete_103_29/RAM_ExprDelete_103_29.v
+  RAM_ExprDelete_59_20:
+  - mantra/RAM_ExprDelete_59_20/RAM_ExprDelete_59_20.v
+  RAM_ExprInsert_59_20:
+  - mantra/RAM_ExprInsert_59_20/RAM_ExprInsert_59_20.v
+  RAM_ExprInsert_68_21:
+  - mantra/RAM_ExprInsert_68_21/RAM_ExprInsert_68_21.v
+  RAM_NSubDelete_112_32:
+  - mantra/RAM_NSubDelete_112_32/RAM_NSubDelete_112_32.v
+  RAM_NSubDelete_119_34:
+  - mantra/RAM_NSubDelete_119_34/RAM_NSubDelete_119_34.v
+  RAM_NSubDelete_79_22:
+  - mantra/RAM_NSubDelete_79_22/RAM_NSubDelete_79_22.v
+  RAM_NSubDelete_88_26:
+  - mantra/RAM_NSubDelete_88_26/RAM_NSubDelete_88_26.v
+  RAM_NSubInsert_101_28:
+  - mantra/RAM_NSubInsert_101_28/RAM_NSubInsert_101_28.v
+  RAM_NSubMove_102_29:
+  - mantra/RAM_NSubMove_102_29/RAM_NSubMove_102_29.v
+  RAM_NSubMove_110_31:
+  - mantra/RAM_NSubMove_110_31/RAM_NSubMove_110_31.v
+  RAM_NSubMove_58_20:
+  - mantra/RAM_NSubMove_58_20/RAM_NSubMove_58_20.v
+  RAM_NSubMove_86_25:
+  - mantra/RAM_NSubMove_86_25/RAM_NSubMove_86_25.v
+  RAM_NSubUpdate_112_32:
+  - mantra/RAM_NSubUpdate_112_32/RAM_NSubUpdate_112_32.v
+  RAM_NSubUpdate_119_34:
+  - mantra/RAM_NSubUpdate_119_34/RAM_NSubUpdate_119_34.v
+  RAM_NSubUpdate_79_22:
+  - mantra/RAM_NSubUpdate_79_22/RAM_NSubUpdate_79_22.v
+  RAM_PartselectInsert_94_26:
+  - mantra/RAM_PartselectInsert_94_26/RAM_PartselectInsert_94_26.v
+  RAM_PointerInsert_114_32:
+  - mantra/RAM_PointerInsert_114_32/RAM_PointerInsert_114_32.v
+  RAM_PointerInsert_117_32:
+  - mantra/RAM_PointerInsert_117_32/RAM_PointerInsert_117_32.v
+  RAM_PointerInsert_118_32:
+  - mantra/RAM_PointerInsert_118_32/RAM_PointerInsert_118_32.v
+  RAM_PointerInsert_121_34:
+  - mantra/RAM_PointerInsert_121_34/RAM_PointerInsert_121_34.v
+  RAM_PointerInsert_82_22:
+  - mantra/RAM_PointerInsert_82_22/RAM_PointerInsert_82_22.v
+  RAM_PointerInsert_94_26:
+  - mantra/RAM_PointerInsert_94_26/RAM_PointerInsert_94_26.v
+  RAM_ExprUpdate_103_29:
+  - mantra/RAM_ExprUpdate_103_29/RAM_ExprUpdate_103_29.v
+  RAM_ExprUpdate_59_20:
+  - mantra/RAM_ExprUpdate_59_20/RAM_ExprUpdate_59_20.v
+output_filename: output.txt
+got_df_matrix_errors: null
+versions_got_exam_result: null
+origin_origin_build_directory: null
+origin_origin_project_dir: null
+origin_version_name: v0_origin
+origin_base_dir: overall_coverage_analysis/v0_origin
+origin_build_directory: overall_coverage_analysis/v0_origin/build
+mantra_base_dir: overall_coverage_analysis/v0_origin/mantra
