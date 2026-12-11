@@ -1,0 +1,153 @@
+DEBUG: true
+start_time: 0
+end_time: 1000
+time_step: 10
+OUTPUT: cov_test
+REPORT: CoverageReport
+THREAD_NUM: 6
+origin_source_files:
+- freq_div.v
+testbench: new_testbench_enhanced.v
+testbench_read_only: testbench.v
+source_dir: ''
+project_dir: .
+project_name: freq_div
+overall_base_dir: overall_coverage_analysis
+buggy_versions:
+  freq_div_EdgeDelete_31_8:
+  - mantra/freq_div_EdgeDelete_31_8/freq_div_EdgeDelete_31_8.v
+  freq_div_EdgeDelete_53_17:
+  - mantra/freq_div_EdgeDelete_53_17/freq_div_EdgeDelete_53_17.v
+  freq_div_EdgeDelete_97_31:
+  - mantra/freq_div_EdgeDelete_97_31/freq_div_EdgeDelete_97_31.v
+  freq_div_EdgeFlip_100_31:
+  - mantra/freq_div_EdgeFlip_100_31/freq_div_EdgeFlip_100_31.v
+  freq_div_EdgeFlip_32_8:
+  - mantra/freq_div_EdgeFlip_32_8/freq_div_EdgeFlip_32_8.v
+  freq_div_EdgeFlip_34_8:
+  - mantra/freq_div_EdgeFlip_34_8/freq_div_EdgeFlip_34_8.v
+  freq_div_EdgeFlip_54_17:
+  - mantra/freq_div_EdgeFlip_54_17/freq_div_EdgeFlip_54_17.v
+  freq_div_EdgeFlip_56_17:
+  - mantra/freq_div_EdgeFlip_56_17/freq_div_EdgeFlip_56_17.v
+  freq_div_EdgeFlip_98_31:
+  - mantra/freq_div_EdgeFlip_98_31/freq_div_EdgeFlip_98_31.v
+  freq_div_EdgeInsert_31_8:
+  - mantra/freq_div_EdgeInsert_31_8/freq_div_EdgeInsert_31_8.v
+  freq_div_EdgeInsert_53_17:
+  - mantra/freq_div_EdgeInsert_53_17/freq_div_EdgeInsert_53_17.v
+  freq_div_ExprDelete_117_36:
+  - mantra/freq_div_ExprDelete_117_36/freq_div_ExprDelete_117_36.v
+  freq_div_ExprDelete_125_37:
+  - mantra/freq_div_ExprDelete_125_37/freq_div_ExprDelete_125_37.v
+  freq_div_ExprDelete_137_41:
+  - mantra/freq_div_ExprDelete_137_41/freq_div_ExprDelete_137_41.v
+  freq_div_ExprDelete_50_13:
+  - mantra/freq_div_ExprDelete_50_13/freq_div_ExprDelete_50_13.v
+  freq_div_ExprDelete_73_22:
+  - mantra/freq_div_ExprDelete_73_22/freq_div_ExprDelete_73_22.v
+  freq_div_ExprDelete_81_23:
+  - mantra/freq_div_ExprDelete_81_23/freq_div_ExprDelete_81_23.v
+  freq_div_ExprDelete_93_27:
+  - mantra/freq_div_ExprDelete_93_27/freq_div_ExprDelete_93_27.v
+  freq_div_ExprInsert_117_36:
+  - mantra/freq_div_ExprInsert_117_36/freq_div_ExprInsert_117_36.v
+  freq_div_ExprInsert_125_37:
+  - mantra/freq_div_ExprInsert_125_37/freq_div_ExprInsert_125_37.v
+  freq_div_ExprInsert_137_41:
+  - mantra/freq_div_ExprInsert_137_41/freq_div_ExprInsert_137_41.v
+  freq_div_ExprInsert_50_13:
+  - mantra/freq_div_ExprInsert_50_13/freq_div_ExprInsert_50_13.v
+  freq_div_ExprInsert_73_22:
+  - mantra/freq_div_ExprInsert_73_22/freq_div_ExprInsert_73_22.v
+  freq_div_ExprInsert_93_27:
+  - mantra/freq_div_ExprInsert_93_27/freq_div_ExprInsert_93_27.v
+  freq_div_NSubDelete_111_34:
+  - mantra/freq_div_NSubDelete_111_34/freq_div_NSubDelete_111_34.v
+  freq_div_NSubDelete_121_37:
+  - mantra/freq_div_NSubDelete_121_37/freq_div_NSubDelete_121_37.v
+  freq_div_NSubDelete_127_38:
+  - mantra/freq_div_NSubDelete_127_38/freq_div_NSubDelete_127_38.v
+  freq_div_NSubDelete_133_41:
+  - mantra/freq_div_NSubDelete_133_41/freq_div_NSubDelete_133_41.v
+  freq_div_NSubDelete_40_10:
+  - mantra/freq_div_NSubDelete_40_10/freq_div_NSubDelete_40_10.v
+  freq_div_NSubDelete_62_19:
+  - mantra/freq_div_NSubDelete_62_19/freq_div_NSubDelete_62_19.v
+  freq_div_NSubDelete_67_20:
+  - mantra/freq_div_NSubDelete_67_20/freq_div_NSubDelete_67_20.v
+  freq_div_NSubDelete_77_23:
+  - mantra/freq_div_NSubDelete_77_23/freq_div_NSubDelete_77_23.v
+  freq_div_NSubDelete_83_24:
+  - mantra/freq_div_NSubDelete_83_24/freq_div_NSubDelete_83_24.v
+  freq_div_NSubDelete_89_27:
+  - mantra/freq_div_NSubDelete_89_27/freq_div_NSubDelete_89_27.v
+  freq_div_NSubInsert_105_32:
+  - mantra/freq_div_NSubInsert_105_32/freq_div_NSubInsert_105_32.v
+  freq_div_NSubInsert_120_36:
+  - mantra/freq_div_NSubInsert_120_36/freq_div_NSubInsert_120_36.v
+  freq_div_NSubInsert_36_8:
+  - mantra/freq_div_NSubInsert_36_8/freq_div_NSubInsert_36_8.v
+  freq_div_NSubInsert_45_12:
+  - mantra/freq_div_NSubInsert_45_12/freq_div_NSubInsert_45_12.v
+  freq_div_NSubInsert_58_17:
+  - mantra/freq_div_NSubInsert_58_17/freq_div_NSubInsert_58_17.v
+  freq_div_NSubInsert_IF_116_36:
+  - mantra/freq_div_NSubInsert_IF_116_36/freq_div_NSubInsert_IF_116_36.v
+  freq_div_NSubMove_103_32:
+  - mantra/freq_div_NSubMove_103_32/freq_div_NSubMove_103_32.v
+  freq_div_NSubMove_116_36:
+  - mantra/freq_div_NSubMove_116_36/freq_div_NSubMove_116_36.v
+  freq_div_NSubMove_37_9:
+  - mantra/freq_div_NSubMove_37_9/freq_div_NSubMove_37_9.v
+  freq_div_NSubMove_59_18:
+  - mantra/freq_div_NSubMove_59_18/freq_div_NSubMove_59_18.v
+  freq_div_NSubMove_72_22:
+  - mantra/freq_div_NSubMove_72_22/freq_div_NSubMove_72_22.v
+  freq_div_NSubUpdate_106_33:
+  - mantra/freq_div_NSubUpdate_106_33/freq_div_NSubUpdate_106_33.v
+  freq_div_NSubUpdate_111_34:
+  - mantra/freq_div_NSubUpdate_111_34/freq_div_NSubUpdate_111_34.v
+  freq_div_NSubUpdate_121_37:
+  - mantra/freq_div_NSubUpdate_121_37/freq_div_NSubUpdate_121_37.v
+  freq_div_NSubUpdate_127_38:
+  - mantra/freq_div_NSubUpdate_127_38/freq_div_NSubUpdate_127_38.v
+  freq_div_NSubUpdate_133_41:
+  - mantra/freq_div_NSubUpdate_133_41/freq_div_NSubUpdate_133_41.v
+  freq_div_NSubUpdate_40_10:
+  - mantra/freq_div_NSubUpdate_40_10/freq_div_NSubUpdate_40_10.v
+  freq_div_NSubUpdate_46_13:
+  - mantra/freq_div_NSubUpdate_46_13/freq_div_NSubUpdate_46_13.v
+  freq_div_NSubUpdate_67_20:
+  - mantra/freq_div_NSubUpdate_67_20/freq_div_NSubUpdate_67_20.v
+  freq_div_NSubUpdate_77_23:
+  - mantra/freq_div_NSubUpdate_77_23/freq_div_NSubUpdate_77_23.v
+  freq_div_NSubUpdate_89_27:
+  - mantra/freq_div_NSubUpdate_89_27/freq_div_NSubUpdate_89_27.v
+  freq_div_PointerInsert_113_34:
+  - mantra/freq_div_PointerInsert_113_34/freq_div_PointerInsert_113_34.v
+  freq_div_PointerInsert_118_36:
+  - mantra/freq_div_PointerInsert_118_36/freq_div_PointerInsert_118_36.v
+  freq_div_PointerInsert_135_41:
+  - mantra/freq_div_PointerInsert_135_41/freq_div_PointerInsert_135_41.v
+  freq_div_PointerInsert_74_22:
+  - mantra/freq_div_PointerInsert_74_22/freq_div_PointerInsert_74_22.v
+  freq_div_ExprUpdate_137_41:
+  - mantra/freq_div_ExprUpdate_137_41/freq_div_ExprUpdate_137_41.v
+  freq_div_ExprUpdate_50_13:
+  - mantra/freq_div_ExprUpdate_50_13/freq_div_ExprUpdate_50_13.v
+  freq_div_ExprUpdate_73_22:
+  - mantra/freq_div_ExprUpdate_73_22/freq_div_ExprUpdate_73_22.v
+  freq_div_ExprUpdate_81_23:
+  - mantra/freq_div_ExprUpdate_81_23/freq_div_ExprUpdate_81_23.v
+  freq_div_ExprUpdate_93_27:
+  - mantra/freq_div_ExprUpdate_93_27/freq_div_ExprUpdate_93_27.v
+output_filename: output.txt
+got_df_matrix_errors: null
+versions_got_exam_result: null
+origin_origin_build_directory: null
+origin_origin_project_dir: null
+origin_version_name: v0_origin
+origin_base_dir: overall_coverage_analysis/v0_origin
+origin_build_directory: overall_coverage_analysis/v0_origin/build
+mantra_base_dir: overall_coverage_analysis/v0_origin/mantra
