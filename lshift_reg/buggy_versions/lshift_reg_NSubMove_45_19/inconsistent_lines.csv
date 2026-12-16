@@ -1,0 +1,4 @@
+0,1
+23,'      end else begin\n'
+19,'        op <= load_val;\n'
+20,'        for(i=0; i<8; i=i+1) begin\n'

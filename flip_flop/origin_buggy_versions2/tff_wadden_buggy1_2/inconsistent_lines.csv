@@ -1,0 +1,23 @@
+0,1
+19,'endmodule\n'
+10,'    else\n'
+9,'\t q <= 0;\n'
+2,"'               input \t  rstn,\n'"
+18,"'module tff (   input clk,\n'"
+15,'      \n'
+11,'      if (t)\n'
+3,"'               input \t  t,\n'"
+5,'   \n'
+13,'      else\n'
+4,'               output reg q);\n'
+18,'endmodule\n'
+12,'\t q <= ~q;\n'
+20,'endmodule\n'
+6,'   always @ (posedge clk) begin\n'
+14,'\t q <= q;\n'
+17,"'module tff (   input clk,\n'"
+8,'    if (rstn)\n'
+1,"'module tff (   input clk,\n'"
+7,'      \n'
+17,'endmodule\n'
+16,'   end\n'

@@ -1,0 +1,8 @@
+0,1
+12,'   always @ (negedge clk) begin\n'
+9,"'   // At posedge of clock, if reset is low set output to 0\n'"
+15,'      end else begin\n'
+14,'        op <= 0;\n'
+13,"'module lshift_reg (input             clk,        // Clock input\n'"
+10,"'   // If reset is high, load new value to op if load_en=1\n'"
+11,"'   // If reset is high, and load_en=0 shift register to left\n'"

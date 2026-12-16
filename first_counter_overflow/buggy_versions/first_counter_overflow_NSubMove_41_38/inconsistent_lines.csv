@@ -1,0 +1,8 @@
+0,1
+28,'        counter_out <= #1 counter_out + 1;\n'
+30,"""      counter_out <= #1 4'b0000;\n"""
+25,"""      overflow_out <= #1 1'b0;\n"""
+31,'    end\n'
+29,'      end \n'
+27,"""      if(enable == 1'b1) begin\n"""
+26,'    end else begin\n'

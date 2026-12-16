@@ -1,0 +1,15 @@
+0,1
+29,'endmodule\n'
+21,'        end else begin\n'
+22,'            for (i = 0; i < 8; i = i + 1) begin\n'
+26,'        end\n'
+33,' \n'
+23,'              op[i+1] = op[i];\n'
+30,' \n'
+20,'          op <= load_val;\n'
+32,' \n'
+28,'    end\n'
+24,"'module lshift_reg (input             clk,        // Clock input\n'"
+25,'            op[0] <= op[7];\n'
+27,'      end\n'
+31,"'module lshift_reg (input             clk,        // Clock input\n'"

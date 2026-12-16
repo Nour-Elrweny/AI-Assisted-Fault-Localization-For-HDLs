@@ -1,0 +1,52 @@
+DEBUG: true
+OUTPUT: cov_test
+REPORT: CoverageReport
+THREAD_NUM: 6
+buggy_versions:
+  lshift_reg_ExprDelete_75_23_EdgeDelete_31_14:
+  - ./mantra/lshift_reg_ExprDelete_75_23/mantra/lshift_reg_ExprDelete_75_23_EdgeDelete_31_14/lshift_reg_ExprDelete_75_23_EdgeDelete_31_14.v
+  lshift_reg_ExprDelete_75_23_EdgeFlip_32_14:
+  - ./mantra/lshift_reg_ExprDelete_75_23/mantra/lshift_reg_ExprDelete_75_23_EdgeFlip_32_14/lshift_reg_ExprDelete_75_23_EdgeFlip_32_14.v
+  lshift_reg_ExprDelete_75_23_EdgeInsert_31_14:
+  - ./mantra/lshift_reg_ExprDelete_75_23/mantra/lshift_reg_ExprDelete_75_23_EdgeInsert_31_14/lshift_reg_ExprDelete_75_23_EdgeInsert_31_14.v
+  lshift_reg_ExprDelete_75_23_ExprDelete_36_15:
+  - ./mantra/lshift_reg_ExprDelete_75_23/mantra/lshift_reg_ExprDelete_75_23_ExprDelete_36_15/lshift_reg_ExprDelete_75_23_ExprDelete_36_15.v
+  lshift_reg_ExprDelete_75_23_ExprInsert_60_21:
+  - ./mantra/lshift_reg_ExprDelete_75_23/mantra/lshift_reg_ExprDelete_75_23_ExprInsert_60_21/lshift_reg_ExprDelete_75_23_ExprInsert_60_21.v
+  lshift_reg_ExprDelete_75_23_NSubDelete_71_22:
+  - ./mantra/lshift_reg_ExprDelete_75_23/mantra/lshift_reg_ExprDelete_75_23_NSubDelete_71_22/lshift_reg_ExprDelete_75_23_NSubDelete_71_22.v
+  lshift_reg_ExprDelete_75_23_NSubInsert_34_14:
+  - ./mantra/lshift_reg_ExprDelete_75_23/mantra/lshift_reg_ExprDelete_75_23_NSubInsert_34_14/lshift_reg_ExprDelete_75_23_NSubInsert_34_14.v
+  lshift_reg_ExprDelete_75_23_NSubInsert_IF_35_15:
+  - ./mantra/lshift_reg_ExprDelete_75_23/mantra/lshift_reg_ExprDelete_75_23_NSubInsert_IF_35_15/lshift_reg_ExprDelete_75_23_NSubInsert_IF_35_15.v
+  lshift_reg_ExprDelete_75_23_NSubMove_35_15:
+  - ./mantra/lshift_reg_ExprDelete_75_23/mantra/lshift_reg_ExprDelete_75_23_NSubMove_35_15/lshift_reg_ExprDelete_75_23_NSubMove_35_15.v
+  lshift_reg_ExprDelete_75_23_NSubUpdate_80_24:
+  - ./mantra/lshift_reg_ExprDelete_75_23/mantra/lshift_reg_ExprDelete_75_23_NSubUpdate_80_24/lshift_reg_ExprDelete_75_23_NSubUpdate_80_24.v
+  lshift_reg_ExprDelete_75_23_PartselectInsert_61_21:
+  - ./mantra/lshift_reg_ExprDelete_75_23/mantra/lshift_reg_ExprDelete_75_23_PartselectInsert_61_21/lshift_reg_ExprDelete_75_23_PartselectInsert_61_21.v
+  lshift_reg_ExprDelete_75_23_PointerDelete_73_22:
+  - ./mantra/lshift_reg_ExprDelete_75_23/mantra/lshift_reg_ExprDelete_75_23_PointerDelete_73_22/lshift_reg_ExprDelete_75_23_PointerDelete_73_22.v
+  lshift_reg_ExprDelete_75_23_PointerInsert_78_22:
+  - ./mantra/lshift_reg_ExprDelete_75_23/mantra/lshift_reg_ExprDelete_75_23_PointerInsert_78_22/lshift_reg_ExprDelete_75_23_PointerInsert_78_22.v
+  lshift_reg_ExprDelete_75_23_PointerUpdate_88_24:
+  - ./mantra/lshift_reg_ExprDelete_75_23/mantra/lshift_reg_ExprDelete_75_23_PointerUpdate_88_24/lshift_reg_ExprDelete_75_23_PointerUpdate_88_24.v
+end_time: 1000
+got_df_matrix_errors: null
+mantra_base_dir: ./mantra/lshift_reg_ExprDelete_75_23/overall_coverage_analysis/v0_origin/mantra
+origin_base_dir: ./mantra/lshift_reg_ExprDelete_75_23/overall_coverage_analysis/v0_origin
+origin_build_directory: ./mantra/lshift_reg_ExprDelete_75_23/overall_coverage_analysis/v0_origin/build
+origin_origin_build_directory: ./overall_coverage_analysis/v0_origin/build
+origin_source_files:
+- lshift_reg_ExprDelete_75_23.v
+origin_version_name: v0_origin
+output_filename: output.txt
+overall_base_dir: ./mantra/lshift_reg_ExprDelete_75_23/overall_coverage_analysis
+project_dir: ./mantra/lshift_reg_ExprDelete_75_23
+project_name: lshift_reg_ExprDelete_75_23
+source_dir: ''
+start_time: 0
+testbench: lshift_reg_tb_t1.v
+testbench_read_only: lshift_reg_tb_t1.v
+time_step: 10
+versions_got_exam_result: null

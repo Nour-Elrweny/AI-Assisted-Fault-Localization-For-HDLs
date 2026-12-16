@@ -1,0 +1,36 @@
+DEBUG: true
+OUTPUT: cov_test
+REPORT: CoverageReport
+THREAD_NUM: 6
+buggy_versions:
+  first_counter_overflow_kgoliya_buggy1_1:
+  - ./origin_buggy_versions2/first_counter_overflow_kgoliya_buggy1_1/first_counter_overflow_kgoliya_buggy1_1.v
+  first_counter_overflow_kgoliya_buggy1_2:
+  - ./origin_buggy_versions2/first_counter_overflow_kgoliya_buggy1_2/first_counter_overflow_kgoliya_buggy1_2.v
+  first_counter_overflow_wadden_buggy1_1:
+  - ./origin_buggy_versions2/first_counter_overflow_wadden_buggy1_1/first_counter_overflow_wadden_buggy1_1.v
+  first_counter_overflow_wadden_buggy2_1:
+  - ./origin_buggy_versions2/first_counter_overflow_wadden_buggy2_1/first_counter_overflow_wadden_buggy2_1.v
+end_time: 1000
+got_df_matrix_errors: []
+mantra_base_dir: ./overall_coverage_analysis/v0_origin/mantra
+origin_base_dir: ./overall_coverage_analysis/v0_origin
+origin_build_directory: ./overall_coverage_analysis/v0_origin/build
+origin_origin_build_directory: null
+origin_source_files:
+- first_counter_overflow.v
+origin_version_name: v0_origin
+output_filename: output.txt
+overall_base_dir: ./overall_coverage_analysis
+project_dir: .
+project_name: first_counter_overflow
+source_dir: ''
+start_time: 0
+testbench: first_counter_tb_t3.v
+testbench_read_only: first_counter_tb_t3.v
+time_step: 10
+versions_got_exam_result:
+- first_counter_overflow_wadden_buggy1_1
+- first_counter_overflow_kgoliya_buggy1_1
+- first_counter_overflow_wadden_buggy2_1
+- first_counter_overflow_kgoliya_buggy1_2

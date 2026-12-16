@@ -1,0 +1,109 @@
+DEBUG: true
+OUTPUT: cov_test
+REPORT: CoverageReport
+THREAD_NUM: 6
+buggy_versions:
+  lshift_reg_EdgeInsert_31_12:
+  - ./buggy_versions/lshift_reg_EdgeInsert_31_12/lshift_reg_EdgeInsert_31_12.v
+  lshift_reg_ExprDelete_36_13:
+  - ./buggy_versions/lshift_reg_ExprDelete_36_13/lshift_reg_ExprDelete_36_13.v
+  lshift_reg_ExprDelete_75_23:
+  - ./buggy_versions/lshift_reg_ExprDelete_75_23/lshift_reg_ExprDelete_75_23.v
+  lshift_reg_ExprInsert_67_22:
+  - ./buggy_versions/lshift_reg_ExprInsert_67_22/lshift_reg_ExprInsert_67_22.v
+  lshift_reg_ExprInsert_75_23:
+  - ./buggy_versions/lshift_reg_ExprInsert_75_23/lshift_reg_ExprInsert_75_23.v
+  lshift_reg_NSubDelete_48_20:
+  - ./buggy_versions/lshift_reg_NSubDelete_48_20/lshift_reg_NSubDelete_48_20.v
+  lshift_reg_NSubDelete_71_23:
+  - ./buggy_versions/lshift_reg_NSubDelete_71_23/lshift_reg_NSubDelete_71_23.v
+  lshift_reg_NSubInsert_34_12:
+  - ./buggy_versions/lshift_reg_NSubInsert_34_12/lshift_reg_NSubInsert_34_12.v
+  lshift_reg_NSubInsert_44_15:
+  - ./buggy_versions/lshift_reg_NSubInsert_44_15/lshift_reg_NSubInsert_44_15.v
+  lshift_reg_NSubInsert_47_19:
+  - ./buggy_versions/lshift_reg_NSubInsert_47_19/lshift_reg_NSubInsert_47_19.v
+  lshift_reg_NSubInsert_53_21:
+  - ./buggy_versions/lshift_reg_NSubInsert_53_21/lshift_reg_NSubInsert_53_21.v
+  lshift_reg_NSubInsert_70_22:
+  - ./buggy_versions/lshift_reg_NSubInsert_70_22/lshift_reg_NSubInsert_70_22.v
+  lshift_reg_NSubInsert_IF_35_13:
+  - ./buggy_versions/lshift_reg_NSubInsert_IF_35_13/lshift_reg_NSubInsert_IF_35_13.v
+  lshift_reg_NSubInsert_IF_45_19:
+  - ./buggy_versions/lshift_reg_NSubInsert_IF_45_19/lshift_reg_NSubInsert_IF_45_19.v
+  lshift_reg_NSubMove_35_13:
+  - ./buggy_versions/lshift_reg_NSubMove_35_13/lshift_reg_NSubMove_35_13.v
+  lshift_reg_NSubMove_45_19:
+  - ./buggy_versions/lshift_reg_NSubMove_45_19/lshift_reg_NSubMove_45_19.v
+  lshift_reg_NSubUpdate_48_20:
+  - ./buggy_versions/lshift_reg_NSubUpdate_48_20/lshift_reg_NSubUpdate_48_20.v
+  lshift_reg_NSubUpdate_71_23:
+  - ./buggy_versions/lshift_reg_NSubUpdate_71_23/lshift_reg_NSubUpdate_71_23.v
+  lshift_reg_NSubUpdate_82_25:
+  - ./buggy_versions/lshift_reg_NSubUpdate_82_25/lshift_reg_NSubUpdate_82_25.v
+  lshift_reg_PointerDelete_73_23:
+  - ./buggy_versions/lshift_reg_PointerDelete_73_23/lshift_reg_PointerDelete_73_23.v
+  lshift_reg_PointerDelete_79_23:
+  - ./buggy_versions/lshift_reg_PointerDelete_79_23/lshift_reg_PointerDelete_79_23.v
+  lshift_reg_PointerDelete_84_25:
+  - ./buggy_versions/lshift_reg_PointerDelete_84_25/lshift_reg_PointerDelete_84_25.v
+  lshift_reg_PointerDelete_88_25:
+  - ./buggy_versions/lshift_reg_PointerDelete_88_25/lshift_reg_PointerDelete_88_25.v
+  lshift_reg_PointerInsert_65_22:
+  - ./buggy_versions/lshift_reg_PointerInsert_65_22/lshift_reg_PointerInsert_65_22.v
+  lshift_reg_PointerInsert_76_23:
+  - ./buggy_versions/lshift_reg_PointerInsert_76_23/lshift_reg_PointerInsert_76_23.v
+  lshift_reg_PointerUpdate_77_23:
+  - ./buggy_versions/lshift_reg_PointerUpdate_77_23/lshift_reg_PointerUpdate_77_23.v
+  lshift_reg_PointerUpdate_86_25:
+  - ./buggy_versions/lshift_reg_PointerUpdate_86_25/lshift_reg_PointerUpdate_86_25.v
+  lshift_reg_PointerUpdate_90_25:
+  - ./buggy_versions/lshift_reg_PointerUpdate_90_25/lshift_reg_PointerUpdate_90_25.v
+end_time: 1000
+got_df_matrix_errors: []
+mantra_base_dir: ./overall_coverage_analysis/v0_origin/mantra
+origin_base_dir: ./overall_coverage_analysis/v0_origin
+origin_build_directory: ./overall_coverage_analysis/v0_origin/build
+origin_origin_build_directory: null
+origin_origin_project_dir: null
+origin_source_files:
+- lshift_reg.v
+origin_version_name: v0_origin
+output_filename: output.txt
+overall_base_dir: ./overall_coverage_analysis
+project_dir: .
+project_name: lshift_reg
+source_dir: ''
+start_time: 0
+testbench: lshift_reg_tb_t1.v
+testbench_read_only: lshift_reg_tb_t1.v
+time_step: 10
+versions_got_exam_result:
+- lshift_reg_ExprDelete_75_23
+- lshift_reg_ExprInsert_67_22
+- lshift_reg_NSubInsert_34_12
+- lshift_reg_NSubMove_35_13
+- lshift_reg_NSubUpdate_82_25
+- lshift_reg_PointerDelete_88_25
+- lshift_reg_PointerUpdate_77_23
+- lshift_reg_NSubDelete_71_23
+- lshift_reg_NSubInsert_53_21
+- lshift_reg_NSubMove_45_19
+- lshift_reg_PointerDelete_84_25
+- lshift_reg_EdgeInsert_31_12
+- lshift_reg_PointerDelete_79_23
+- lshift_reg_PointerUpdate_90_25
+- lshift_reg_ExprInsert_75_23
+- lshift_reg_NSubInsert_IF_35_13
+- lshift_reg_NSubUpdate_71_23
+- lshift_reg_PointerDelete_73_23
+- lshift_reg_PointerInsert_65_22
+- lshift_reg_NSubInsert_47_19
+- lshift_reg_NSubInsert_IF_45_19
+- lshift_reg_PointerInsert_76_23
+- lshift_reg_ExprDelete_36_13
+- lshift_reg_NSubDelete_48_20
+- lshift_reg_NSubInsert_44_15
+- lshift_reg_NSubUpdate_48_20
+- lshift_reg_PointerUpdate_86_25
+- lshift_reg_NSubInsert_70_22

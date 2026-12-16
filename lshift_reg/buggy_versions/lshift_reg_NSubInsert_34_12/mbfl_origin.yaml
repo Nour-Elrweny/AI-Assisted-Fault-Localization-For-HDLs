@@ -1,0 +1,24 @@
+DEBUG: true
+OUTPUT: cov_test
+REPORT: CoverageReport
+THREAD_NUM: 6
+buggy_versions: null
+end_time: 1000
+got_df_matrix_errors: null
+mantra_base_dir: ''
+origin_base_dir: ''
+origin_build_directory: ''
+origin_origin_build_directory: ./overall_coverage_analysis/v0_origin/build
+origin_source_files:
+- lshift_reg_NSubInsert_34_12.v
+origin_version_name: v0_origin
+output_filename: output.txt
+overall_base_dir: ''
+project_dir: ./mantra/lshift_reg_NSubInsert_34_12
+project_name: lshift_reg_NSubInsert_34_12
+source_dir: ''
+start_time: 0
+testbench: lshift_reg_tb_t1.v
+testbench_read_only: lshift_reg_tb_t1.v
+time_step: 10
+versions_got_exam_result: null

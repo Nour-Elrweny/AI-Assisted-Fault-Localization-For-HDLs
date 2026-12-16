@@ -1,0 +1,3 @@
+0,1
+38,"""    if(reset==1'b1) begin\n"""
+39,"""        // counter_out <= #1 4'b0000;\n"""

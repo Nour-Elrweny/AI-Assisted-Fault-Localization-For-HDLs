@@ -1,0 +1,24 @@
+DEBUG: true
+OUTPUT: cov_test
+REPORT: CoverageReport
+THREAD_NUM: 6
+buggy_versions: {}
+end_time: 1000
+got_df_matrix_errors: []
+mantra_base_dir: ./overall_coverage_analysis/v0_origin/mantra
+origin_base_dir: ./overall_coverage_analysis/v0_origin
+origin_build_directory: ./overall_coverage_analysis/v0_origin/build
+origin_origin_build_directory: null
+origin_source_files:
+- decoder_3_to_8.v
+origin_version_name: v0_origin
+output_filename: output.txt
+overall_base_dir: ./overall_coverage_analysis
+project_dir: .
+project_name: decoder_3_to_8
+source_dir: ''
+start_time: 0
+testbench: decoder_3_to_8_tb_t1.v
+testbench_read_only: decoder_3_to_8_tb_t1.v
+time_step: 10
+versions_got_exam_result: []

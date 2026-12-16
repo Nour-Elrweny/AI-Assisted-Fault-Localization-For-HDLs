@@ -1,0 +1,3 @@
+0,1
+77,'  always @(posedge clock or posedge state) begin : OUTPUT_LOGIC\n'
+76,'\n'

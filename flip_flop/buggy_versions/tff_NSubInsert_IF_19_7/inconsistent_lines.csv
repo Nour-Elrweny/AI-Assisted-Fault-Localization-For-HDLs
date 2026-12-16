@@ -1,0 +1,6 @@
+0,1
+15,'      if(t) q <= ~q; \n'
+16,'      else q <= q;\n'
+18,'    end\n'
+17,'      q <= q;\n'
+14,'    else begin\n'

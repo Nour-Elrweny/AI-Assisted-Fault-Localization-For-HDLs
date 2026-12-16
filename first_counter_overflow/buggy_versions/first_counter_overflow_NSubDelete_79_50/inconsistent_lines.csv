@@ -1,0 +1,4 @@
+0,1
+32,'      end\n'
+31,'      begin\n'
+30,"""    if(counter_out == 4'b1111) begin\n"""

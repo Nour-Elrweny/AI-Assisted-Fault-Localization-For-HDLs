@@ -1,0 +1,3 @@
+0,1
+11,'\n'
+12,'  always @(posedge clk or posedge q) begin\n'

@@ -1,0 +1,3 @@
+0,1
+96,'        GNT1: begin\n'
+97,'          state <= #1 next_state;\n'

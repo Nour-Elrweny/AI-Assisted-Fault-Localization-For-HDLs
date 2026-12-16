@@ -1,0 +1,90 @@
+DEBUG: true
+OUTPUT: cov_test
+REPORT: CoverageReport
+THREAD_NUM: 6
+buggy_versions:
+  fsm_full_ssscrazy_buggy1_1:
+  - ./origin_buggy_versions2/fsm_full_ssscrazy_buggy1_1/fsm_full_ssscrazy_buggy1_1.v
+  fsm_full_ssscrazy_buggy1_2:
+  - ./origin_buggy_versions2/fsm_full_ssscrazy_buggy1_2/fsm_full_ssscrazy_buggy1_2.v
+  fsm_full_ssscrazy_buggy1_3:
+  - ./origin_buggy_versions2/fsm_full_ssscrazy_buggy1_3/fsm_full_ssscrazy_buggy1_3.v
+  fsm_full_ssscrazy_buggy2_1:
+  - ./origin_buggy_versions2/fsm_full_ssscrazy_buggy2_1/fsm_full_ssscrazy_buggy2_1.v
+  fsm_full_ssscrazy_buggy2_10:
+  - ./origin_buggy_versions2/fsm_full_ssscrazy_buggy2_10/fsm_full_ssscrazy_buggy2_10.v
+  fsm_full_ssscrazy_buggy2_11:
+  - ./origin_buggy_versions2/fsm_full_ssscrazy_buggy2_11/fsm_full_ssscrazy_buggy2_11.v
+  fsm_full_ssscrazy_buggy2_12:
+  - ./origin_buggy_versions2/fsm_full_ssscrazy_buggy2_12/fsm_full_ssscrazy_buggy2_12.v
+  fsm_full_ssscrazy_buggy2_13:
+  - ./origin_buggy_versions2/fsm_full_ssscrazy_buggy2_13/fsm_full_ssscrazy_buggy2_13.v
+  fsm_full_ssscrazy_buggy2_14:
+  - ./origin_buggy_versions2/fsm_full_ssscrazy_buggy2_14/fsm_full_ssscrazy_buggy2_14.v
+  fsm_full_ssscrazy_buggy2_15:
+  - ./origin_buggy_versions2/fsm_full_ssscrazy_buggy2_15/fsm_full_ssscrazy_buggy2_15.v
+  fsm_full_ssscrazy_buggy2_2:
+  - ./origin_buggy_versions2/fsm_full_ssscrazy_buggy2_2/fsm_full_ssscrazy_buggy2_2.v
+  fsm_full_ssscrazy_buggy2_3:
+  - ./origin_buggy_versions2/fsm_full_ssscrazy_buggy2_3/fsm_full_ssscrazy_buggy2_3.v
+  fsm_full_ssscrazy_buggy2_4:
+  - ./origin_buggy_versions2/fsm_full_ssscrazy_buggy2_4/fsm_full_ssscrazy_buggy2_4.v
+  fsm_full_ssscrazy_buggy2_5:
+  - ./origin_buggy_versions2/fsm_full_ssscrazy_buggy2_5/fsm_full_ssscrazy_buggy2_5.v
+  fsm_full_ssscrazy_buggy2_6:
+  - ./origin_buggy_versions2/fsm_full_ssscrazy_buggy2_6/fsm_full_ssscrazy_buggy2_6.v
+  fsm_full_ssscrazy_buggy2_7:
+  - ./origin_buggy_versions2/fsm_full_ssscrazy_buggy2_7/fsm_full_ssscrazy_buggy2_7.v
+  fsm_full_ssscrazy_buggy2_8:
+  - ./origin_buggy_versions2/fsm_full_ssscrazy_buggy2_8/fsm_full_ssscrazy_buggy2_8.v
+  fsm_full_ssscrazy_buggy2_9:
+  - ./origin_buggy_versions2/fsm_full_ssscrazy_buggy2_9/fsm_full_ssscrazy_buggy2_9.v
+  fsm_full_wadden_buggy1_1:
+  - ./origin_buggy_versions2/fsm_full_wadden_buggy1_1/fsm_full_wadden_buggy1_1.v
+  fsm_full_wadden_buggy2_1:
+  - ./origin_buggy_versions2/fsm_full_wadden_buggy2_1/fsm_full_wadden_buggy2_1.v
+  fsm_full_wadden_buggy2_2:
+  - ./origin_buggy_versions2/fsm_full_wadden_buggy2_2/fsm_full_wadden_buggy2_2.v
+  fsm_full_wadden_buggy2_3:
+  - ./origin_buggy_versions2/fsm_full_wadden_buggy2_3/fsm_full_wadden_buggy2_3.v
+end_time: 1000
+got_df_matrix_errors: []
+mantra_base_dir: ./overall_coverage_analysis/v0_origin/mantra
+origin_base_dir: ./overall_coverage_analysis/v0_origin
+origin_build_directory: ./overall_coverage_analysis/v0_origin/build
+origin_origin_build_directory: null
+origin_source_files:
+- fsm_full.v
+origin_version_name: v0_origin
+output_filename: output.txt
+overall_base_dir: ./overall_coverage_analysis
+project_dir: .
+project_name: fsm_full
+source_dir: ''
+start_time: 0
+testbench: fsm_full_tb_t1.v
+testbench_read_only: fsm_full_tb_t1.v
+time_step: 10
+versions_got_exam_result:
+- fsm_full_ssscrazy_buggy1_1
+- fsm_full_ssscrazy_buggy1_2
+- fsm_full_ssscrazy_buggy1_3
+- fsm_full_ssscrazy_buggy2_1
+- fsm_full_ssscrazy_buggy2_10
+- fsm_full_ssscrazy_buggy2_11
+- fsm_full_ssscrazy_buggy2_12
+- fsm_full_ssscrazy_buggy2_13
+- fsm_full_ssscrazy_buggy2_14
+- fsm_full_ssscrazy_buggy2_15
+- fsm_full_ssscrazy_buggy2_2
+- fsm_full_ssscrazy_buggy2_3
+- fsm_full_ssscrazy_buggy2_4
+- fsm_full_ssscrazy_buggy2_5
+- fsm_full_ssscrazy_buggy2_6
+- fsm_full_ssscrazy_buggy2_7
+- fsm_full_ssscrazy_buggy2_8
+- fsm_full_ssscrazy_buggy2_9
+- fsm_full_wadden_buggy1_1
+- fsm_full_wadden_buggy2_1
+- fsm_full_wadden_buggy2_2
+- fsm_full_wadden_buggy2_3

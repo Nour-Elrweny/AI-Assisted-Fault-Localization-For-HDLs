@@ -1,0 +1,3 @@
+0,1
+38,'  always @(state or posedge req_0 or req_1 or req_2 or req_3) begin\n'
+37,'\n'
