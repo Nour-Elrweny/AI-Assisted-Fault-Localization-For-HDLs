@@ -1,0 +1,16 @@
+Variant: square_wave_PointerInsert_35_14
+RTL: D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\Signal_generation\square_wave\mantra\square_wave_PointerInsert_35_14\square_wave_PointerInsert_35_14.v
+Testbench: D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\Signal_generation\square_wave\new_testbench_enhanced.v
+Questa random seed: 1
+
+>>> C:\questasim64_2021.1\win64\vlib.EXE work
+
+>>> C:\questasim64_2021.1\win64\vlog.EXE -sv -work work "D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\Signal_generation\square_wave\mantra\square_wave_PointerInsert_35_14\square_wave_PointerInsert_35_14.v" "D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\Signal_generation\square_wave\new_testbench_enhanced.v"
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+Start time: 07:34:31 on Dec 19,2026
+vlog -sv -work work D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\Signal_generation\square_wave\mantra\square_wave_PointerInsert_35_14\square_wave_PointerInsert_35_14.v D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\Signal_generation\square_wave\new_testbench_enhanced.v 
+-- Compiling module square_wave
+** Error (suppressible): D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\Signal_generation\square_wave\mantra\square_wave_PointerInsert_35_14\square_wave_PointerInsert_35_14.v(18): (vlog-10008) Too many indices (1) for array type clk (dimensionality 0).
+-- Compiling module square_wave_tb
+End time: 07:34:31 on Dec 19,2026, Elapsed time: 0:00:00
+Errors: 1, Warnings: 0

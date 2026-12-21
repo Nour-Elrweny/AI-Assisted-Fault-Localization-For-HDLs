@@ -1,0 +1,94 @@
+{
+  "category": "Miscellaneous",
+  "design": "ROM",
+  "variant": "ROM_PointerUpdate_52_13",
+  "variant_path": "RTLLM/Miscellaneous/RISC-V/ROM/mantra/ROM_PointerUpdate_52_13/ROM_PointerUpdate_52_13.v",
+  "simulation_timeout_seconds": 120,
+  "simulation_status": "completed",
+  "testbench_status": "failed",
+  "observable_mismatch": true,
+  "mismatch_count": 40,
+  "mismatches": [
+    {
+      "start_time": "21",
+      "end_time": "30",
+      "signal": "dout_tb",
+      "expected": "c2c2",
+      "actual": "xxxx",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "51",
+      "end_time": "60",
+      "signal": "dout_tb",
+      "expected": "c2c2",
+      "actual": "xxxx",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "81",
+      "end_time": "90",
+      "signal": "dout_tb",
+      "expected": "xxxx",
+      "actual": "c2c2",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "291",
+      "end_time": "300",
+      "signal": "dout_tb",
+      "expected": "c2c2",
+      "actual": "xxxx",
+      "mismatch_samples": 10
+    }
+  ],
+  "mismatch_event_count": 4,
+  "affected_outputs": [
+    "dout_tb"
+  ],
+  "mismatches_truncated": false,
+  "comparison_format": "consecutive_signal_events_v1",
+  "mismatch_detail_limit": 30,
+  "classification": "observable_mutation",
+  "error_type": "functional_mismatch",
+  "error_message": null,
+  "comparison_status": "compared",
+  "trace_status": "available",
+  "trace_error": null,
+  "reference_testbench_status": "passed",
+  "reference_trace_path": "questa_results/Miscellaneous/ROM/original.outputs.csv",
+  "reference_validation": "checker_passed",
+  "expected_trace_path": "questa_results/Miscellaneous/ROM/original.outputs.csv",
+  "actual_trace_path": "questa_results/Miscellaneous/ROM/ROM_PointerUpdate_52_13.outputs.csv",
+  "trace_path": "questa_results/Miscellaneous/ROM/ROM_PointerUpdate_52_13.outputs.csv",
+  "log_path": "questa_results/Miscellaneous/ROM/ROM_PointerUpdate_52_13.log",
+  "result_source": "simulated",
+  "fingerprint": {
+    "rtl": "26209ae873b9bddc76b856548b4d0ad05ef0337e5b0829d7770f2c9c6b4b80be",
+    "testbench": "f36b403392b9005a67b6a04c3975821efcf4a02f19e4e303bd02ba427a44a72c",
+    "original_rtl": "4cd1183899c88635912efd1b788f05bdcb3cab43d05d0aaf9a926d0bd22450c2",
+    "seed": 1,
+    "simulation_timeout_seconds": 120,
+    "compile_timeout_seconds": 120,
+    "max_mismatch_details": 30,
+    "comparison_timeout_seconds": 120,
+    "schema": 1
+  },
+  "baseline_identity": {
+    "fingerprint": {
+      "rtl": "4cd1183899c88635912efd1b788f05bdcb3cab43d05d0aaf9a926d0bd22450c2",
+      "testbench": "f36b403392b9005a67b6a04c3975821efcf4a02f19e4e303bd02ba427a44a72c",
+      "original_rtl": "4cd1183899c88635912efd1b788f05bdcb3cab43d05d0aaf9a926d0bd22450c2",
+      "seed": 1,
+      "simulation_timeout_seconds": 120,
+      "compile_timeout_seconds": 120,
+      "max_mismatch_details": 30,
+      "comparison_timeout_seconds": 120,
+      "schema": 1
+    },
+    "classification": "reference_design",
+    "trace_path": "questa_results/Miscellaneous/ROM/original.outputs.csv",
+    "trace_size": 3925,
+    "trace_mtime_ns": 1797650490431212800
+  }
+}

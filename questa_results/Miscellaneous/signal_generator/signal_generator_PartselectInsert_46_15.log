@@ -1,0 +1,19 @@
+Variant: signal_generator_PartselectInsert_46_15
+RTL: D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\Signal_generation\signal_generator\mantra\signal_generator_PartselectInsert_46_15\signal_generator_PartselectInsert_46_15.v
+Testbench: D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\Signal_generation\signal_generator\new_testbench_enhanced.v
+Questa random seed: 1
+Using memory input D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\Signal_generation\signal_generator\tri_gen.txt for ../../../tri_gen.txt
+
+>>> C:\questasim64_2021.1\win64\vlib.EXE work
+
+>>> C:\questasim64_2021.1\win64\vlog.EXE -sv -work work "D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\Signal_generation\signal_generator\mantra\signal_generator_PartselectInsert_46_15\signal_generator_PartselectInsert_46_15.v" "D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\Signal_generation\signal_generator\new_testbench_enhanced.v"
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+Start time: 06:57:52 on Dec 19,2026
+vlog -sv -work work D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\Signal_generation\signal_generator\mantra\signal_generator_PartselectInsert_46_15\signal_generator_PartselectInsert_46_15.v D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\Signal_generation\signal_generator\new_testbench_enhanced.v 
+-- Compiling module signal_generator
+** Error: D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\Signal_generation\signal_generator\mantra\signal_generator_PartselectInsert_46_15\signal_generator_PartselectInsert_46_15.v(17): (vlog-3373) Range of part-select [4:29] into 'state' [1:0] is reversed.
+** Warning: D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\Signal_generation\signal_generator\mantra\signal_generator_PartselectInsert_46_15\signal_generator_PartselectInsert_46_15.v(17): (vlog-2697) MSB 4 of part-select into 'state' is out of bounds.
+** Warning: D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\Signal_generation\signal_generator\mantra\signal_generator_PartselectInsert_46_15\signal_generator_PartselectInsert_46_15.v(17): (vlog-2697) LSB 29 of part-select into 'state' is out of bounds.
+-- Compiling module tb_signal_generator
+End time: 06:57:52 on Dec 19,2026, Elapsed time: 0:00:00
+Errors: 1, Warnings: 2

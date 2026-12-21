@@ -1,0 +1,110 @@
+{
+  "category": "Miscellaneous",
+  "design": "freq_div",
+  "variant": "freq_div_NSubUpdate_111_34",
+  "variant_path": "RTLLM/Miscellaneous/Frequency_divider/freq_div/mantra/freq_div_NSubUpdate_111_34/freq_div_NSubUpdate_111_34.v",
+  "simulation_timeout_seconds": 120,
+  "simulation_status": "completed",
+  "testbench_status": "failed",
+  "observable_mismatch": true,
+  "mismatch_count": 2979,
+  "mismatches": [
+    {
+      "start_time": "1",
+      "end_time": "515",
+      "signal": "out3",
+      "expected": "0",
+      "actual": "x",
+      "mismatch_samples": 515
+    },
+    {
+      "start_time": "516",
+      "end_time": "1015",
+      "signal": "out3",
+      "expected": "1",
+      "actual": "x",
+      "mismatch_samples": 500
+    },
+    {
+      "start_time": "1016",
+      "end_time": "1745",
+      "signal": "out3",
+      "expected": "0",
+      "actual": "x",
+      "mismatch_samples": 730
+    },
+    {
+      "start_time": "1746",
+      "end_time": "1955",
+      "signal": "out3",
+      "expected": "1",
+      "actual": "x",
+      "mismatch_samples": 210
+    },
+    {
+      "start_time": "1956",
+      "end_time": "2485",
+      "signal": "out3",
+      "expected": "0",
+      "actual": "x",
+      "mismatch_samples": 530
+    },
+    {
+      "start_time": "2486",
+      "end_time": "2979",
+      "signal": "out3",
+      "expected": "1",
+      "actual": "x",
+      "mismatch_samples": 494
+    }
+  ],
+  "mismatch_event_count": 6,
+  "affected_outputs": [
+    "out3"
+  ],
+  "mismatches_truncated": false,
+  "comparison_format": "consecutive_signal_events_v1",
+  "mismatch_detail_limit": 30,
+  "classification": "observable_mutation",
+  "error_type": "functional_mismatch",
+  "error_message": null,
+  "comparison_status": "compared",
+  "trace_status": "available",
+  "trace_error": null,
+  "reference_testbench_status": "passed",
+  "reference_trace_path": "questa_results/Miscellaneous/freq_div/original.outputs.csv",
+  "reference_validation": "checker_passed",
+  "expected_trace_path": "questa_results/Miscellaneous/freq_div/original.outputs.csv",
+  "actual_trace_path": "questa_results/Miscellaneous/freq_div/freq_div_NSubUpdate_111_34.outputs.csv",
+  "trace_path": "questa_results/Miscellaneous/freq_div/freq_div_NSubUpdate_111_34.outputs.csv",
+  "log_path": "questa_results/Miscellaneous/freq_div/freq_div_NSubUpdate_111_34.log",
+  "result_source": "simulated",
+  "fingerprint": {
+    "rtl": "d076324c8720daa419fc04e31c6540fb70bbb3140fa3fea29e1e65544475833a",
+    "testbench": "6899a060a6daa533357df79a548b54704cbd0ab9e27b8b0bf289c8a4a9df18c0",
+    "original_rtl": "a73b87a7e66269f59fc604dda73ef3b7b3fdfd6fc6d752f86df109676de44a2d",
+    "seed": 1,
+    "simulation_timeout_seconds": 120,
+    "compile_timeout_seconds": 120,
+    "max_mismatch_details": 30,
+    "comparison_timeout_seconds": 120,
+    "schema": 1
+  },
+  "baseline_identity": {
+    "fingerprint": {
+      "rtl": "a73b87a7e66269f59fc604dda73ef3b7b3fdfd6fc6d752f86df109676de44a2d",
+      "testbench": "6899a060a6daa533357df79a548b54704cbd0ab9e27b8b0bf289c8a4a9df18c0",
+      "original_rtl": "a73b87a7e66269f59fc604dda73ef3b7b3fdfd6fc6d752f86df109676de44a2d",
+      "seed": 1,
+      "simulation_timeout_seconds": 120,
+      "compile_timeout_seconds": 120,
+      "max_mismatch_details": 30,
+      "comparison_timeout_seconds": 120,
+      "schema": 1
+    },
+    "classification": "reference_design",
+    "trace_path": "questa_results/Miscellaneous/freq_div/original.outputs.csv",
+    "trace_size": 49559,
+    "trace_mtime_ns": 1797604159548564000
+  }
+}

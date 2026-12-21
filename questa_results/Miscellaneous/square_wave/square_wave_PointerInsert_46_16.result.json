@@ -1,0 +1,302 @@
+{
+  "category": "Miscellaneous",
+  "design": "square_wave",
+  "variant": "square_wave_PointerInsert_46_16",
+  "variant_path": "RTLLM/Miscellaneous/Signal_generation/square_wave/mantra/square_wave_PointerInsert_46_16/square_wave_PointerInsert_46_16.v",
+  "simulation_timeout_seconds": 120,
+  "simulation_status": "completed",
+  "testbench_status": "inconclusive",
+  "observable_mismatch": true,
+  "mismatch_count": 7240,
+  "mismatches": [
+    {
+      "start_time": "226",
+      "end_time": "235",
+      "signal": "wave_out_tb",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "236",
+      "end_time": "245",
+      "signal": "wave_out_tb",
+      "expected": "0",
+      "actual": "1",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "266",
+      "end_time": "275",
+      "signal": "wave_out_tb",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "276",
+      "end_time": "285",
+      "signal": "wave_out_tb",
+      "expected": "0",
+      "actual": "1",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "306",
+      "end_time": "315",
+      "signal": "wave_out_tb",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "316",
+      "end_time": "325",
+      "signal": "wave_out_tb",
+      "expected": "0",
+      "actual": "1",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "346",
+      "end_time": "355",
+      "signal": "wave_out_tb",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "356",
+      "end_time": "365",
+      "signal": "wave_out_tb",
+      "expected": "0",
+      "actual": "1",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "386",
+      "end_time": "395",
+      "signal": "wave_out_tb",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "396",
+      "end_time": "5495",
+      "signal": "wave_out_tb",
+      "expected": "0",
+      "actual": "1",
+      "mismatch_samples": 5100
+    },
+    {
+      "start_time": "5516",
+      "end_time": "5525",
+      "signal": "wave_out_tb",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "5536",
+      "end_time": "5545",
+      "signal": "wave_out_tb",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "5556",
+      "end_time": "5565",
+      "signal": "wave_out_tb",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "5576",
+      "end_time": "5585",
+      "signal": "wave_out_tb",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "5596",
+      "end_time": "5605",
+      "signal": "wave_out_tb",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "5616",
+      "end_time": "5625",
+      "signal": "wave_out_tb",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "5636",
+      "end_time": "5645",
+      "signal": "wave_out_tb",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "5656",
+      "end_time": "5665",
+      "signal": "wave_out_tb",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "5676",
+      "end_time": "5685",
+      "signal": "wave_out_tb",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "5696",
+      "end_time": "5705",
+      "signal": "wave_out_tb",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "5716",
+      "end_time": "5725",
+      "signal": "wave_out_tb",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "5736",
+      "end_time": "5745",
+      "signal": "wave_out_tb",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "5756",
+      "end_time": "5765",
+      "signal": "wave_out_tb",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "5776",
+      "end_time": "5785",
+      "signal": "wave_out_tb",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "5796",
+      "end_time": "7205",
+      "signal": "wave_out_tb",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 1410
+    },
+    {
+      "start_time": "7516",
+      "end_time": "7525",
+      "signal": "wave_out_tb",
+      "expected": "0",
+      "actual": "1",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "7536",
+      "end_time": "7545",
+      "signal": "wave_out_tb",
+      "expected": "0",
+      "actual": "1",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "7556",
+      "end_time": "7565",
+      "signal": "wave_out_tb",
+      "expected": "0",
+      "actual": "1",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "7576",
+      "end_time": "7585",
+      "signal": "wave_out_tb",
+      "expected": "0",
+      "actual": "1",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "7596",
+      "end_time": "8055",
+      "signal": "wave_out_tb",
+      "expected": "0",
+      "actual": "1",
+      "mismatch_samples": 460
+    }
+  ],
+  "mismatch_event_count": 30,
+  "affected_outputs": [
+    "wave_out_tb"
+  ],
+  "mismatches_truncated": false,
+  "comparison_format": "consecutive_signal_events_v1",
+  "mismatch_detail_limit": 30,
+  "classification": "observable_mutation",
+  "error_type": "functional_mismatch",
+  "error_message": null,
+  "comparison_status": "compared",
+  "trace_status": "available",
+  "trace_error": null,
+  "reference_testbench_status": "inconclusive",
+  "reference_trace_path": "questa_results/Miscellaneous/square_wave/original.outputs.csv",
+  "reference_validation": "checker_inconclusive",
+  "expected_trace_path": "questa_results/Miscellaneous/square_wave/original.outputs.csv",
+  "actual_trace_path": "questa_results/Miscellaneous/square_wave/square_wave_PointerInsert_46_16.outputs.csv",
+  "trace_path": "questa_results/Miscellaneous/square_wave/square_wave_PointerInsert_46_16.outputs.csv",
+  "log_path": "questa_results/Miscellaneous/square_wave/square_wave_PointerInsert_46_16.log",
+  "result_source": "simulated",
+  "fingerprint": {
+    "rtl": "d1916cf7181bb8f5bf1da4d22c37251e54eb8093a38c688bb3999f16f253c6cc",
+    "testbench": "2f210e30ad742ba9aaec2f22e0730bbae6e5f033d3e596538221dab49d95fbd8",
+    "original_rtl": "94a2cf7c9dda3e779dc1df3da9ba75596d624434f621e2f77616eea1fb53e550",
+    "seed": 1,
+    "simulation_timeout_seconds": 120,
+    "compile_timeout_seconds": 120,
+    "max_mismatch_details": 30,
+    "comparison_timeout_seconds": 120,
+    "schema": 1
+  },
+  "baseline_identity": {
+    "fingerprint": {
+      "rtl": "94a2cf7c9dda3e779dc1df3da9ba75596d624434f621e2f77616eea1fb53e550",
+      "testbench": "2f210e30ad742ba9aaec2f22e0730bbae6e5f033d3e596538221dab49d95fbd8",
+      "original_rtl": "94a2cf7c9dda3e779dc1df3da9ba75596d624434f621e2f77616eea1fb53e550",
+      "seed": 1,
+      "simulation_timeout_seconds": 120,
+      "compile_timeout_seconds": 120,
+      "max_mismatch_details": 30,
+      "comparison_timeout_seconds": 120,
+      "schema": 1
+    },
+    "classification": "reference_design",
+    "trace_path": "questa_results/Miscellaneous/square_wave/original.outputs.csv",
+    "trace_size": 94987,
+    "trace_mtime_ns": 1797656850213690600
+  }
+}

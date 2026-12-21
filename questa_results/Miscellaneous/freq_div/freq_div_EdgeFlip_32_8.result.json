@@ -1,0 +1,302 @@
+{
+  "category": "Miscellaneous",
+  "design": "freq_div",
+  "variant": "freq_div_EdgeFlip_32_8",
+  "variant_path": "RTLLM/Miscellaneous/Frequency_divider/freq_div/mantra/freq_div_EdgeFlip_32_8/freq_div_EdgeFlip_32_8.v",
+  "simulation_timeout_seconds": 120,
+  "simulation_status": "completed",
+  "testbench_status": "failed",
+  "observable_mismatch": true,
+  "mismatch_count": 1454,
+  "mismatches": [
+    {
+      "start_time": "26",
+      "end_time": "30",
+      "signal": "out1",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 5
+    },
+    {
+      "start_time": "36",
+      "end_time": "40",
+      "signal": "out1",
+      "expected": "0",
+      "actual": "1",
+      "mismatch_samples": 5
+    },
+    {
+      "start_time": "46",
+      "end_time": "50",
+      "signal": "out1",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 5
+    },
+    {
+      "start_time": "56",
+      "end_time": "60",
+      "signal": "out1",
+      "expected": "0",
+      "actual": "1",
+      "mismatch_samples": 5
+    },
+    {
+      "start_time": "66",
+      "end_time": "70",
+      "signal": "out1",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 5
+    },
+    {
+      "start_time": "76",
+      "end_time": "80",
+      "signal": "out1",
+      "expected": "0",
+      "actual": "1",
+      "mismatch_samples": 5
+    },
+    {
+      "start_time": "86",
+      "end_time": "90",
+      "signal": "out1",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 5
+    },
+    {
+      "start_time": "96",
+      "end_time": "100",
+      "signal": "out1",
+      "expected": "0",
+      "actual": "1",
+      "mismatch_samples": 5
+    },
+    {
+      "start_time": "106",
+      "end_time": "110",
+      "signal": "out1",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 5
+    },
+    {
+      "start_time": "116",
+      "end_time": "120",
+      "signal": "out1",
+      "expected": "0",
+      "actual": "1",
+      "mismatch_samples": 5
+    },
+    {
+      "start_time": "126",
+      "end_time": "130",
+      "signal": "out1",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 5
+    },
+    {
+      "start_time": "136",
+      "end_time": "140",
+      "signal": "out1",
+      "expected": "0",
+      "actual": "1",
+      "mismatch_samples": 5
+    },
+    {
+      "start_time": "146",
+      "end_time": "150",
+      "signal": "out1",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 5
+    },
+    {
+      "start_time": "156",
+      "end_time": "160",
+      "signal": "out1",
+      "expected": "0",
+      "actual": "1",
+      "mismatch_samples": 5
+    },
+    {
+      "start_time": "166",
+      "end_time": "170",
+      "signal": "out1",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 5
+    },
+    {
+      "start_time": "176",
+      "end_time": "180",
+      "signal": "out1",
+      "expected": "0",
+      "actual": "1",
+      "mismatch_samples": 5
+    },
+    {
+      "start_time": "186",
+      "end_time": "190",
+      "signal": "out1",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 5
+    },
+    {
+      "start_time": "196",
+      "end_time": "200",
+      "signal": "out1",
+      "expected": "0",
+      "actual": "1",
+      "mismatch_samples": 5
+    },
+    {
+      "start_time": "206",
+      "end_time": "210",
+      "signal": "out1",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 5
+    },
+    {
+      "start_time": "216",
+      "end_time": "220",
+      "signal": "out1",
+      "expected": "0",
+      "actual": "1",
+      "mismatch_samples": 5
+    },
+    {
+      "start_time": "226",
+      "end_time": "230",
+      "signal": "out1",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 5
+    },
+    {
+      "start_time": "236",
+      "end_time": "240",
+      "signal": "out1",
+      "expected": "0",
+      "actual": "1",
+      "mismatch_samples": 5
+    },
+    {
+      "start_time": "246",
+      "end_time": "250",
+      "signal": "out1",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 5
+    },
+    {
+      "start_time": "256",
+      "end_time": "260",
+      "signal": "out1",
+      "expected": "0",
+      "actual": "1",
+      "mismatch_samples": 5
+    },
+    {
+      "start_time": "266",
+      "end_time": "270",
+      "signal": "out1",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 5
+    },
+    {
+      "start_time": "276",
+      "end_time": "280",
+      "signal": "out1",
+      "expected": "0",
+      "actual": "1",
+      "mismatch_samples": 5
+    },
+    {
+      "start_time": "286",
+      "end_time": "290",
+      "signal": "out1",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 5
+    },
+    {
+      "start_time": "296",
+      "end_time": "300",
+      "signal": "out1",
+      "expected": "0",
+      "actual": "1",
+      "mismatch_samples": 5
+    },
+    {
+      "start_time": "306",
+      "end_time": "310",
+      "signal": "out1",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 5
+    },
+    {
+      "start_time": "316",
+      "end_time": "320",
+      "signal": "out1",
+      "expected": "0",
+      "actual": "1",
+      "mismatch_samples": 5
+    }
+  ],
+  "mismatch_event_count": 291,
+  "affected_outputs": [
+    "out1"
+  ],
+  "mismatches_truncated": true,
+  "comparison_format": "consecutive_signal_events_v1",
+  "mismatch_detail_limit": 30,
+  "classification": "observable_mutation",
+  "error_type": "functional_mismatch",
+  "error_message": null,
+  "comparison_status": "compared",
+  "trace_status": "available",
+  "trace_error": null,
+  "reference_testbench_status": "passed",
+  "reference_trace_path": "questa_results/Miscellaneous/freq_div/original.outputs.csv",
+  "reference_validation": "checker_passed",
+  "expected_trace_path": "questa_results/Miscellaneous/freq_div/original.outputs.csv",
+  "actual_trace_path": "questa_results/Miscellaneous/freq_div/freq_div_EdgeFlip_32_8.outputs.csv",
+  "trace_path": "questa_results/Miscellaneous/freq_div/freq_div_EdgeFlip_32_8.outputs.csv",
+  "log_path": "questa_results/Miscellaneous/freq_div/freq_div_EdgeFlip_32_8.log",
+  "result_source": "simulated",
+  "fingerprint": {
+    "rtl": "4309bc202c01a07dc4e2949bd369b68725f8178b47c68549c71bd4740fe81f86",
+    "testbench": "6899a060a6daa533357df79a548b54704cbd0ab9e27b8b0bf289c8a4a9df18c0",
+    "original_rtl": "a73b87a7e66269f59fc604dda73ef3b7b3fdfd6fc6d752f86df109676de44a2d",
+    "seed": 1,
+    "simulation_timeout_seconds": 120,
+    "compile_timeout_seconds": 120,
+    "max_mismatch_details": 30,
+    "comparison_timeout_seconds": 120,
+    "schema": 1
+  },
+  "baseline_identity": {
+    "fingerprint": {
+      "rtl": "a73b87a7e66269f59fc604dda73ef3b7b3fdfd6fc6d752f86df109676de44a2d",
+      "testbench": "6899a060a6daa533357df79a548b54704cbd0ab9e27b8b0bf289c8a4a9df18c0",
+      "original_rtl": "a73b87a7e66269f59fc604dda73ef3b7b3fdfd6fc6d752f86df109676de44a2d",
+      "seed": 1,
+      "simulation_timeout_seconds": 120,
+      "compile_timeout_seconds": 120,
+      "max_mismatch_details": 30,
+      "comparison_timeout_seconds": 120,
+      "schema": 1
+    },
+    "classification": "reference_design",
+    "trace_path": "questa_results/Miscellaneous/freq_div/original.outputs.csv",
+    "trace_size": 49559,
+    "trace_mtime_ns": 1797604159548564000
+  }
+}

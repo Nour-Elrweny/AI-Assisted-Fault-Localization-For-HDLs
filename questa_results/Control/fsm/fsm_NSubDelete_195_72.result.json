@@ -1,0 +1,102 @@
+{
+  "category": "Control",
+  "design": "fsm",
+  "variant": "fsm_NSubDelete_195_72",
+  "variant_path": "RTLLM/Control/Finite_State_Machine/fsm/mantra/fsm_NSubDelete_195_72/fsm_NSubDelete_195_72.v",
+  "simulation_timeout_seconds": 120,
+  "simulation_status": "completed",
+  "testbench_status": "failed",
+  "observable_mismatch": true,
+  "mismatch_count": 42,
+  "mismatches": [
+    {
+      "start_time": "126",
+      "end_time": "130",
+      "signal": "MATCH",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 5
+    },
+    {
+      "start_time": "156",
+      "end_time": "165",
+      "signal": "MATCH",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "206",
+      "end_time": "215",
+      "signal": "MATCH",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "396",
+      "end_time": "405",
+      "signal": "MATCH",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "436",
+      "end_time": "442",
+      "signal": "MATCH",
+      "expected": "1",
+      "actual": "0",
+      "mismatch_samples": 7
+    }
+  ],
+  "mismatch_event_count": 5,
+  "affected_outputs": [
+    "MATCH"
+  ],
+  "mismatches_truncated": false,
+  "comparison_format": "consecutive_signal_events_v1",
+  "mismatch_detail_limit": 30,
+  "classification": "observable_mutation",
+  "error_type": "functional_mismatch",
+  "error_message": null,
+  "comparison_status": "compared",
+  "trace_status": "available",
+  "trace_error": null,
+  "reference_testbench_status": "passed",
+  "reference_trace_path": "questa_results/Control/fsm/original.outputs.csv",
+  "reference_validation": "checker_passed",
+  "expected_trace_path": "questa_results/Control/fsm/original.outputs.csv",
+  "actual_trace_path": "questa_results/Control/fsm/fsm_NSubDelete_195_72.outputs.csv",
+  "trace_path": "questa_results/Control/fsm/fsm_NSubDelete_195_72.outputs.csv",
+  "log_path": "questa_results/Control/fsm/fsm_NSubDelete_195_72.log",
+  "result_source": "simulated",
+  "fingerprint": {
+    "rtl": "9981b384460e7db10240c65bacdd530e3b84c97adbd8e0cc0f3c698795eb6c99",
+    "testbench": "d0f3df9e9200be364a4d54a4c8a8e6e06a36b2b65e1e6ae5c3c073dd74a3cb0c",
+    "original_rtl": "17dd0f0ad362f4e953be64789cbd7fd295b5bbd5dc6121913396e708868f6125",
+    "seed": 1,
+    "simulation_timeout_seconds": 120,
+    "compile_timeout_seconds": 120,
+    "max_mismatch_details": 30,
+    "comparison_timeout_seconds": 120,
+    "schema": 1
+  },
+  "baseline_identity": {
+    "fingerprint": {
+      "rtl": "17dd0f0ad362f4e953be64789cbd7fd295b5bbd5dc6121913396e708868f6125",
+      "testbench": "d0f3df9e9200be364a4d54a4c8a8e6e06a36b2b65e1e6ae5c3c073dd74a3cb0c",
+      "original_rtl": "17dd0f0ad362f4e953be64789cbd7fd295b5bbd5dc6121913396e708868f6125",
+      "seed": 1,
+      "simulation_timeout_seconds": 120,
+      "compile_timeout_seconds": 120,
+      "max_mismatch_details": 30,
+      "comparison_timeout_seconds": 120,
+      "schema": 1
+    },
+    "classification": "reference_design",
+    "trace_path": "questa_results/Control/fsm/original.outputs.csv",
+    "trace_size": 4326,
+    "trace_mtime_ns": 1797579682034224700
+  }
+}

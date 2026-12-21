@@ -1,0 +1,18 @@
+Variant: instr_reg_PartselectInsert_87_22
+RTL: D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\RISC-V\instr_reg\mantra\instr_reg_PartselectInsert_87_22\instr_reg_PartselectInsert_87_22.v
+Testbench: D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\RISC-V\instr_reg\new_testbench_enhanced.v
+Questa random seed: 1
+
+>>> C:\questasim64_2021.1\win64\vlib.EXE work
+
+>>> C:\questasim64_2021.1\win64\vlog.EXE -sv -work work "D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\RISC-V\instr_reg\mantra\instr_reg_PartselectInsert_87_22\instr_reg_PartselectInsert_87_22.v" "D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\RISC-V\instr_reg\new_testbench_enhanced.v"
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+Start time: 02:25:08 on Dec 19,2026
+vlog -sv -work work D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\RISC-V\instr_reg\mantra\instr_reg_PartselectInsert_87_22\instr_reg_PartselectInsert_87_22.v D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\RISC-V\instr_reg\new_testbench_enhanced.v 
+-- Compiling module instr_reg
+** Error: D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\RISC-V\instr_reg\mantra\instr_reg_PartselectInsert_87_22\instr_reg_PartselectInsert_87_22.v(25): (vlog-3373) Range of part-select [6:14] into 'fetch' [1:0] is reversed.
+** Warning: D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\RISC-V\instr_reg\mantra\instr_reg_PartselectInsert_87_22\instr_reg_PartselectInsert_87_22.v(25): (vlog-2697) MSB 6 of part-select into 'fetch' is out of bounds.
+** Warning: D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\RISC-V\instr_reg\mantra\instr_reg_PartselectInsert_87_22\instr_reg_PartselectInsert_87_22.v(25): (vlog-2697) LSB 14 of part-select into 'fetch' is out of bounds.
+-- Compiling module instr_reg_tb
+End time: 02:25:08 on Dec 19,2026, Elapsed time: 0:00:00
+Errors: 1, Warnings: 2

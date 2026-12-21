@@ -1,0 +1,15 @@
+Variant: ROM_EdgeInsert_63_19
+RTL: D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\RISC-V\ROM\mantra\ROM_EdgeInsert_63_19\ROM_EdgeInsert_63_19.v
+Testbench: D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\RISC-V\ROM\new_testbench_enhanced.v
+Questa random seed: 1
+
+>>> C:\questasim64_2021.1\win64\vlib.EXE work
+
+>>> C:\questasim64_2021.1\win64\vlog.EXE -sv -work work "D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\RISC-V\ROM\mantra\ROM_EdgeInsert_63_19\ROM_EdgeInsert_63_19.v" "D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\RISC-V\ROM\new_testbench_enhanced.v"
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+Start time: 05:26:04 on Dec 19,2026
+vlog -sv -work work D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\RISC-V\ROM\mantra\ROM_EdgeInsert_63_19\ROM_EdgeInsert_63_19.v D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\RISC-V\ROM\new_testbench_enhanced.v 
+-- Compiling module ROM
+** Error: (vlog-13069) D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\RISC-V\ROM\mantra\ROM_EdgeInsert_63_19\ROM_EdgeInsert_63_19.v(19): near "or": syntax error, unexpected or, expecting ')'.
+End time: 05:26:04 on Dec 19,2026, Elapsed time: 0:00:00
+Errors: 1, Warnings: 0

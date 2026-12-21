@@ -1,0 +1,302 @@
+{
+  "category": "Miscellaneous",
+  "design": "RAM",
+  "variant": "RAM_NSubDelete_88_26",
+  "variant_path": "RTLLM/Miscellaneous/RISC-V/RAM/mantra/RAM_NSubDelete_88_26/RAM_NSubDelete_88_26.v",
+  "simulation_timeout_seconds": 120,
+  "simulation_status": "completed",
+  "testbench_status": "failed",
+  "observable_mismatch": true,
+  "mismatch_count": 1200,
+  "mismatches": [
+    {
+      "start_time": "296",
+      "end_time": "305",
+      "signal": "read_data",
+      "expected": "3f",
+      "actual": "00",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "316",
+      "end_time": "325",
+      "signal": "read_data",
+      "expected": "3e",
+      "actual": "00",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "336",
+      "end_time": "345",
+      "signal": "read_data",
+      "expected": "3d",
+      "actual": "00",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "356",
+      "end_time": "365",
+      "signal": "read_data",
+      "expected": "3c",
+      "actual": "00",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "376",
+      "end_time": "385",
+      "signal": "read_data",
+      "expected": "3b",
+      "actual": "00",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "396",
+      "end_time": "405",
+      "signal": "read_data",
+      "expected": "3a",
+      "actual": "00",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "416",
+      "end_time": "425",
+      "signal": "read_data",
+      "expected": "39",
+      "actual": "00",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "436",
+      "end_time": "445",
+      "signal": "read_data",
+      "expected": "38",
+      "actual": "00",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "456",
+      "end_time": "465",
+      "signal": "read_data",
+      "expected": "37",
+      "actual": "xx",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "476",
+      "end_time": "485",
+      "signal": "read_data",
+      "expected": "36",
+      "actual": "xx",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "496",
+      "end_time": "505",
+      "signal": "read_data",
+      "expected": "35",
+      "actual": "xx",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "516",
+      "end_time": "525",
+      "signal": "read_data",
+      "expected": "34",
+      "actual": "xx",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "596",
+      "end_time": "605",
+      "signal": "read_data",
+      "expected": "3f",
+      "actual": "xx",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "626",
+      "end_time": "635",
+      "signal": "read_data",
+      "expected": "01",
+      "actual": "00",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "656",
+      "end_time": "665",
+      "signal": "read_data",
+      "expected": "02",
+      "actual": "00",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "686",
+      "end_time": "695",
+      "signal": "read_data",
+      "expected": "04",
+      "actual": "00",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "716",
+      "end_time": "725",
+      "signal": "read_data",
+      "expected": "08",
+      "actual": "00",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "746",
+      "end_time": "755",
+      "signal": "read_data",
+      "expected": "10",
+      "actual": "00",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "776",
+      "end_time": "785",
+      "signal": "read_data",
+      "expected": "20",
+      "actual": "00",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "836",
+      "end_time": "845",
+      "signal": "read_data",
+      "expected": "3f",
+      "actual": "00",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "856",
+      "end_time": "865",
+      "signal": "read_data",
+      "expected": "3f",
+      "actual": "00",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "1096",
+      "end_time": "1105",
+      "signal": "read_data",
+      "expected": "24",
+      "actual": "00",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "1206",
+      "end_time": "1215",
+      "signal": "read_data",
+      "expected": "01",
+      "actual": "00",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "1316",
+      "end_time": "1325",
+      "signal": "read_data",
+      "expected": "09",
+      "actual": "00",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "1426",
+      "end_time": "1435",
+      "signal": "read_data",
+      "expected": "23",
+      "actual": "00",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "1536",
+      "end_time": "1545",
+      "signal": "read_data",
+      "expected": "0d",
+      "actual": "00",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "1646",
+      "end_time": "1655",
+      "signal": "read_data",
+      "expected": "0d",
+      "actual": "00",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "1756",
+      "end_time": "1765",
+      "signal": "read_data",
+      "expected": "25",
+      "actual": "00",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "1866",
+      "end_time": "1875",
+      "signal": "read_data",
+      "expected": "12",
+      "actual": "00",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "1976",
+      "end_time": "1985",
+      "signal": "read_data",
+      "expected": "01",
+      "actual": "00",
+      "mismatch_samples": 10
+    }
+  ],
+  "mismatch_event_count": 120,
+  "affected_outputs": [
+    "read_data"
+  ],
+  "mismatches_truncated": true,
+  "comparison_format": "consecutive_signal_events_v1",
+  "mismatch_detail_limit": 30,
+  "classification": "observable_mutation",
+  "error_type": "functional_mismatch",
+  "error_message": null,
+  "comparison_status": "compared",
+  "trace_status": "available",
+  "trace_error": null,
+  "reference_testbench_status": "passed",
+  "reference_trace_path": "questa_results/Miscellaneous/RAM/original.outputs.csv",
+  "reference_validation": "checker_passed",
+  "expected_trace_path": "questa_results/Miscellaneous/RAM/original.outputs.csv",
+  "actual_trace_path": "questa_results/Miscellaneous/RAM/RAM_NSubDelete_88_26.outputs.csv",
+  "trace_path": "questa_results/Miscellaneous/RAM/RAM_NSubDelete_88_26.outputs.csv",
+  "log_path": "questa_results/Miscellaneous/RAM/RAM_NSubDelete_88_26.log",
+  "result_source": "simulated",
+  "fingerprint": {
+    "rtl": "fb08792ca5dc320119b69b3608b017b7f3e0ccc8b40c3f66d8f80c07365c3118",
+    "testbench": "90cfbe28e788ddaebbd13ecb57dc16368495cb39250aeca6df00c18d1649dce6",
+    "original_rtl": "930e437d9a0602222c5b25bebb12f8007f3a9b631f114bf4a50dcbe9de367a10",
+    "seed": 1,
+    "simulation_timeout_seconds": 120,
+    "compile_timeout_seconds": 120,
+    "max_mismatch_details": 30,
+    "comparison_timeout_seconds": 120,
+    "schema": 1
+  },
+  "baseline_identity": {
+    "fingerprint": {
+      "rtl": "930e437d9a0602222c5b25bebb12f8007f3a9b631f114bf4a50dcbe9de367a10",
+      "testbench": "90cfbe28e788ddaebbd13ecb57dc16368495cb39250aeca6df00c18d1649dce6",
+      "original_rtl": "930e437d9a0602222c5b25bebb12f8007f3a9b631f114bf4a50dcbe9de367a10",
+      "seed": 1,
+      "simulation_timeout_seconds": 120,
+      "compile_timeout_seconds": 120,
+      "max_mismatch_details": 30,
+      "comparison_timeout_seconds": 120,
+      "schema": 1
+    },
+    "classification": "reference_design",
+    "trace_path": "questa_results/Miscellaneous/RAM/original.outputs.csv",
+    "trace_size": 144899,
+    "trace_mtime_ns": 1797640459458043800
+  }
+}

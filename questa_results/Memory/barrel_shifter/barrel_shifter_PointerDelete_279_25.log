@@ -1,0 +1,27 @@
+Variant: barrel_shifter_PointerDelete_279_25
+RTL: D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Memory\Shifter\barrel_shifter\mantra\barrel_shifter_PointerDelete_279_25\barrel_shifter_PointerDelete_279_25.v
+Testbench: D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Memory\Shifter\barrel_shifter\new_testbench_enhanced.v
+Questa random seed: 1
+
+>>> C:\questasim64_2021.1\win64\vlib.EXE work
+
+>>> C:\questasim64_2021.1\win64\vlog.EXE -sv -work work "D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Memory\Shifter\barrel_shifter\mantra\barrel_shifter_PointerDelete_279_25\barrel_shifter_PointerDelete_279_25.v" "D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Memory\Shifter\barrel_shifter\new_testbench_enhanced.v"
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+Start time: 15:37:35 on Dec 18,2026
+vlog -sv -work work D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Memory\Shifter\barrel_shifter\mantra\barrel_shifter_PointerDelete_279_25\barrel_shifter_PointerDelete_279_25.v D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Memory\Shifter\barrel_shifter\new_testbench_enhanced.v 
+-- Compiling module barrel_shifter
+-- Compiling module mux2X1
+-- Compiling module barrel_shifter_tb
+
+Top level modules:
+	barrel_shifter_tb
+End time: 15:37:36 on Dec 18,2026, Elapsed time: 0:00:01
+Errors: 0, Warnings: 0
+
+>>> C:\questasim64_2021.1\win64\vsim.EXE -c -sv_seed 1 -lib work barrel_shifter_tb -do "onerror {quit -code 1 -f}; run -all; quit -f"
+Reading pref.tcl
+
+# 2021.1
+
+
+Tool exceeded 120 seconds.

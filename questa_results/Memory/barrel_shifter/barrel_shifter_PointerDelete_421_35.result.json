@@ -1,0 +1,214 @@
+{
+  "category": "Memory",
+  "design": "barrel_shifter",
+  "variant": "barrel_shifter_PointerDelete_421_35",
+  "variant_path": "RTLLM/Memory/Shifter/barrel_shifter/mantra/barrel_shifter_PointerDelete_421_35/barrel_shifter_PointerDelete_421_35.v",
+  "simulation_timeout_seconds": 120,
+  "simulation_status": "completed",
+  "testbench_status": "failed",
+  "observable_mismatch": true,
+  "mismatch_count": 234,
+  "mismatches": [
+    {
+      "start_time": "211",
+      "end_time": "220",
+      "signal": "out",
+      "expected": "00",
+      "actual": "02",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "231",
+      "end_time": "240",
+      "signal": "out",
+      "expected": "02",
+      "actual": "00",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "291",
+      "end_time": "300",
+      "signal": "out",
+      "expected": "7f",
+      "actual": "7d",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "311",
+      "end_time": "320",
+      "signal": "out",
+      "expected": "7d",
+      "actual": "7f",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "631",
+      "end_time": "640",
+      "signal": "out",
+      "expected": "00",
+      "actual": "02",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "651",
+      "end_time": "660",
+      "signal": "out",
+      "expected": "02",
+      "actual": "00",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "711",
+      "end_time": "720",
+      "signal": "out",
+      "expected": "1f",
+      "actual": "1d",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "731",
+      "end_time": "740",
+      "signal": "out",
+      "expected": "1d",
+      "actual": "1f",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "1051",
+      "end_time": "1060",
+      "signal": "out",
+      "expected": "00",
+      "actual": "02",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "1071",
+      "end_time": "1080",
+      "signal": "out",
+      "expected": "02",
+      "actual": "00",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "1131",
+      "end_time": "1140",
+      "signal": "out",
+      "expected": "07",
+      "actual": "05",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "1151",
+      "end_time": "1160",
+      "signal": "out",
+      "expected": "05",
+      "actual": "07",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "1471",
+      "end_time": "1480",
+      "signal": "out",
+      "expected": "00",
+      "actual": "02",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "1491",
+      "end_time": "1550",
+      "signal": "out",
+      "expected": "01",
+      "actual": "03",
+      "mismatch_samples": 60
+    },
+    {
+      "start_time": "1561",
+      "end_time": "1570",
+      "signal": "out",
+      "expected": "00",
+      "actual": "02",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "1581",
+      "end_time": "1590",
+      "signal": "out",
+      "expected": "00",
+      "actual": "02",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "1591",
+      "end_time": "1600",
+      "signal": "out",
+      "expected": "01",
+      "actual": "03",
+      "mismatch_samples": 10
+    },
+    {
+      "start_time": "1646",
+      "end_time": "1650",
+      "signal": "out",
+      "expected": "01",
+      "actual": "03",
+      "mismatch_samples": 5
+    },
+    {
+      "start_time": "1741",
+      "end_time": "1749",
+      "signal": "out",
+      "expected": "01",
+      "actual": "03",
+      "mismatch_samples": 9
+    }
+  ],
+  "mismatch_event_count": 19,
+  "affected_outputs": [
+    "out"
+  ],
+  "mismatches_truncated": false,
+  "comparison_format": "consecutive_signal_events_v1",
+  "mismatch_detail_limit": 30,
+  "classification": "observable_mutation",
+  "error_type": "functional_mismatch",
+  "error_message": null,
+  "comparison_status": "compared",
+  "trace_status": "available",
+  "trace_error": null,
+  "reference_testbench_status": "passed",
+  "reference_trace_path": "questa_results/Memory/barrel_shifter/original.outputs.csv",
+  "reference_validation": "checker_passed",
+  "expected_trace_path": "questa_results/Memory/barrel_shifter/original.outputs.csv",
+  "actual_trace_path": "questa_results/Memory/barrel_shifter/barrel_shifter_PointerDelete_421_35.outputs.csv",
+  "trace_path": "questa_results/Memory/barrel_shifter/barrel_shifter_PointerDelete_421_35.outputs.csv",
+  "log_path": "questa_results/Memory/barrel_shifter/barrel_shifter_PointerDelete_421_35.log",
+  "result_source": "simulated",
+  "fingerprint": {
+    "rtl": "6afdfb5bf74c424f9ce6a3de93eb42370ec66955100452dc8a86fdfb3a3cb432",
+    "testbench": "8f17d7b08d4bfc1b5bba46f00c89bf01964c8075851de21678437b8d334bd9f7",
+    "original_rtl": "5a60c25a5d6a5057a9d8b876d856387efe82d8158bc2a42497b591c18a247e9d",
+    "seed": 1,
+    "simulation_timeout_seconds": 120,
+    "compile_timeout_seconds": 120,
+    "max_mismatch_details": 30,
+    "comparison_timeout_seconds": 120,
+    "schema": 1
+  },
+  "baseline_identity": {
+    "fingerprint": {
+      "rtl": "5a60c25a5d6a5057a9d8b876d856387efe82d8158bc2a42497b591c18a247e9d",
+      "testbench": "8f17d7b08d4bfc1b5bba46f00c89bf01964c8075851de21678437b8d334bd9f7",
+      "original_rtl": "5a60c25a5d6a5057a9d8b876d856387efe82d8158bc2a42497b591c18a247e9d",
+      "seed": 1,
+      "simulation_timeout_seconds": 120,
+      "compile_timeout_seconds": 120,
+      "max_mismatch_details": 30,
+      "comparison_timeout_seconds": 120,
+      "schema": 1
+    },
+    "classification": "reference_design",
+    "trace_path": "questa_results/Memory/barrel_shifter/original.outputs.csv",
+    "trace_size": 19893,
+    "trace_mtime_ns": 1797600030478903600
+  }
+}

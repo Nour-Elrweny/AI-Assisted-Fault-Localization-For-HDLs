@@ -264,6 +264,9 @@ initial begin
 
     // 4. Cleanup / Handover
     $display("LLM: Tests Finished. Handing over to Original TB...");
+    rst_n = 0;
+    valid_in = 0;
+    data_in = 8'd0;
     llm_go_signal = 0;
 end
 // ============================================

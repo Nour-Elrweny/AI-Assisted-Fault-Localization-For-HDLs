@@ -1,0 +1,36 @@
+Variant: barrel_shifter_PointerUpdate_405_34
+RTL: D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Memory\Shifter\barrel_shifter\mantra\barrel_shifter_PointerUpdate_405_34\barrel_shifter_PointerUpdate_405_34.v
+Testbench: D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Memory\Shifter\barrel_shifter\new_testbench_enhanced.v
+Questa random seed: 1
+
+>>> C:\questasim64_2021.1\win64\vlib.EXE work
+
+>>> C:\questasim64_2021.1\win64\vlog.EXE -sv -work work "D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Memory\Shifter\barrel_shifter\mantra\barrel_shifter_PointerUpdate_405_34\barrel_shifter_PointerUpdate_405_34.v" "D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Memory\Shifter\barrel_shifter\new_testbench_enhanced.v"
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+Start time: 16:03:30 on Dec 18,2026
+vlog -sv -work work D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Memory\Shifter\barrel_shifter\mantra\barrel_shifter_PointerUpdate_405_34\barrel_shifter_PointerUpdate_405_34.v D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Memory\Shifter\barrel_shifter\new_testbench_enhanced.v 
+-- Compiling module barrel_shifter
+-- Compiling module mux2X1
+-- Compiling module barrel_shifter_tb
+
+Top level modules:
+	barrel_shifter_tb
+End time: 16:03:30 on Dec 18,2026, Elapsed time: 0:00:00
+Errors: 0, Warnings: 0
+
+>>> C:\questasim64_2021.1\win64\vsim.EXE -c -sv_seed 1 -lib work barrel_shifter_tb -do "onerror {quit -code 1 -f}; run -all; quit -f"
+Reading pref.tcl
+
+# 2021.1
+
+# vsim -c -sv_seed 1 -lib work barrel_shifter_tb -do "onerror {quit -code 1 -f}; run -all; quit -f" 
+# Start time: 16:04:08 on Dec 18,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Error (suppressible): D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Memory\Shifter\barrel_shifter\mantra\barrel_shifter_PointerUpdate_405_34\barrel_shifter_PointerUpdate_405_34.v(229): (vopt-2884) Bit-select into 'y' is out of bounds.
+# Optimization failed
+# ** Error: (vopt-2064) Compiler back-end code generation process terminated with code 12.
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=2, Warnings=0.
+# Error loading design
+Error loading design
+# End time: 16:04:09 on Dec 18,2026, Elapsed time: 0:00:01
+# Errors: 2, Warnings: 0

@@ -1,0 +1,36 @@
+Variant: traffic_light_PartselectInsert_175_58
+RTL: D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\Others\traffic_light\mantra\traffic_light_PartselectInsert_175_58\traffic_light_PartselectInsert_175_58.v
+Testbench: D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\Others\traffic_light\new_testbench_enhanced.v
+Questa random seed: 1
+
+>>> C:\questasim64_2021.1\win64\vlib.EXE work
+
+>>> C:\questasim64_2021.1\win64\vlog.EXE -sv -work work "D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\Others\traffic_light\mantra\traffic_light_PartselectInsert_175_58\traffic_light_PartselectInsert_175_58.v" "D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\Others\traffic_light\new_testbench_enhanced.v"
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+Start time: 23:44:59 on Dec 18,2026
+vlog -sv -work work D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\Others\traffic_light\mantra\traffic_light_PartselectInsert_175_58\traffic_light_PartselectInsert_175_58.v D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\Others\traffic_light\new_testbench_enhanced.v 
+-- Compiling module traffic_light
+-- Compiling module tb_traffic_light
+
+Top level modules:
+	tb_traffic_light
+End time: 23:45:00 on Dec 18,2026, Elapsed time: 0:00:01
+Errors: 0, Warnings: 0
+
+>>> C:\questasim64_2021.1\win64\vsim.EXE -c -sv_seed 1 -lib work tb_traffic_light -do "onerror {quit -code 1 -f}; run -all; quit -f"
+Reading pref.tcl
+
+# 2021.1
+
+# vsim -c -sv_seed 1 -lib work tb_traffic_light -do "onerror {quit -code 1 -f}; run -all; quit -f" 
+# Start time: 23:45:55 on Dec 18,2026
+# ** Note: (vsim-3812) Design is being optimized...
+# ** Error: D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\Others\traffic_light\mantra\traffic_light_PartselectInsert_175_58\traffic_light_PartselectInsert_175_58.v(44): (vopt-3373) Range of part-select [1:20] into 's2_yellow' [1:0] is reversed.
+# ** Warning: D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\Others\traffic_light\mantra\traffic_light_PartselectInsert_175_58\traffic_light_PartselectInsert_175_58.v(44): (vopt-2697) LSB 20 of part-select into 's2_yellow' is out of bounds.
+# Optimization failed
+# ** Error: (vopt-2064) Compiler back-end code generation process terminated with code 12.
+# ** Note: (vsim-12126) Error and warning message counts have been restored: Errors=2, Warnings=1.
+# Error loading design
+Error loading design
+# End time: 23:46:00 on Dec 18,2026, Elapsed time: 0:00:05
+# Errors: 2, Warnings: 1

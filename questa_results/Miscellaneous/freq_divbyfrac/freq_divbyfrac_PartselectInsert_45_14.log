@@ -1,0 +1,18 @@
+Variant: freq_divbyfrac_PartselectInsert_45_14
+RTL: D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\Frequency_divider\freq_divbyfrac\mantra\freq_divbyfrac_PartselectInsert_45_14\freq_divbyfrac_PartselectInsert_45_14.v
+Testbench: D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\Frequency_divider\freq_divbyfrac\new_testbench_enhanced.v
+Questa random seed: 1
+
+>>> C:\questasim64_2021.1\win64\vlib.EXE work
+
+>>> C:\questasim64_2021.1\win64\vlog.EXE -sv -work work "D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\Frequency_divider\freq_divbyfrac\mantra\freq_divbyfrac_PartselectInsert_45_14\freq_divbyfrac_PartselectInsert_45_14.v" "D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\Frequency_divider\freq_divbyfrac\new_testbench_enhanced.v"
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+Start time: 20:56:39 on Dec 18,2026
+vlog -sv -work work D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\Frequency_divider\freq_divbyfrac\mantra\freq_divbyfrac_PartselectInsert_45_14\freq_divbyfrac_PartselectInsert_45_14.v D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\Frequency_divider\freq_divbyfrac\new_testbench_enhanced.v 
+-- Compiling module freq_divbyfrac
+** Error: D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\Frequency_divider\freq_divbyfrac\mantra\freq_divbyfrac_PartselectInsert_45_14\freq_divbyfrac_PartselectInsert_45_14.v(17): (vlog-3373) Range of part-select [18:27] into 'cnt' [3:0] is reversed.
+** Warning: D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\Frequency_divider\freq_divbyfrac\mantra\freq_divbyfrac_PartselectInsert_45_14\freq_divbyfrac_PartselectInsert_45_14.v(17): (vlog-2697) MSB 18 of part-select into 'cnt' is out of bounds.
+** Warning: D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\Frequency_divider\freq_divbyfrac\mantra\freq_divbyfrac_PartselectInsert_45_14\freq_divbyfrac_PartselectInsert_45_14.v(17): (vlog-2697) LSB 27 of part-select into 'cnt' is out of bounds.
+-- Compiling module freq_divbyfrac_tb
+End time: 20:56:39 on Dec 18,2026, Elapsed time: 0:00:00
+Errors: 1, Warnings: 2

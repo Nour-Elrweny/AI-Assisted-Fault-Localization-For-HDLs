@@ -1,0 +1,18 @@
+Variant: RAM_PartselectInsert_98_28
+RTL: D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\RISC-V\RAM\mantra\RAM_PartselectInsert_98_28\RAM_PartselectInsert_98_28.v
+Testbench: D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\RISC-V\RAM\new_testbench_enhanced.v
+Questa random seed: 1
+
+>>> C:\questasim64_2021.1\win64\vlib.EXE work
+
+>>> C:\questasim64_2021.1\win64\vlog.EXE -sv -work work "D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\RISC-V\RAM\mantra\RAM_PartselectInsert_98_28\RAM_PartselectInsert_98_28.v" "D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\RISC-V\RAM\new_testbench_enhanced.v"
+QuestaSim-64 vlog 2021.1 Compiler 2021.01 Jan 19 2021
+Start time: 05:13:52 on Dec 19,2026
+vlog -sv -work work D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\RISC-V\RAM\mantra\RAM_PartselectInsert_98_28\RAM_PartselectInsert_98_28.v D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\RISC-V\RAM\new_testbench_enhanced.v 
+-- Compiling module RAM
+** Error: D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\RISC-V\RAM\mantra\RAM_PartselectInsert_98_28\RAM_PartselectInsert_98_28.v(27): Illegal part-select expression for variable "clk"
+** Warning: D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\RISC-V\RAM\mantra\RAM_PartselectInsert_98_28\RAM_PartselectInsert_98_28.v(27): (vlog-2697) MSB 3 of part-select into 'clk' is out of bounds.
+** Warning: D:\FML Spin-off (This is Never-Ending)\Junk\Graduation Project\AI-Assisted-Fault-Localization-For-HDLs\RTLLM\Miscellaneous\RISC-V\RAM\mantra\RAM_PartselectInsert_98_28\RAM_PartselectInsert_98_28.v(27): (vlog-2697) LSB 32 of part-select into 'clk' is out of bounds.
+-- Compiling module tb_RAM
+End time: 05:13:52 on Dec 19,2026, Elapsed time: 0:00:00
+Errors: 1, Warnings: 2
