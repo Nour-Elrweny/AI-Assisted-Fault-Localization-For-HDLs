@@ -5297,13 +5297,6 @@
           "error_message": "vsim exceeded 120s (recovered log)"
         },
         {
-          "path": "RTLLM/Control/Counter/counter_12/mantra/counter_12_NSubInsert_IF_50_16/counter_12_NSubInsert_IF_50_16.v",
-          "code": "\r\n\r\nmodule counter_12\r\n(\r\n  input rst_n,\r\n  input clk,\r\n  input valid_count,\r\n  output reg [3:0] out\r\n);\r\n\r\n  reg [3:0] cnt;\r\n  reg [3:0] delay1;reg [3:0] delay2;\r\n\r\n  always @(posedge clk or negedge rst_n) begin\r\n    if(!rst_n) begin\r\n      cnt <= 4'b0000;\r\n    end else if(valid_count) begin\r\n      if(cnt == 4'd11) cnt <= 4'b0000; \r\n      else cnt <= cnt + 1;\r\n      delay1 <= cnt;\r\n    end \r\n  end\r\n\r\n\r\n  always @(posedge clk or negedge rst_n) begin\r\n    if(!rst_n) begin\r\n      delay1 <= 4'b0000;\r\n      delay2 <= 4'b0000;\r\n      out <= 4'b0000;\r\n    end else begin\r\n      delay1 <= cnt;\r\n      delay2 <= delay1;\r\n      out <= delay2;\r\n    end\r\n  end\r\n\r\n\r\nendmodule\r\n\r\n",
-          "buggy_line": "line 20: delay1 <= cnt;",
-          "status": "timeout",
-          "error_message": "vsim exceeded 120s (recovered log)"
-        },
-        {
           "path": "RTLLM/Control/Counter/counter_12/mantra/counter_12_NSubInsert_IF_53_17/counter_12_NSubInsert_IF_53_17.v",
           "code": "\r\n\r\nmodule counter_12\r\n(\r\n  input rst_n,\r\n  input clk,\r\n  input valid_count,\r\n  output reg [3:0] out\r\n);\r\n\r\n  reg [3:0] cnt;\r\n  reg [3:0] delay1;reg [3:0] delay2;\r\n\r\n  always @(posedge clk or negedge rst_n) begin\r\n    if(!rst_n) begin\r\n      cnt <= 4'b0000;\r\n    end else if(valid_count) begin\r\n      if(cnt == 4'd11) begin\r\n        cnt <= 4'b0000;\r\n        delay2 <= 4'b0000;\r\n      end else cnt <= cnt + 1;\r\n    end \r\n  end\r\n\r\n\r\n  always @(posedge clk or negedge rst_n) begin\r\n    if(!rst_n) begin\r\n      delay1 <= 4'b0000;\r\n      delay2 <= 4'b0000;\r\n      out <= 4'b0000;\r\n    end else begin\r\n      delay1 <= cnt;\r\n      delay2 <= delay1;\r\n      out <= delay2;\r\n    end\r\n  end\r\n\r\n\r\nendmodule\r\n\r\n",
           "buggy_line": "line 18: if(cnt == 4'd11) begin",
@@ -5360,13 +5353,6 @@
           "error_message": "vsim exceeded 120s (recovered log)"
         },
         {
-          "path": "RTLLM/Control/Counter/counter_12/mantra/counter_12_NSubUpdate_57_18/counter_12_NSubUpdate_57_18.v",
-          "code": "\r\n\r\nmodule counter_12\r\n(\r\n  input rst_n,\r\n  input clk,\r\n  input valid_count,\r\n  output reg [3:0] out\r\n);\r\n\r\n  reg [3:0] cnt;\r\n  reg [3:0] delay1;reg [3:0] delay2;\r\n\r\n  always @(posedge clk or negedge rst_n) begin\r\n    if(!rst_n) begin\r\n      cnt <= 4'b0000;\r\n    end else if(valid_count) begin\r\n      if(cnt == 4'd11) cnt <= 4'b0000; \r\n      else cnt <= cnt + 1;\r\n    end \r\n  end\r\n\r\n\r\n  always @(posedge clk or negedge rst_n) begin\r\n    if(!rst_n) begin\r\n      delay1 <= 4'b0000;\r\n      delay2 <= 4'b0000;\r\n      out <= 4'b0000;\r\n    end else begin\r\n      delay1 <= cnt;\r\n      delay2 <= delay1;\r\n      out <= delay2;\r\n    end\r\n  end\r\n\r\n\r\nendmodule\r\n\r\n",
-          "buggy_line": null,
-          "status": "timeout",
-          "error_message": "vsim exceeded 120s (recovered log)"
-        },
-        {
           "path": "RTLLM/Control/Counter/counter_12/mantra/counter_12_NSubUpdate_62_20/counter_12_NSubUpdate_62_20.v",
           "code": "\r\n\r\nmodule counter_12\r\n(\r\n  input rst_n,\r\n  input clk,\r\n  input valid_count,\r\n  output reg [3:0] out\r\n);\r\n\r\n  reg [3:0] cnt;\r\n  reg [3:0] delay1;reg [3:0] delay2;\r\n\r\n  always @(posedge clk or negedge rst_n) begin\r\n    if(!rst_n) begin\r\n      cnt <= 4'b0000;\r\n    end else if(valid_count) begin\r\n      if(cnt == 4'd11) cnt <= 4'b0000; \r\n      else out <= delay2;\r\n    end \r\n  end\r\n\r\n\r\n  always @(posedge clk or negedge rst_n) begin\r\n    if(!rst_n) begin\r\n      delay1 <= 4'b0000;\r\n      delay2 <= 4'b0000;\r\n      out <= 4'b0000;\r\n    end else begin\r\n      delay1 <= cnt;\r\n      delay2 <= delay1;\r\n      out <= delay2;\r\n    end\r\n  end\r\n\r\n\r\nendmodule\r\n\r\n",
           "buggy_line": "line 19: else out <= delay2;",
@@ -5384,13 +5370,6 @@
           "path": "RTLLM/Control/Counter/counter_12/mantra/counter_12_NSubUpdate_85_28/counter_12_NSubUpdate_85_28.v",
           "code": "\r\n\r\nmodule counter_12\r\n(\r\n  input rst_n,\r\n  input clk,\r\n  input valid_count,\r\n  output reg [3:0] out\r\n);\r\n\r\n  reg [3:0] cnt;\r\n  reg [3:0] delay1;reg [3:0] delay2;\r\n\r\n  always @(posedge clk or negedge rst_n) begin\r\n    if(!rst_n) begin\r\n      cnt <= 4'b0000;\r\n    end else if(valid_count) begin\r\n      if(cnt == 4'd11) cnt <= 4'b0000; \r\n      else cnt <= cnt + 1;\r\n    end \r\n  end\r\n\r\n\r\n  always @(posedge clk or negedge rst_n) begin\r\n    if(!rst_n) begin\r\n      delay1 <= 4'b0000;\r\n      delay2 <= delay1;\r\n      out <= 4'b0000;\r\n    end else begin\r\n      delay1 <= cnt;\r\n      delay2 <= delay1;\r\n      out <= delay2;\r\n    end\r\n  end\r\n\r\n\r\nendmodule\r\n\r\n",
           "buggy_line": "line 27: delay2 <= delay1;",
-          "status": "timeout",
-          "error_message": "vsim exceeded 120s (recovered log)"
-        },
-        {
-          "path": "RTLLM/Control/Counter/counter_12/mantra/counter_12_NSubUpdate_90_29/counter_12_NSubUpdate_90_29.v",
-          "code": "\r\n\r\nmodule counter_12\r\n(\r\n  input rst_n,\r\n  input clk,\r\n  input valid_count,\r\n  output reg [3:0] out\r\n);\r\n\r\n  reg [3:0] cnt;\r\n  reg [3:0] delay1;reg [3:0] delay2;\r\n\r\n  always @(posedge clk or negedge rst_n) begin\r\n    if(!rst_n) begin\r\n      cnt <= 4'b0000;\r\n    end else if(valid_count) begin\r\n      if(cnt == 4'd11) cnt <= 4'b0000; \r\n      else cnt <= cnt + 1;\r\n    end \r\n  end\r\n\r\n\r\n  always @(posedge clk or negedge rst_n) begin\r\n    if(!rst_n) begin\r\n      delay1 <= 4'b0000;\r\n      delay2 <= 4'b0000;\r\n      out <= 4'b0000;\r\n    end else begin\r\n      delay1 <= cnt;\r\n      delay2 <= delay1;\r\n      out <= delay2;\r\n    end\r\n  end\r\n\r\n\r\nendmodule\r\n\r\n",
-          "buggy_line": null,
           "status": "timeout",
           "error_message": "vsim exceeded 120s (recovered log)"
         },
@@ -8138,13 +8117,6 @@
           ]
         },
         {
-          "path": "RTLLM/Control/Finite_State_Machine/sequence_detector/mantra/sequence_detector_ExprDelete_117_39/sequence_detector_ExprDelete_117_39.v",
-          "code": "\r\n\r\nmodule sequence_detector\r\n(\r\n  input clk,\r\n  input rst_n,\r\n  input data_in,\r\n  output sequence_detected\r\n);\r\n\r\n  parameter IDLE = 5'b00001;\r\n  parameter S1 = 5'b00010;\r\n  parameter S2 = 5'b00100;\r\n  parameter S3 = 5'b01000;\r\n  parameter S4 = 5'b10000;\r\n  reg [4:0] curr_state;\r\n  reg [4:0] next_state;\r\n\r\n  always @(posedge clk or negedge rst_n) begin\r\n    if(!rst_n) begin\r\n      curr_state <= IDLE;\r\n    end else begin\r\n      curr_state <= next_state;\r\n    end\r\n  end\r\n\r\n\r\n  always @(*) begin\r\n    if(!rst_n) begin\r\n      next_state <= IDLE;\r\n    end else begin\r\n      case(curr_state)\r\n        IDLE: next_state = (data_in)? S1 : IDLE;\r\n        S1: next_state = (data_in)? S1 : S2;\r\n        S2: next_state = (data_in)? S1 : S3;\r\n        S3: next_state = (data_in)? S4 : IDLE;\r\n        S4: next_state = (data_in)? S1 : S2;\r\n        default: next_state = IDLE;\r\n      endcase\r\n    end\r\n  end\r\n\r\n  assign sequence_detected = (curr_state == S4)? 1'b1 : 1'b0;\r\n\r\nendmodule\r\n\r\n",
-          "buggy_line": null,
-          "status": "timeout",
-          "error_message": "vsim exceeded 120s (wall clock)"
-        },
-        {
           "path": "RTLLM/Control/Finite_State_Machine/sequence_detector/mantra/sequence_detector_ExprDelete_142_46/sequence_detector_ExprDelete_142_46.v",
           "code": "\r\n\r\nmodule sequence_detector\r\n(\r\n  input clk,\r\n  input rst_n,\r\n  input data_in,\r\n  output sequence_detected\r\n);\r\n\r\n  parameter IDLE = 5'b00001;\r\n  parameter S1 = 5'b00010;\r\n  parameter S2 = 5'b00100;\r\n  parameter S3 = 5'b01000;\r\n  parameter S4 = 5'b10000;\r\n  reg [4:0] curr_state;\r\n  reg [4:0] next_state;\r\n\r\n  always @(posedge clk or negedge rst_n) begin\r\n    if(!rst_n) begin\r\n      curr_state <= IDLE;\r\n    end else begin\r\n      curr_state <= next_state;\r\n    end\r\n  end\r\n\r\n\r\n  always @(*) begin\r\n    if(!rst_n) begin\r\n      next_state <= IDLE;\r\n    end else begin\r\n      case(curr_state)\r\n        IDLE: next_state = (data_in)? S1 : IDLE;\r\n        S1: next_state = (data_in)? S1 : S2;\r\n        S2: next_state = (data_in)? S1 : S3;\r\n        S3: next_state = (data_in)? S4 : IDLE;\r\n        S4: next_state = (data_in)? S1 : S2;\r\n        default: next_state = IDLE;\r\n      endcase\r\n    end\r\n  end\r\n\r\n  assign sequence_detected = (S4)? 1'b1 : 1'b0;\r\n\r\nendmodule\r\n\r\n",
           "buggy_line": "line 43: assign sequence_detected = (S4)? 1'b1 : 1'b0;",
@@ -8848,7 +8820,7 @@
         {
           "path": "RTLLM/Control/Finite_State_Machine/sequence_detector/mantra/sequence_detector_NSubMove_50_21/sequence_detector_NSubMove_50_21.v",
           "code": "\r\n\r\nmodule sequence_detector\r\n(\r\n  input clk,\r\n  input rst_n,\r\n  input data_in,\r\n  output sequence_detected\r\n);\r\n\r\n  parameter IDLE = 5'b00001;\r\n  parameter S1 = 5'b00010;\r\n  parameter S2 = 5'b00100;\r\n  parameter S3 = 5'b01000;\r\n  parameter S4 = 5'b10000;\r\n  reg [4:0] curr_state;\r\n  reg [4:0] next_state;\r\n\r\n  always @(posedge clk or negedge rst_n) begin\r\n    if(!rst_n) begin\r\n    end else begin\r\n      curr_state <= next_state;\r\n      curr_state <= IDLE;\r\n    end\r\n  end\r\n\r\n\r\n  always @(*) begin\r\n    if(!rst_n) begin\r\n      next_state <= IDLE;\r\n    end else begin\r\n      case(curr_state)\r\n        IDLE: next_state = (data_in)? S1 : IDLE;\r\n        S1: next_state = (data_in)? S1 : S2;\r\n        S2: next_state = (data_in)? S1 : S3;\r\n        S3: next_state = (data_in)? S4 : IDLE;\r\n        S4: next_state = (data_in)? S1 : S2;\r\n        default: next_state = IDLE;\r\n      endcase\r\n    end\r\n  end\r\n\r\n  assign sequence_detected = (curr_state == S4)? 1'b1 : 1'b0;\r\n\r\nendmodule\r\n\r\n",
-          "buggy_line": "line 21: curr_state <= IDLE;",
+          "buggy_line": "line 23: curr_state <= IDLE;",
           "status": "observable_mutation",
           "testbench_status": "failed",
           "mismatches": [
@@ -8899,7 +8871,7 @@
         {
           "path": "RTLLM/Control/Finite_State_Machine/sequence_detector/mantra/sequence_detector_NSubMove_69_31/sequence_detector_NSubMove_69_31.v",
           "code": "\r\n\r\nmodule sequence_detector\r\n(\r\n  input clk,\r\n  input rst_n,\r\n  input data_in,\r\n  output sequence_detected\r\n);\r\n\r\n  parameter IDLE = 5'b00001;\r\n  parameter S1 = 5'b00010;\r\n  parameter S2 = 5'b00100;\r\n  parameter S3 = 5'b01000;\r\n  parameter S4 = 5'b10000;\r\n  reg [4:0] curr_state;\r\n  reg [4:0] next_state;\r\n\r\n  always @(posedge clk or negedge rst_n) begin\r\n    if(!rst_n) begin\r\n      curr_state <= IDLE;\r\n    end else begin\r\n      curr_state <= next_state;\r\n    end\r\n  end\r\n\r\n\r\n  always @(*) begin\r\n    if(!rst_n) begin\r\n    end else begin\r\n      case(curr_state)\r\n        IDLE: next_state = (data_in)? S1 : IDLE;\r\n        S1: next_state = (data_in)? S1 : S2;\r\n        S2: next_state = (data_in)? S1 : S3;\r\n        S3: next_state = (data_in)? S4 : IDLE;\r\n        S4: next_state = (data_in)? S1 : S2;\r\n        default: next_state = IDLE;\r\n      endcase\r\n      next_state <= IDLE;\r\n    end\r\n  end\r\n\r\n  assign sequence_detected = (curr_state == S4)? 1'b1 : 1'b0;\r\n\r\nendmodule\r\n\r\n",
-          "buggy_line": "line 30: next_state <= IDLE;",
+          "buggy_line": "line 39: next_state <= IDLE;",
           "status": "observable_mutation",
           "testbench_status": "failed",
           "mismatches": [
@@ -9185,13 +9157,6 @@
           "error_message": "vsim exceeded 120s (wall clock)"
         },
         {
-          "path": "RTLLM/Memory/LIFO/LIFObuffer/mantra/LIFObuffer_ExprDelete_118_28/LIFObuffer_ExprDelete_118_28.v",
-          "code": "\r\n\r\nmodule LIFObuffer\r\n(\r\n  input [3:0] dataIn,\r\n  input RW,\r\n  input EN,\r\n  input Rst,\r\n  input Clk,\r\n  output reg EMPTY,\r\n  output reg FULL,\r\n  output reg [3:0] dataOut\r\n);\r\n\r\n  reg [3:0] stack_mem [0:3];\r\n  reg [2:0] SP;\r\n  integer i;\r\n\r\n  always @(posedge Clk) begin\r\n    if(EN == 0) begin\r\n    end else begin\r\n      if(Rst == 1) begin\r\n        SP = 3'd4;\r\n        EMPTY = SP[2];\r\n        dataOut = 4'h0;\r\n        for(i=0; i<4; i=i+1) begin\r\n          stack_mem[i] = 0;\r\n        end\r\n      end else if(Rst == 0) begin\r\n        FULL = (SP)? 0 : 1;\r\n        EMPTY = SP[2];\r\n        dataOut = 4'hx;\r\n        if((FULL == 1'b0) && (RW == 1'b0)) begin\r\n          SP = SP - 1'b1;\r\n          FULL = (SP)? 0 : 1;\r\n          EMPTY = SP[2];\r\n          stack_mem[SP] = dataIn;\r\n        end else if((EMPTY == 1'b0) && (RW == 1'b1)) begin\r\n          dataOut = stack_mem[SP];\r\n          stack_mem[SP] = 0;\r\n          SP = SP + 1;\r\n          FULL = (SP)? 0 : 1;\r\n          EMPTY = SP[2];\r\n        end else begin\r\n        end\r\n      end else begin\r\n      end\r\n    end\r\n  end\r\n\r\n\r\nendmodule\r\n\r\n",
-          "buggy_line": null,
-          "status": "timeout",
-          "error_message": "vsim exceeded 120s (wall clock)"
-        },
-        {
           "path": "RTLLM/Memory/LIFO/LIFObuffer/mantra/LIFObuffer_ExprDelete_91_24/LIFObuffer_ExprDelete_91_24.v",
           "code": "\r\n\r\nmodule LIFObuffer\r\n(\r\n  input [3:0] dataIn,\r\n  input RW,\r\n  input EN,\r\n  input Rst,\r\n  input Clk,\r\n  output reg EMPTY,\r\n  output reg FULL,\r\n  output reg [3:0] dataOut\r\n);\r\n\r\n  reg [3:0] stack_mem [0:3];\r\n  reg [2:0] SP;\r\n  integer i;\r\n\r\n  always @(posedge Clk) begin\r\n    if(EN == 0) begin\r\n    end else begin\r\n      if(Rst == 1) begin\r\n        SP = 3'd4;\r\n        EMPTY = SP[2];\r\n        dataOut = 4'h0;\r\n        for(i=0; 4; i=i+1) begin\r\n          stack_mem[i] = 0;\r\n        end\r\n      end else if(Rst == 0) begin\r\n        FULL = (SP)? 0 : 1;\r\n        EMPTY = SP[2];\r\n        dataOut = 4'hx;\r\n        if((FULL == 1'b0) && (RW == 1'b0)) begin\r\n          SP = SP - 1'b1;\r\n          FULL = (SP)? 0 : 1;\r\n          EMPTY = SP[2];\r\n          stack_mem[SP] = dataIn;\r\n        end else if((EMPTY == 1'b0) && (RW == 1'b1)) begin\r\n          dataOut = stack_mem[SP];\r\n          stack_mem[SP] = 0;\r\n          SP = SP + 1;\r\n          FULL = (SP)? 0 : 1;\r\n          EMPTY = SP[2];\r\n        end else begin\r\n        end\r\n      end else begin\r\n      end\r\n    end\r\n  end\r\n\r\n\r\nendmodule\r\n\r\n",
           "buggy_line": "line 26: for(i=0; 4; i=i+1) begin",
@@ -9216,13 +9181,6 @@
           "path": "RTLLM/Memory/LIFO/LIFObuffer/mantra/LIFObuffer_ExprInsert_91_24/LIFObuffer_ExprInsert_91_24.v",
           "code": "\r\n\r\nmodule LIFObuffer\r\n(\r\n  input [3:0] dataIn,\r\n  input RW,\r\n  input EN,\r\n  input Rst,\r\n  input Clk,\r\n  output reg EMPTY,\r\n  output reg FULL,\r\n  output reg [3:0] dataOut\r\n);\r\n\r\n  reg [3:0] stack_mem [0:3];\r\n  reg [2:0] SP;\r\n  integer i;\r\n\r\n  always @(posedge Clk) begin\r\n    if(EN == 0) begin\r\n    end else begin\r\n      if(Rst == 1) begin\r\n        SP = 3'd4;\r\n        EMPTY = SP[2];\r\n        dataOut = 4'h0;\r\n        for(i=0; (i<4)>(EN==0); i=i+1) begin\r\n          stack_mem[i] = 0;\r\n        end\r\n      end else if(Rst == 0) begin\r\n        FULL = (SP)? 0 : 1;\r\n        EMPTY = SP[2];\r\n        dataOut = 4'hx;\r\n        if((FULL == 1'b0) && (RW == 1'b0)) begin\r\n          SP = SP - 1'b1;\r\n          FULL = (SP)? 0 : 1;\r\n          EMPTY = SP[2];\r\n          stack_mem[SP] = dataIn;\r\n        end else if((EMPTY == 1'b0) && (RW == 1'b1)) begin\r\n          dataOut = stack_mem[SP];\r\n          stack_mem[SP] = 0;\r\n          SP = SP + 1;\r\n          FULL = (SP)? 0 : 1;\r\n          EMPTY = SP[2];\r\n        end else begin\r\n        end\r\n      end else begin\r\n      end\r\n    end\r\n  end\r\n\r\n\r\nendmodule\r\n\r\n",
           "buggy_line": "line 26: for(i=0; (i<4)>(EN==0); i=i+1) begin",
-          "status": "timeout",
-          "error_message": "vsim exceeded 120s (wall clock)"
-        },
-        {
-          "path": "RTLLM/Memory/LIFO/LIFObuffer/mantra/LIFObuffer_ExprUpdate_118_28/LIFObuffer_ExprUpdate_118_28.v",
-          "code": "\r\n\r\nmodule LIFObuffer\r\n(\r\n  input [3:0] dataIn,\r\n  input RW,\r\n  input EN,\r\n  input Rst,\r\n  input Clk,\r\n  output reg EMPTY,\r\n  output reg FULL,\r\n  output reg [3:0] dataOut\r\n);\r\n\r\n  reg [3:0] stack_mem [0:3];\r\n  reg [2:0] SP;\r\n  integer i;\r\n\r\n  always @(posedge Clk) begin\r\n    if(EN == 0) begin\r\n    end else begin\r\n      if(Rst == 1) begin\r\n        SP = 3'd4;\r\n        EMPTY = SP[2];\r\n        dataOut = 4'h0;\r\n        for(i=0; i<4; i=i+1) begin\r\n          stack_mem[i] = 0;\r\n        end\r\n      end else if(Rst == 0) begin\r\n        FULL = (SP)? 0 : 1;\r\n        EMPTY = SP[2];\r\n        dataOut = 4'hx;\r\n        if((FULL == 1'b0) && (RW == 1'b0)) begin\r\n          SP = SP - 1'b1;\r\n          FULL = (SP)? 0 : 1;\r\n          EMPTY = SP[2];\r\n          stack_mem[SP] = dataIn;\r\n        end else if((EMPTY == 1'b0) && (RW == 1'b1)) begin\r\n          dataOut = stack_mem[SP];\r\n          stack_mem[SP] = 0;\r\n          SP = SP + 1;\r\n          FULL = (SP)? 0 : 1;\r\n          EMPTY = SP[2];\r\n        end else begin\r\n        end\r\n      end else begin\r\n      end\r\n    end\r\n  end\r\n\r\n\r\nendmodule\r\n\r\n",
-          "buggy_line": null,
           "status": "timeout",
           "error_message": "vsim exceeded 120s (wall clock)"
         },
@@ -9255,13 +9213,6 @@
           "error_message": "vsim exceeded 120s (wall clock)"
         },
         {
-          "path": "RTLLM/Memory/LIFO/LIFObuffer/mantra/LIFObuffer_ExprUpdate_154_34/LIFObuffer_ExprUpdate_154_34.v",
-          "code": "\r\n\r\nmodule LIFObuffer\r\n(\r\n  input [3:0] dataIn,\r\n  input RW,\r\n  input EN,\r\n  input Rst,\r\n  input Clk,\r\n  output reg EMPTY,\r\n  output reg FULL,\r\n  output reg [3:0] dataOut\r\n);\r\n\r\n  reg [3:0] stack_mem [0:3];\r\n  reg [2:0] SP;\r\n  integer i;\r\n\r\n  always @(posedge Clk) begin\r\n    if(EN == 0) begin\r\n    end else begin\r\n      if(Rst == 1) begin\r\n        SP = 3'd4;\r\n        EMPTY = SP[2];\r\n        dataOut = 4'h0;\r\n        for(i=0; i<4; i=i+1) begin\r\n          stack_mem[i] = 0;\r\n        end\r\n      end else if(Rst == 0) begin\r\n        FULL = (SP)? 0 : 1;\r\n        EMPTY = SP[2];\r\n        dataOut = 4'hx;\r\n        if((FULL == 1'b0) && (RW == 1'b0)) begin\r\n          SP = SP - 1'b1;\r\n          FULL = (SP)? 0 : 1;\r\n          EMPTY = SP[2];\r\n          stack_mem[SP] = dataIn;\r\n        end else if((EMPTY == 1'b0) && (RW == 1'b1)) begin\r\n          dataOut = stack_mem[SP];\r\n          stack_mem[SP] = 0;\r\n          SP = SP + 1;\r\n          FULL = (SP)? 0 : 1;\r\n          EMPTY = SP[2];\r\n        end else begin\r\n        end\r\n      end else begin\r\n      end\r\n    end\r\n  end\r\n\r\n\r\nendmodule\r\n\r\n",
-          "buggy_line": null,
-          "status": "timeout",
-          "error_message": "vsim exceeded 120s (wall clock)"
-        },
-        {
           "path": "RTLLM/Memory/LIFO/LIFObuffer/mantra/LIFObuffer_ExprUpdate_173_37/LIFObuffer_ExprUpdate_173_37.v",
           "code": "\r\n\r\nmodule LIFObuffer\r\n(\r\n  input [3:0] dataIn,\r\n  input RW,\r\n  input EN,\r\n  input Rst,\r\n  input Clk,\r\n  output reg EMPTY,\r\n  output reg FULL,\r\n  output reg [3:0] dataOut\r\n);\r\n\r\n  reg [3:0] stack_mem [0:3];\r\n  reg [2:0] SP;\r\n  integer i;\r\n\r\n  always @(posedge Clk) begin\r\n    if(EN == 0) begin\r\n    end else begin\r\n      if(Rst == 1) begin\r\n        SP = 3'd4;\r\n        EMPTY = SP[2];\r\n        dataOut = 4'h0;\r\n        for(i=0; i<4; i=i+1) begin\r\n          stack_mem[i] = 0;\r\n        end\r\n      end else if(Rst == 0) begin\r\n        FULL = (SP)? 0 : 1;\r\n        EMPTY = SP[2];\r\n        dataOut = 4'hx;\r\n        if((FULL == 1'b0) && (RW == 1'b0)) begin\r\n          SP = SP - 1'b1;\r\n          FULL = (SP)? 0 : 1;\r\n          EMPTY = SP[2];\r\n          stack_mem[SP] = dataIn;\r\n        end else if((EMPTY == 1'b0) >= (RW == 1'b1)) begin\r\n          dataOut = stack_mem[SP];\r\n          stack_mem[SP] = 0;\r\n          SP = SP + 1;\r\n          FULL = (SP)? 0 : 1;\r\n          EMPTY = SP[2];\r\n        end else begin\r\n        end\r\n      end else begin\r\n      end\r\n    end\r\n  end\r\n\r\n\r\nendmodule\r\n\r\n",
           "buggy_line": "line 38: end else if((EMPTY == 1'b0) >= (RW == 1'b1)) begin",
@@ -9279,41 +9230,6 @@
           "path": "RTLLM/Memory/LIFO/LIFObuffer/mantra/LIFObuffer_ExprUpdate_91_24/LIFObuffer_ExprUpdate_91_24.v",
           "code": "\r\n\r\nmodule LIFObuffer\r\n(\r\n  input [3:0] dataIn,\r\n  input RW,\r\n  input EN,\r\n  input Rst,\r\n  input Clk,\r\n  output reg EMPTY,\r\n  output reg FULL,\r\n  output reg [3:0] dataOut\r\n);\r\n\r\n  reg [3:0] stack_mem [0:3];\r\n  reg [2:0] SP;\r\n  integer i;\r\n\r\n  always @(posedge Clk) begin\r\n    if(EN == 0) begin\r\n    end else begin\r\n      if(Rst == 1) begin\r\n        SP = 3'd4;\r\n        EMPTY = SP[2];\r\n        dataOut = 4'h0;\r\n        for(i=0; i&4; i=i+1) begin\r\n          stack_mem[i] = 0;\r\n        end\r\n      end else if(Rst == 0) begin\r\n        FULL = (SP)? 0 : 1;\r\n        EMPTY = SP[2];\r\n        dataOut = 4'hx;\r\n        if((FULL == 1'b0) && (RW == 1'b0)) begin\r\n          SP = SP - 1'b1;\r\n          FULL = (SP)? 0 : 1;\r\n          EMPTY = SP[2];\r\n          stack_mem[SP] = dataIn;\r\n        end else if((EMPTY == 1'b0) && (RW == 1'b1)) begin\r\n          dataOut = stack_mem[SP];\r\n          stack_mem[SP] = 0;\r\n          SP = SP + 1;\r\n          FULL = (SP)? 0 : 1;\r\n          EMPTY = SP[2];\r\n        end else begin\r\n        end\r\n      end else begin\r\n      end\r\n    end\r\n  end\r\n\r\n\r\nendmodule\r\n\r\n",
           "buggy_line": "line 26: for(i=0; i&4; i=i+1) begin",
-          "status": "timeout",
-          "error_message": "vsim exceeded 120s (wall clock)"
-        },
-        {
-          "path": "RTLLM/Memory/LIFO/LIFObuffer/mantra/LIFObuffer_NSubInsert_101_24/LIFObuffer_NSubInsert_101_24.v",
-          "code": "\r\n\r\nmodule LIFObuffer\r\n(\r\n  input [3:0] dataIn,\r\n  input RW,\r\n  input EN,\r\n  input Rst,\r\n  input Clk,\r\n  output reg EMPTY,\r\n  output reg FULL,\r\n  output reg [3:0] dataOut\r\n);\r\n\r\n  reg [3:0] stack_mem [0:3];\r\n  reg [2:0] SP;\r\n  integer i;\r\n\r\n  always @(posedge Clk) begin\r\n    if(EN == 0) begin\r\n    end else begin\r\n      if(Rst == 1) begin\r\n        SP = 3'd4;\r\n        EMPTY = SP[2];\r\n        dataOut = 4'h0;\r\n        for(i=0; i<4; i=i+1) begin\r\n          stack_mem[i] = 0;\r\n        end\r\n      end else if(Rst == 0) begin\r\n        FULL = (SP)? 0 : 1;\r\n        EMPTY = SP[2];\r\n        dataOut = 4'hx;\r\n        if((FULL == 1'b0) && (RW == 1'b0)) begin\r\n          SP = SP - 1'b1;\r\n          FULL = (SP)? 0 : 1;\r\n          EMPTY = SP[2];\r\n          stack_mem[SP] = dataIn;\r\n        end else if((EMPTY == 1'b0) && (RW == 1'b1)) begin\r\n          dataOut = stack_mem[SP];\r\n          stack_mem[SP] = 0;\r\n          SP = SP + 1;\r\n          FULL = (SP)? 0 : 1;\r\n          EMPTY = SP[2];\r\n        end else begin\r\n        end\r\n      end else begin\r\n      end\r\n    end\r\n  end\r\n\r\n\r\nendmodule\r\n\r\n",
-          "buggy_line": null,
-          "status": "timeout",
-          "error_message": "vsim exceeded 120s (wall clock)"
-        },
-        {
-          "path": "RTLLM/Memory/LIFO/LIFObuffer/mantra/LIFObuffer_NSubInsert_113_27/LIFObuffer_NSubInsert_113_27.v",
-          "code": "\r\n\r\nmodule LIFObuffer\r\n(\r\n  input [3:0] dataIn,\r\n  input RW,\r\n  input EN,\r\n  input Rst,\r\n  input Clk,\r\n  output reg EMPTY,\r\n  output reg FULL,\r\n  output reg [3:0] dataOut\r\n);\r\n\r\n  reg [3:0] stack_mem [0:3];\r\n  reg [2:0] SP;\r\n  integer i;\r\n\r\n  always @(posedge Clk) begin\r\n    if(EN == 0) begin\r\n    end else begin\r\n      if(Rst == 1) begin\r\n        SP = 3'd4;\r\n        EMPTY = SP[2];\r\n        dataOut = 4'h0;\r\n        for(i=0; i<4; i=i+1) begin\r\n          stack_mem[i] = 0;\r\n        end\r\n      end else if(Rst == 0) begin\r\n        FULL = (SP)? 0 : 1;\r\n        EMPTY = SP[2];\r\n        dataOut = 4'hx;\r\n        if((FULL == 1'b0) && (RW == 1'b0)) begin\r\n          SP = SP - 1'b1;\r\n          FULL = (SP)? 0 : 1;\r\n          EMPTY = SP[2];\r\n          stack_mem[SP] = dataIn;\r\n        end else if((EMPTY == 1'b0) && (RW == 1'b1)) begin\r\n          dataOut = stack_mem[SP];\r\n          stack_mem[SP] = 0;\r\n          SP = SP + 1;\r\n          FULL = (SP)? 0 : 1;\r\n          EMPTY = SP[2];\r\n        end else begin\r\n        end\r\n      end else begin\r\n      end\r\n    end\r\n  end\r\n\r\n\r\nendmodule\r\n\r\n",
-          "buggy_line": null,
-          "status": "timeout",
-          "error_message": "vsim exceeded 120s (wall clock)"
-        },
-        {
-          "path": "RTLLM/Memory/LIFO/LIFObuffer/mantra/LIFObuffer_NSubInsert_IF_109_27/LIFObuffer_NSubInsert_IF_109_27.v",
-          "code": "\r\n\r\nmodule LIFObuffer\r\n(\r\n  input [3:0] dataIn,\r\n  input RW,\r\n  input EN,\r\n  input Rst,\r\n  input Clk,\r\n  output reg EMPTY,\r\n  output reg FULL,\r\n  output reg [3:0] dataOut\r\n);\r\n\r\n  reg [3:0] stack_mem [0:3];\r\n  reg [2:0] SP;\r\n  integer i;\r\n\r\n  always @(posedge Clk) begin\r\n    if(EN == 0) begin\r\n    end else begin\r\n      if(Rst == 1) begin\r\n        SP = 3'd4;\r\n        EMPTY = SP[2];\r\n        dataOut = 4'h0;\r\n        for(i=0; i<4; i=i+1) begin\r\n          stack_mem[i] = 0;\r\n        end\r\n      end else if(Rst == 0) begin\r\n        FULL = (SP)? 0 : 1;\r\n        EMPTY = SP[2];\r\n        dataOut = 4'hx;\r\n        if((FULL == 1'b0) && (RW == 1'b0)) begin\r\n          SP = SP - 1'b1;\r\n          FULL = (SP)? 0 : 1;\r\n          EMPTY = SP[2];\r\n          stack_mem[SP] = dataIn;\r\n        end else if((EMPTY == 1'b0) && (RW == 1'b1)) begin\r\n          dataOut = stack_mem[SP];\r\n          stack_mem[SP] = 0;\r\n          SP = SP + 1;\r\n          FULL = (SP)? 0 : 1;\r\n          EMPTY = SP[2];\r\n        end else begin\r\n        end\r\n      end else begin\r\n      end\r\n    end\r\n  end\r\n\r\n\r\nendmodule\r\n\r\n",
-          "buggy_line": null,
-          "status": "timeout",
-          "error_message": "vsim exceeded 120s (wall clock)"
-        },
-        {
-          "path": "RTLLM/Memory/LIFO/LIFObuffer/mantra/LIFObuffer_NSubInsert_IF_134_32/LIFObuffer_NSubInsert_IF_134_32.v",
-          "code": "\r\n\r\nmodule LIFObuffer\r\n(\r\n  input [3:0] dataIn,\r\n  input RW,\r\n  input EN,\r\n  input Rst,\r\n  input Clk,\r\n  output reg EMPTY,\r\n  output reg FULL,\r\n  output reg [3:0] dataOut\r\n);\r\n\r\n  reg [3:0] stack_mem [0:3];\r\n  reg [2:0] SP;\r\n  integer i;\r\n\r\n  always @(posedge Clk) begin\r\n    if(EN == 0) begin\r\n    end else begin\r\n      if(Rst == 1) begin\r\n        SP = 3'd4;\r\n        EMPTY = SP[2];\r\n        dataOut = 4'h0;\r\n        for(i=0; i<4; i=i+1) begin\r\n          stack_mem[i] = 0;\r\n        end\r\n      end else if(Rst == 0) begin\r\n        FULL = (SP)? 0 : 1;\r\n        EMPTY = SP[2];\r\n        dataOut = 4'hx;\r\n        if((FULL == 1'b0) && (RW == 1'b0)) begin\r\n          SP = SP - 1'b1;\r\n          FULL = (SP)? 0 : 1;\r\n          EMPTY = SP[2];\r\n          stack_mem[SP] = dataIn;\r\n        end else if((EMPTY == 1'b0) && (RW == 1'b1)) begin\r\n          dataOut = stack_mem[SP];\r\n          stack_mem[SP] = 0;\r\n          SP = SP + 1;\r\n          FULL = (SP)? 0 : 1;\r\n          EMPTY = SP[2];\r\n        end else begin\r\n        end\r\n      end else begin\r\n      end\r\n    end\r\n  end\r\n\r\n\r\nendmodule\r\n\r\n",
-          "buggy_line": null,
-          "status": "timeout",
-          "error_message": "vsim exceeded 120s (wall clock)"
-        },
-        {
-          "path": "RTLLM/Memory/LIFO/LIFObuffer/mantra/LIFObuffer_NSubInsert_IF_57_17/LIFObuffer_NSubInsert_IF_57_17.v",
-          "code": "\r\n\r\nmodule LIFObuffer\r\n(\r\n  input [3:0] dataIn,\r\n  input RW,\r\n  input EN,\r\n  input Rst,\r\n  input Clk,\r\n  output reg EMPTY,\r\n  output reg FULL,\r\n  output reg [3:0] dataOut\r\n);\r\n\r\n  reg [3:0] stack_mem [0:3];\r\n  reg [2:0] SP;\r\n  integer i;\r\n\r\n  always @(posedge Clk) begin\r\n    if(EN == 0) begin\r\n    end else begin\r\n      if(Rst == 1) begin\r\n        SP = 3'd4;\r\n        EMPTY = SP[2];\r\n        dataOut = 4'h0;\r\n        for(i=0; i<4; i=i+1) begin\r\n          stack_mem[i] = 0;\r\n        end\r\n      end else if(Rst == 0) begin\r\n        FULL = (SP)? 0 : 1;\r\n        EMPTY = SP[2];\r\n        dataOut = 4'hx;\r\n        if((FULL == 1'b0) && (RW == 1'b0)) begin\r\n          SP = SP - 1'b1;\r\n          FULL = (SP)? 0 : 1;\r\n          EMPTY = SP[2];\r\n          stack_mem[SP] = dataIn;\r\n        end else if((EMPTY == 1'b0) && (RW == 1'b1)) begin\r\n          dataOut = stack_mem[SP];\r\n          stack_mem[SP] = 0;\r\n          SP = SP + 1;\r\n          FULL = (SP)? 0 : 1;\r\n          EMPTY = SP[2];\r\n        end else begin\r\n        end\r\n      end else begin\r\n      end\r\n    end\r\n  end\r\n\r\n\r\nendmodule\r\n\r\n",
-          "buggy_line": null,
           "status": "timeout",
           "error_message": "vsim exceeded 120s (wall clock)"
         },
@@ -21736,7 +21652,7 @@
         {
           "path": "RTLLM/Miscellaneous/Frequency_divider/freq_div/mantra/freq_div_NSubMove_103_32/freq_div_NSubMove_103_32.v",
           "code": "\r\n\r\nmodule freq_div\r\n(\r\n  CLK_in,\r\n  CLK_50,\r\n  CLK_10,\r\n  CLK_1,\r\n  RST\r\n);\r\n\r\n  input CLK_in;input RST;\r\n  output CLK_50;reg CLK_50;output CLK_10;reg CLK_10;output CLK_1;reg CLK_1;\r\n  reg [3:0] cnt_10;\r\n  reg [6:0] cnt_100;\r\n\r\n  always @(posedge CLK_in or posedge RST) begin\r\n    if(RST) begin\r\n      CLK_50 <= 1'b0;\r\n    end else begin\r\n      CLK_50 <= ~CLK_50;\r\n    end\r\n  end\r\n\r\n\r\n  always @(posedge CLK_in or posedge RST) begin\r\n    if(RST) begin\r\n      CLK_10 <= 1'b0;\r\n      cnt_10 <= 0;\r\n    end else if(cnt_10 == 4) begin\r\n      CLK_10 <= ~CLK_10;\r\n      cnt_10 <= 0;\r\n    end else begin\r\n      cnt_10 <= cnt_10 + 1;\r\n    end\r\n  end\r\n\r\n\r\n  always @(posedge CLK_in or posedge RST) begin\r\n    if(RST) begin\r\n      cnt_100 <= 0;\r\n    end else begin\r\n      if(cnt_100 == 49) begin\r\n        CLK_1 <= ~CLK_1;\r\n        cnt_100 <= 0;\r\n      end else begin\r\n        cnt_100 <= cnt_100 + 1;\r\n      end\r\n      CLK_1 <= 1'b0;\r\n    end\r\n  end\r\n\r\n\r\nendmodule\r\n\r\n",
-          "buggy_line": "line 41: CLK_1 <= 1'b0;",
+          "buggy_line": "line 49: CLK_1 <= 1'b0;",
           "status": "observable_mutation",
           "testbench_status": "failed",
           "mismatches": [
@@ -26034,227 +25950,6 @@
           ],
           "details_truncated": true,
           "mismatch_event_count": 121
-        },
-        {
-          "path": "RTLLM/Miscellaneous/RISC-V/RAM/mantra/RAM_ExprUpdate_59_20/RAM_ExprUpdate_59_20.v",
-          "code": "\r\n\r\nmodule RAM\r\n(\r\n  input clk,\r\n  input rst_n,\r\n  input write_en,\r\n  input [7:0] write_addr,\r\n  input [5:0] write_data,\r\n  input read_en,\r\n  input [7:0] read_addr,\r\n  output reg [5:0] read_data\r\n);\r\n\r\n  reg [7:0] RAM [11:0];\r\n  integer i;\r\n\r\n  always @(posedge clk or negedge rst_n) begin\r\n    if(rst_n) begin\r\n      for(i=0; i<8; i=i+1) begin\r\n        RAM[i] <= 'd0;\r\n      end\r\n    end else if(write_en) RAM[write_addr] <= write_data; \r\n  end\r\n\r\n\r\n  always @(posedge clk or negedge rst_n) begin\r\n    if(!rst_n) read_data <= 'd0; \r\n    else if(read_en) read_data <= RAM[read_addr]; \r\n    else read_data <= 'd0;\r\n  end\r\n\r\n\r\nendmodule\r\n\r\n",
-          "buggy_line": "line 19: if(rst_n) begin",
-          "status": "observable_mutation",
-          "testbench_status": "failed",
-          "mismatches": [
-            {
-              "start_time": "296",
-              "end_time": "305",
-              "signal": "read_data",
-              "expected": "3f",
-              "actual": "00"
-            },
-            {
-              "start_time": "316",
-              "end_time": "325",
-              "signal": "read_data",
-              "expected": "3e",
-              "actual": "00"
-            },
-            {
-              "start_time": "336",
-              "end_time": "345",
-              "signal": "read_data",
-              "expected": "3d",
-              "actual": "00"
-            },
-            {
-              "start_time": "356",
-              "end_time": "365",
-              "signal": "read_data",
-              "expected": "3c",
-              "actual": "00"
-            },
-            {
-              "start_time": "376",
-              "end_time": "385",
-              "signal": "read_data",
-              "expected": "3b",
-              "actual": "00"
-            },
-            {
-              "start_time": "396",
-              "end_time": "405",
-              "signal": "read_data",
-              "expected": "3a",
-              "actual": "00"
-            },
-            {
-              "start_time": "416",
-              "end_time": "425",
-              "signal": "read_data",
-              "expected": "39",
-              "actual": "00"
-            },
-            {
-              "start_time": "436",
-              "end_time": "445",
-              "signal": "read_data",
-              "expected": "38",
-              "actual": "00"
-            },
-            {
-              "start_time": "456",
-              "end_time": "465",
-              "signal": "read_data",
-              "expected": "37",
-              "actual": "xx"
-            },
-            {
-              "start_time": "476",
-              "end_time": "485",
-              "signal": "read_data",
-              "expected": "36",
-              "actual": "xx"
-            },
-            {
-              "start_time": "496",
-              "end_time": "505",
-              "signal": "read_data",
-              "expected": "35",
-              "actual": "xx"
-            },
-            {
-              "start_time": "516",
-              "end_time": "525",
-              "signal": "read_data",
-              "expected": "34",
-              "actual": "xx"
-            },
-            {
-              "start_time": "596",
-              "end_time": "605",
-              "signal": "read_data",
-              "expected": "3f",
-              "actual": "xx"
-            },
-            {
-              "start_time": "626",
-              "end_time": "635",
-              "signal": "read_data",
-              "expected": "01",
-              "actual": "00"
-            },
-            {
-              "start_time": "656",
-              "end_time": "665",
-              "signal": "read_data",
-              "expected": "02",
-              "actual": "00"
-            },
-            {
-              "start_time": "686",
-              "end_time": "695",
-              "signal": "read_data",
-              "expected": "04",
-              "actual": "00"
-            },
-            {
-              "start_time": "716",
-              "end_time": "725",
-              "signal": "read_data",
-              "expected": "08",
-              "actual": "00"
-            },
-            {
-              "start_time": "746",
-              "end_time": "755",
-              "signal": "read_data",
-              "expected": "10",
-              "actual": "00"
-            },
-            {
-              "start_time": "776",
-              "end_time": "785",
-              "signal": "read_data",
-              "expected": "20",
-              "actual": "00"
-            },
-            {
-              "start_time": "836",
-              "end_time": "845",
-              "signal": "read_data",
-              "expected": "3f",
-              "actual": "00"
-            },
-            {
-              "start_time": "856",
-              "end_time": "865",
-              "signal": "read_data",
-              "expected": "3f",
-              "actual": "00"
-            },
-            {
-              "start_time": "1096",
-              "end_time": "1105",
-              "signal": "read_data",
-              "expected": "24",
-              "actual": "00"
-            },
-            {
-              "start_time": "1206",
-              "end_time": "1215",
-              "signal": "read_data",
-              "expected": "01",
-              "actual": "00"
-            },
-            {
-              "start_time": "1316",
-              "end_time": "1325",
-              "signal": "read_data",
-              "expected": "09",
-              "actual": "00"
-            },
-            {
-              "start_time": "1426",
-              "end_time": "1435",
-              "signal": "read_data",
-              "expected": "23",
-              "actual": "00"
-            },
-            {
-              "start_time": "1536",
-              "end_time": "1545",
-              "signal": "read_data",
-              "expected": "0d",
-              "actual": "00"
-            },
-            {
-              "start_time": "1646",
-              "end_time": "1655",
-              "signal": "read_data",
-              "expected": "0d",
-              "actual": "00"
-            },
-            {
-              "start_time": "1756",
-              "end_time": "1765",
-              "signal": "read_data",
-              "expected": "25",
-              "actual": "00"
-            },
-            {
-              "start_time": "1866",
-              "end_time": "1875",
-              "signal": "read_data",
-              "expected": "12",
-              "actual": "00"
-            },
-            {
-              "start_time": "1976",
-              "end_time": "1985",
-              "signal": "read_data",
-              "expected": "01",
-              "actual": "00"
-            }
-          ],
-          "details_truncated": true,
-          "mismatch_event_count": 120
         },
         {
           "path": "RTLLM/Miscellaneous/RISC-V/RAM/mantra/RAM_ExprUpdate_68_21/RAM_ExprUpdate_68_21.v",
