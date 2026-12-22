@@ -1,6 +1,0 @@
-0,1
-33,'//---------------Code starts here-----------\n'
-44,'       counter_out <= #1 counter_out + 1;\n'
-43,"""    else if(enable == 1'b1) begin\n"""
-45,'    end\n'
-34,'always@(clk)\n'

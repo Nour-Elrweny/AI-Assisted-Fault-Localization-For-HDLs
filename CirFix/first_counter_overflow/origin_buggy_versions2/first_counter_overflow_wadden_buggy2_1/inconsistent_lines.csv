@@ -1,3 +1,0 @@
-0,1
-47,"'    // if it overflows, set overflow_out to be 1\n'"
-48,"""    else if(counter_out == 4'b1111)\n"""
