@@ -1,0 +1,136 @@
+{
+    "IOFlip1": [],
+    "IOFlip2": [],
+    "EdgeInsert": [
+        [
+            "./mantra/first_counter_overflow_wadden_buggy2_1/first_counter_overflow_wadden_buggy2_1.v",
+            37
+        ]
+    ],
+    "EdgeDelete": [
+        [
+            "./mantra/first_counter_overflow_wadden_buggy2_1/first_counter_overflow_wadden_buggy2_1.v",
+            37
+        ]
+    ],
+    "EdgeFlip": [
+        [
+            "./mantra/first_counter_overflow_wadden_buggy2_1/first_counter_overflow_wadden_buggy2_1.v",
+            38
+        ]
+    ],
+    "PointerInsert": [
+        [
+            "./mantra/first_counter_overflow_wadden_buggy2_1/first_counter_overflow_wadden_buggy2_1.v",
+            39
+        ],
+        [
+            "./mantra/first_counter_overflow_wadden_buggy2_1/first_counter_overflow_wadden_buggy2_1.v",
+            43
+        ],
+        [
+            "./mantra/first_counter_overflow_wadden_buggy2_1/first_counter_overflow_wadden_buggy2_1.v",
+            62
+        ],
+        [
+            "./mantra/first_counter_overflow_wadden_buggy2_1/first_counter_overflow_wadden_buggy2_1.v",
+            67
+        ],
+        [
+            "./mantra/first_counter_overflow_wadden_buggy2_1/first_counter_overflow_wadden_buggy2_1.v",
+            70
+        ]
+    ],
+    "PartselectInsert": [
+        [
+            "./mantra/first_counter_overflow_wadden_buggy2_1/first_counter_overflow_wadden_buggy2_1.v",
+            39
+        ],
+        [
+            "./mantra/first_counter_overflow_wadden_buggy2_1/first_counter_overflow_wadden_buggy2_1.v",
+            43
+        ],
+        [
+            "./mantra/first_counter_overflow_wadden_buggy2_1/first_counter_overflow_wadden_buggy2_1.v",
+            62
+        ],
+        [
+            "./mantra/first_counter_overflow_wadden_buggy2_1/first_counter_overflow_wadden_buggy2_1.v",
+            67
+        ],
+        [
+            "./mantra/first_counter_overflow_wadden_buggy2_1/first_counter_overflow_wadden_buggy2_1.v",
+            70
+        ]
+    ],
+    "NSubInsert": [
+        [
+            "./mantra/first_counter_overflow_wadden_buggy2_1/first_counter_overflow_wadden_buggy2_1.v",
+            45
+        ],
+        [
+            "./mantra/first_counter_overflow_wadden_buggy2_1/first_counter_overflow_wadden_buggy2_1.v",
+            64
+        ]
+    ],
+    "NSubInsert_IF": [
+        [
+            "./mantra/first_counter_overflow_wadden_buggy2_1/first_counter_overflow_wadden_buggy2_1.v",
+            41
+        ],
+        [
+            "./mantra/first_counter_overflow_wadden_buggy2_1/first_counter_overflow_wadden_buggy2_1.v",
+            60
+        ]
+    ],
+    "NSubMove": [
+        [
+            "./mantra/first_counter_overflow_wadden_buggy2_1/first_counter_overflow_wadden_buggy2_1.v",
+            41
+        ],
+        [
+            "./mantra/first_counter_overflow_wadden_buggy2_1/first_counter_overflow_wadden_buggy2_1.v",
+            60
+        ]
+    ],
+    "ExprInsert": [
+        [
+            "./mantra/first_counter_overflow_wadden_buggy2_1/first_counter_overflow_wadden_buggy2_1.v",
+            42
+        ],
+        [
+            "./mantra/first_counter_overflow_wadden_buggy2_1/first_counter_overflow_wadden_buggy2_1.v",
+            61
+        ],
+        [
+            "./mantra/first_counter_overflow_wadden_buggy2_1/first_counter_overflow_wadden_buggy2_1.v",
+            69
+        ]
+    ],
+    "ExprDelete": [
+        [
+            "./mantra/first_counter_overflow_wadden_buggy2_1/first_counter_overflow_wadden_buggy2_1.v",
+            42
+        ],
+        [
+            "./mantra/first_counter_overflow_wadden_buggy2_1/first_counter_overflow_wadden_buggy2_1.v",
+            61
+        ],
+        [
+            "./mantra/first_counter_overflow_wadden_buggy2_1/first_counter_overflow_wadden_buggy2_1.v",
+            69
+        ]
+    ],
+    "NSubUpdate": [
+        [
+            "./mantra/first_counter_overflow_wadden_buggy2_1/first_counter_overflow_wadden_buggy2_1.v",
+            65
+        ]
+    ],
+    "NSubDelete": [
+        [
+            "./mantra/first_counter_overflow_wadden_buggy2_1/first_counter_overflow_wadden_buggy2_1.v",
+            65
+        ]
+    ]
+}

@@ -1,0 +1,99 @@
+{
+    "IOFlip1": [],
+    "IOFlip2": [],
+    "EdgeInsert": [
+        [
+            "./mantra/mux_4_1_wadden_buggy1_3/mux_4_1_wadden_buggy1_3.v",
+            40
+        ]
+    ],
+    "EdgeDelete": [
+        [
+            "./mantra/mux_4_1_wadden_buggy1_3/mux_4_1_wadden_buggy1_3.v",
+            40
+        ]
+    ],
+    "EdgeFlip": [
+        [
+            "./mantra/mux_4_1_wadden_buggy1_3/mux_4_1_wadden_buggy1_3.v",
+            41
+        ],
+        [
+            "./mantra/mux_4_1_wadden_buggy1_3/mux_4_1_wadden_buggy1_3.v",
+            43
+        ],
+        [
+            "./mantra/mux_4_1_wadden_buggy1_3/mux_4_1_wadden_buggy1_3.v",
+            45
+        ],
+        [
+            "./mantra/mux_4_1_wadden_buggy1_3/mux_4_1_wadden_buggy1_3.v",
+            47
+        ],
+        [
+            "./mantra/mux_4_1_wadden_buggy1_3/mux_4_1_wadden_buggy1_3.v",
+            49
+        ]
+    ],
+    "PointerInsert": [
+        [
+            "./mantra/mux_4_1_wadden_buggy1_3/mux_4_1_wadden_buggy1_3.v",
+            42
+        ],
+        [
+            "./mantra/mux_4_1_wadden_buggy1_3/mux_4_1_wadden_buggy1_3.v",
+            44
+        ],
+        [
+            "./mantra/mux_4_1_wadden_buggy1_3/mux_4_1_wadden_buggy1_3.v",
+            46
+        ],
+        [
+            "./mantra/mux_4_1_wadden_buggy1_3/mux_4_1_wadden_buggy1_3.v",
+            48
+        ],
+        [
+            "./mantra/mux_4_1_wadden_buggy1_3/mux_4_1_wadden_buggy1_3.v",
+            50
+        ],
+        [
+            "./mantra/mux_4_1_wadden_buggy1_3/mux_4_1_wadden_buggy1_3.v",
+            53
+        ]
+    ],
+    "PartselectInsert": [
+        [
+            "./mantra/mux_4_1_wadden_buggy1_3/mux_4_1_wadden_buggy1_3.v",
+            42
+        ],
+        [
+            "./mantra/mux_4_1_wadden_buggy1_3/mux_4_1_wadden_buggy1_3.v",
+            44
+        ],
+        [
+            "./mantra/mux_4_1_wadden_buggy1_3/mux_4_1_wadden_buggy1_3.v",
+            46
+        ],
+        [
+            "./mantra/mux_4_1_wadden_buggy1_3/mux_4_1_wadden_buggy1_3.v",
+            48
+        ],
+        [
+            "./mantra/mux_4_1_wadden_buggy1_3/mux_4_1_wadden_buggy1_3.v",
+            50
+        ],
+        [
+            "./mantra/mux_4_1_wadden_buggy1_3/mux_4_1_wadden_buggy1_3.v",
+            53
+        ]
+    ],
+    "NSubInsert": [
+        [
+            "./mantra/mux_4_1_wadden_buggy1_3/mux_4_1_wadden_buggy1_3.v",
+            51
+        ]
+    ],
+    "NSubInsert_Case": [],
+    "NSubUpdate": [],
+    "NSubDelete": []
+}

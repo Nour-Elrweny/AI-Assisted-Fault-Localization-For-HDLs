@@ -1,0 +1,148 @@
+{
+    "IOFlip1": [],
+    "IOFlip2": [],
+    "EdgeInsert": [
+        [
+            "./mantra/tff_wadden_buggy2_1/tff_wadden_buggy2_1.v",
+            15
+        ]
+    ],
+    "EdgeDelete": [
+        [
+            "./mantra/tff_wadden_buggy2_1/tff_wadden_buggy2_1.v",
+            15
+        ]
+    ],
+    "EdgeFlip": [
+        [
+            "./mantra/tff_wadden_buggy2_1/tff_wadden_buggy2_1.v",
+            16
+        ]
+    ],
+    "PointerInsert": [
+        [
+            "./mantra/tff_wadden_buggy2_1/tff_wadden_buggy2_1.v",
+            17
+        ],
+        [
+            "./mantra/tff_wadden_buggy2_1/tff_wadden_buggy2_1.v",
+            21
+        ],
+        [
+            "./mantra/tff_wadden_buggy2_1/tff_wadden_buggy2_1.v",
+            28
+        ],
+        [
+            "./mantra/tff_wadden_buggy2_1/tff_wadden_buggy2_1.v",
+            31
+        ],
+        [
+            "./mantra/tff_wadden_buggy2_1/tff_wadden_buggy2_1.v",
+            33
+        ],
+        [
+            "./mantra/tff_wadden_buggy2_1/tff_wadden_buggy2_1.v",
+            36
+        ],
+        [
+            "./mantra/tff_wadden_buggy2_1/tff_wadden_buggy2_1.v",
+            39
+        ]
+    ],
+    "PartselectInsert": [
+        [
+            "./mantra/tff_wadden_buggy2_1/tff_wadden_buggy2_1.v",
+            17
+        ],
+        [
+            "./mantra/tff_wadden_buggy2_1/tff_wadden_buggy2_1.v",
+            21
+        ],
+        [
+            "./mantra/tff_wadden_buggy2_1/tff_wadden_buggy2_1.v",
+            28
+        ],
+        [
+            "./mantra/tff_wadden_buggy2_1/tff_wadden_buggy2_1.v",
+            31
+        ],
+        [
+            "./mantra/tff_wadden_buggy2_1/tff_wadden_buggy2_1.v",
+            33
+        ],
+        [
+            "./mantra/tff_wadden_buggy2_1/tff_wadden_buggy2_1.v",
+            36
+        ],
+        [
+            "./mantra/tff_wadden_buggy2_1/tff_wadden_buggy2_1.v",
+            39
+        ]
+    ],
+    "NSubInsert": [
+        [
+            "./mantra/tff_wadden_buggy2_1/tff_wadden_buggy2_1.v",
+            18
+        ]
+    ],
+    "NSubInsert_IF": [
+        [
+            "./mantra/tff_wadden_buggy2_1/tff_wadden_buggy2_1.v",
+            19
+        ],
+        [
+            "./mantra/tff_wadden_buggy2_1/tff_wadden_buggy2_1.v",
+            27
+        ]
+    ],
+    "NSubMove": [
+        [
+            "./mantra/tff_wadden_buggy2_1/tff_wadden_buggy2_1.v",
+            19
+        ],
+        [
+            "./mantra/tff_wadden_buggy2_1/tff_wadden_buggy2_1.v",
+            27
+        ]
+    ],
+    "ExprInsert": [
+        [
+            "./mantra/tff_wadden_buggy2_1/tff_wadden_buggy2_1.v",
+            20
+        ],
+        [
+            "./mantra/tff_wadden_buggy2_1/tff_wadden_buggy2_1.v",
+            38
+        ]
+    ],
+    "ExprDelete": [
+        [
+            "./mantra/tff_wadden_buggy2_1/tff_wadden_buggy2_1.v",
+            20
+        ],
+        [
+            "./mantra/tff_wadden_buggy2_1/tff_wadden_buggy2_1.v",
+            38
+        ]
+    ],
+    "NSubUpdate": [
+        [
+            "./mantra/tff_wadden_buggy2_1/tff_wadden_buggy2_1.v",
+            29
+        ],
+        [
+            "./mantra/tff_wadden_buggy2_1/tff_wadden_buggy2_1.v",
+            34
+        ]
+    ],
+    "NSubDelete": [
+        [
+            "./mantra/tff_wadden_buggy2_1/tff_wadden_buggy2_1.v",
+            29
+        ],
+        [
+            "./mantra/tff_wadden_buggy2_1/tff_wadden_buggy2_1.v",
+            34
+        ]
+    ]
+}

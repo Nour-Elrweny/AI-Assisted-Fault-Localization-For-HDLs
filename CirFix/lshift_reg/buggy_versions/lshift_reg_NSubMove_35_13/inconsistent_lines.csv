@@ -1,0 +1,4 @@
+0,1
+15,'    if(!rstn) begin\n'
+25,'      op <= 0;\n'
+16,'    end else begin\n'

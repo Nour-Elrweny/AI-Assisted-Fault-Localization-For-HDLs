@@ -1,0 +1,3 @@
+0,1
+28,"""      counter_out <= #1 4'b0000;\n"""
+27,"""    end else if(enable == 1'b1) begin\n"""

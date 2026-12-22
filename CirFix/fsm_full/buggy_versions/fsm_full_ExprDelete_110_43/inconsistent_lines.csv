@@ -1,0 +1,3 @@
+0,1
+40,'    case(state)\n'
+41,"""      IDLE: if(1'b1) begin\n"""

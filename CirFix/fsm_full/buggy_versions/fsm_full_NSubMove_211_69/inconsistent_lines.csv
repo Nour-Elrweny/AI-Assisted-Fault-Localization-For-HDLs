@@ -1,0 +1,4 @@
+0,1
+70,'        next_state = IDLE;\n'
+67,"""      GNT3: if(req_3 == 1'b0) begin\n"""
+68,'      end else begin\n'

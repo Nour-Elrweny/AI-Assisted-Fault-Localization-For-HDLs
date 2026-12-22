@@ -1,0 +1,4 @@
+0,1
+29,'      counter_out <= #1 counter_out + 1;\n'
+28,'    end else begin\n'
+30,'    end\n'

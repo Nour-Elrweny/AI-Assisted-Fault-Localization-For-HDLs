@@ -1,0 +1,130 @@
+{
+    "IOFlip1": [],
+    "IOFlip2": [],
+    "EdgeInsert": [
+        [
+            "./mantra/mux_4_1_kgoliya_buggy1_1/mux_4_1_kgoliya_buggy1_1.v",
+            34
+        ]
+    ],
+    "EdgeDelete": [
+        [
+            "./mantra/mux_4_1_kgoliya_buggy1_1/mux_4_1_kgoliya_buggy1_1.v",
+            34
+        ]
+    ],
+    "EdgeFlip": [
+        [
+            "./mantra/mux_4_1_kgoliya_buggy1_1/mux_4_1_kgoliya_buggy1_1.v",
+            35
+        ],
+        [
+            "./mantra/mux_4_1_kgoliya_buggy1_1/mux_4_1_kgoliya_buggy1_1.v",
+            37
+        ],
+        [
+            "./mantra/mux_4_1_kgoliya_buggy1_1/mux_4_1_kgoliya_buggy1_1.v",
+            39
+        ],
+        [
+            "./mantra/mux_4_1_kgoliya_buggy1_1/mux_4_1_kgoliya_buggy1_1.v",
+            41
+        ],
+        [
+            "./mantra/mux_4_1_kgoliya_buggy1_1/mux_4_1_kgoliya_buggy1_1.v",
+            43
+        ]
+    ],
+    "PointerInsert": [
+        [
+            "./mantra/mux_4_1_kgoliya_buggy1_1/mux_4_1_kgoliya_buggy1_1.v",
+            36
+        ],
+        [
+            "./mantra/mux_4_1_kgoliya_buggy1_1/mux_4_1_kgoliya_buggy1_1.v",
+            38
+        ],
+        [
+            "./mantra/mux_4_1_kgoliya_buggy1_1/mux_4_1_kgoliya_buggy1_1.v",
+            40
+        ],
+        [
+            "./mantra/mux_4_1_kgoliya_buggy1_1/mux_4_1_kgoliya_buggy1_1.v",
+            42
+        ],
+        [
+            "./mantra/mux_4_1_kgoliya_buggy1_1/mux_4_1_kgoliya_buggy1_1.v",
+            44
+        ],
+        [
+            "./mantra/mux_4_1_kgoliya_buggy1_1/mux_4_1_kgoliya_buggy1_1.v",
+            47
+        ],
+        [
+            "./mantra/mux_4_1_kgoliya_buggy1_1/mux_4_1_kgoliya_buggy1_1.v",
+            59
+        ],
+        [
+            "./mantra/mux_4_1_kgoliya_buggy1_1/mux_4_1_kgoliya_buggy1_1.v",
+            61
+        ]
+    ],
+    "PartselectInsert": [
+        [
+            "./mantra/mux_4_1_kgoliya_buggy1_1/mux_4_1_kgoliya_buggy1_1.v",
+            36
+        ],
+        [
+            "./mantra/mux_4_1_kgoliya_buggy1_1/mux_4_1_kgoliya_buggy1_1.v",
+            38
+        ],
+        [
+            "./mantra/mux_4_1_kgoliya_buggy1_1/mux_4_1_kgoliya_buggy1_1.v",
+            40
+        ],
+        [
+            "./mantra/mux_4_1_kgoliya_buggy1_1/mux_4_1_kgoliya_buggy1_1.v",
+            42
+        ],
+        [
+            "./mantra/mux_4_1_kgoliya_buggy1_1/mux_4_1_kgoliya_buggy1_1.v",
+            44
+        ],
+        [
+            "./mantra/mux_4_1_kgoliya_buggy1_1/mux_4_1_kgoliya_buggy1_1.v",
+            47
+        ],
+        [
+            "./mantra/mux_4_1_kgoliya_buggy1_1/mux_4_1_kgoliya_buggy1_1.v",
+            59
+        ],
+        [
+            "./mantra/mux_4_1_kgoliya_buggy1_1/mux_4_1_kgoliya_buggy1_1.v",
+            61
+        ]
+    ],
+    "NSubInsert": [
+        [
+            "./mantra/mux_4_1_kgoliya_buggy1_1/mux_4_1_kgoliya_buggy1_1.v",
+            45
+        ]
+    ],
+    "NSubInsert_Case": [
+        [
+            "./mantra/mux_4_1_kgoliya_buggy1_1/mux_4_1_kgoliya_buggy1_1.v",
+            55
+        ]
+    ],
+    "NSubUpdate": [
+        [
+            "./mantra/mux_4_1_kgoliya_buggy1_1/mux_4_1_kgoliya_buggy1_1.v",
+            57
+        ]
+    ],
+    "NSubDelete": [
+        [
+            "./mantra/mux_4_1_kgoliya_buggy1_1/mux_4_1_kgoliya_buggy1_1.v",
+            57
+        ]
+    ]
+}

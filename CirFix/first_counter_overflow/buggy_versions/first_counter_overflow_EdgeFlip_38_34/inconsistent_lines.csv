@@ -1,0 +1,3 @@
+0,1
+23,'  always @(negedge clk) begin : COUNTER\n'
+22,'\n'

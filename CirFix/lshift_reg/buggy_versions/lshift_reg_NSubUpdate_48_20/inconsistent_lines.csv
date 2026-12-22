@@ -1,0 +1,3 @@
+0,1
+18,'      if(load_en) begin\n'
+19,'        op[0] <= op[7];\n'

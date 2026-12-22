@@ -1,0 +1,13 @@
+0,1
+47,"""        end else if(req_3 == 1'b1) begin\n"""
+42,'        next_state = GNT0;\n'
+45,"""        end else if(req_2 == 1'b1) begin\n"""
+43,"""        if(req_1 == 1'b1) begin\n"""
+51,'        end\n'
+44,'          next_state = GNT1;\n'
+52,'      end else begin\n'
+49,'        end else begin\n'
+48,'          next_state = GNT3;\n'
+50,'          next_state = IDLE;\n'
+46,'          next_state = GNT2;\n'
+53,'      end\n'
