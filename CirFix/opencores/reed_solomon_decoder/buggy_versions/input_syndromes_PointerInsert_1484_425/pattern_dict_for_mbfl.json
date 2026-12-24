@@ -1,0 +1,207 @@
+{
+    "IOFlip1": [],
+    "ExprInsert": [
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/transport_in2out.v",
+            129
+        ],
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/DP_RAM.v",
+            111
+        ],
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/DP_RAM.v",
+            123
+        ]
+    ],
+    "ExprDelete": [
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/transport_in2out.v",
+            129
+        ],
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/DP_RAM.v",
+            111
+        ],
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/DP_RAM.v",
+            123
+        ]
+    ],
+    "PointerInsert": [
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/transport_in2out.v",
+            127
+        ],
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/transport_in2out.v",
+            130
+        ],
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/DP_RAM.v",
+            108
+        ],
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/DP_RAM.v",
+            112
+        ],
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/DP_RAM.v",
+            118
+        ],
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/DP_RAM.v",
+            119
+        ],
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/DP_RAM.v",
+            121
+        ],
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/DP_RAM.v",
+            124
+        ],
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/DP_RAM.v",
+            129
+        ],
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/DP_RAM.v",
+            132
+        ],
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/DP_RAM.v",
+            133
+        ]
+    ],
+    "PartselectInsert": [
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/transport_in2out.v",
+            127
+        ],
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/transport_in2out.v",
+            130
+        ],
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/DP_RAM.v",
+            108
+        ],
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/DP_RAM.v",
+            112
+        ],
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/DP_RAM.v",
+            118
+        ],
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/DP_RAM.v",
+            119
+        ],
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/DP_RAM.v",
+            121
+        ],
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/DP_RAM.v",
+            124
+        ],
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/DP_RAM.v",
+            129
+        ],
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/DP_RAM.v",
+            132
+        ],
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/DP_RAM.v",
+            133
+        ]
+    ],
+    "IOFlip2": [],
+    "PointerDelete": [
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/DP_RAM.v",
+            117
+        ],
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/DP_RAM.v",
+            131
+        ]
+    ],
+    "PointerUpdate": [],
+    "EdgeInsert": [
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/DP_RAM.v",
+            106
+        ]
+    ],
+    "EdgeDelete": [
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/DP_RAM.v",
+            106
+        ]
+    ],
+    "EdgeFlip": [
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/DP_RAM.v",
+            107
+        ]
+    ],
+    "NSubInsert": [
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/transport_in2out.v",
+            133
+        ]
+    ],
+    "NSubInsert_IF": [
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/DP_RAM.v",
+            110
+        ],
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/DP_RAM.v",
+            122
+        ]
+    ],
+    "NSubMove": [
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/DP_RAM.v",
+            110
+        ],
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/DP_RAM.v",
+            122
+        ]
+    ],
+    "NSubUpdate": [
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/DP_RAM.v",
+            115
+        ],
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/DP_RAM.v",
+            127
+        ]
+    ],
+    "NSubDelete": [
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/DP_RAM.v",
+            115
+        ],
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/DP_RAM.v",
+            127
+        ]
+    ],
+    "PartselectDelete": [],
+    "PartselectUpdate": [],
+    "NSubInsert_Case": [
+        [
+            "./mantra/input_syndromes_PointerInsert_1484_425/transport_in2out.v",
+            132
+        ]
+    ]
+}

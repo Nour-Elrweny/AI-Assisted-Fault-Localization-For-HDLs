@@ -1,0 +1,15 @@
+0,1
+66,"'        ins6 (nmu, mu), // nmu == -mu\n'"
+25,'`define M     97          // M is the degree of the irreducible polynomial\n'
+29,'`define W6    (12*`M-1)   // width for a GF(3^{6*M}) element\n'
+27,'`define W2    (4*`M-1)    // width for a GF(3^{2*M}) element\n'
+23,'// drop def & const here :D\n'
+21,'`default_nettype none\n'
+24,' \n'
+20,' \n'
+28,'`define W3    (6*`M-1)    // width for a GF(3^{3*M}) element\n'
+31,'\n'
+26,'`define WIDTH (2*`M-1)    // width for a GF(3^M) element\n'
+22,' \n'
+65,'    f3m_neg\n'
+30,"""`define PX    196'h4000000000000000000000000000000000000000001000002 // PX is the irreducible polynomial\n"""

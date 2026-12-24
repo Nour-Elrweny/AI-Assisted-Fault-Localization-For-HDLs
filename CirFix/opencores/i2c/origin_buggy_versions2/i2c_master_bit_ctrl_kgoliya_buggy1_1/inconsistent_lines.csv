@@ -1,0 +1,13 @@
+0,1
+406,'          if (clk_en)\n'
+408,'                    // idle state\n'
+401,'      else\n'
+399,"""          sda_chk <= #1 1'b0;\n"""
+400,'      end\n'
+405,'\n'
+402,'      begin\n'
+404,'/////////////////////////////////////////////////////////////////////\n'
+403,"""          cmd_ack   <= #1 1'b1; // default no command acknowledge + assert cmd_ack only 1clk cycle\n"""
+398,"""          sda_oen <= #1 1'b1;\n"""
+404,"""          // repair: ['insert(879,947)']\n"""
+407,'              case (c_state) // synopsys full_case parallel_case\n'

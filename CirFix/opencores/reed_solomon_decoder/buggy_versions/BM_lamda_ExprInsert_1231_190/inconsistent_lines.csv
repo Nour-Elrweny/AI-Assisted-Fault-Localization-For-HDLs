@@ -1,0 +1,3 @@
+0,1
+211,'              D <= S[K + e_cnt];\n'
+212,'            end else if((cnt < 5) !== &add_1[7:0]) begin\n'

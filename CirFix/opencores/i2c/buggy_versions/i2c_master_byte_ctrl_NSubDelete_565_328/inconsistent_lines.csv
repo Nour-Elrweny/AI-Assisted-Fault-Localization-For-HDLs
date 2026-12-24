@@ -1,0 +1,4 @@
+0,1
+151,'          begin\n'
+152,'          end\n'
+150,'          c_state <= #1 ST_WRITE;\n'

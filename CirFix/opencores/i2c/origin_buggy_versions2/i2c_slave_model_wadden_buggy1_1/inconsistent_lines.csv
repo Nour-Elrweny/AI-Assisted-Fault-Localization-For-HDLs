@@ -1,0 +1,12 @@
+0,1
+156,'\t//detect start condition\n'
+160,"""\t        sta   <= #1 1'b1;\n"""
+159,'\t    begin\n'
+152,'\t// Fix by Michael Sosnoski\n'
+153,'\tassign #1 sda_dly = sda;\n'
+161,"""\t\td_sta <= #1 1'b0;\n"""
+162,"""\t\tsto   <= #1 1'b0;\n"""
+154,'\n'
+155,'\n'
+158,'/////////////////////////////////////////////////////////////////////\n'
+157,'\talways @(posedge sda)\n'

@@ -1,0 +1,12 @@
+0,1
+136,'\n'
+132,'\t//detect my_address\n'
+135,'\t// qualified on address transfer phase and probably reset by stop\n'
+134,'/////////////////////////////////////////////////////////////////////\n'
+138,'\talways @(posedge scl)\n'
+137,'\t//generate bit-counter\n'
+129,'\talways @(posedge scl)\n'
+128,'\t// generate shift register\n'
+133,'\tassign my_adr = (sr == I2C_ADR);\n'
+130,"'\t  sr <= #1 {sr[6:0],sda};\n'"
+131,'\n'

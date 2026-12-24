@@ -1,0 +1,6 @@
+0,1
+91,'        end\n'
+89,'          state <= #1 get_mem_adr;\n'
+92,"""        ld <= #1 1'b1;\n"""
+87,'          sda_o <= #1 mem_do[7];\n'
+88,'        end else begin\n'

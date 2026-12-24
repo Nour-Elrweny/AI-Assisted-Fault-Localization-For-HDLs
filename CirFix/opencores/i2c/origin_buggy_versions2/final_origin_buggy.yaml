@@ -1,0 +1,57 @@
+DEBUG: true
+OUTPUT: cov_test
+REPORT: CoverageReport
+THREAD_NUM: 6
+buggy_versions:
+  i2c_master_bit_ctrl_kgoliya_buggy1_1:
+  - ./origin_buggy_versions2/i2c_master_bit_ctrl_kgoliya_buggy1_1/i2c_master_top.v
+  - ./origin_buggy_versions2/i2c_master_bit_ctrl_kgoliya_buggy1_1/i2c_master_defines.v
+  - ./origin_buggy_versions2/i2c_master_bit_ctrl_kgoliya_buggy1_1/wb_master_model.v
+  - ./origin_buggy_versions2/i2c_master_bit_ctrl_kgoliya_buggy1_1/timescale.v
+  - ./origin_buggy_versions2/i2c_master_bit_ctrl_kgoliya_buggy1_1/i2c_slave_model.v
+  - ./origin_buggy_versions2/i2c_master_bit_ctrl_kgoliya_buggy1_1/i2c_master_bit_ctrl_kgoliya_buggy1_1.v
+  - ./origin_buggy_versions2/i2c_master_bit_ctrl_kgoliya_buggy1_1/i2c_master_byte_ctrl.v
+  i2c_slave_model_wadden_buggy1_1:
+  - ./origin_buggy_versions2/i2c_slave_model_wadden_buggy1_1/i2c_master_top.v
+  - ./origin_buggy_versions2/i2c_slave_model_wadden_buggy1_1/i2c_master_bit_ctrl.v
+  - ./origin_buggy_versions2/i2c_slave_model_wadden_buggy1_1/i2c_master_defines.v
+  - ./origin_buggy_versions2/i2c_slave_model_wadden_buggy1_1/wb_master_model.v
+  - ./origin_buggy_versions2/i2c_slave_model_wadden_buggy1_1/timescale.v
+  - ./origin_buggy_versions2/i2c_slave_model_wadden_buggy1_1/i2c_slave_model_wadden_buggy1_1.v
+  - ./origin_buggy_versions2/i2c_slave_model_wadden_buggy1_1/i2c_master_byte_ctrl.v
+  i2c_slave_model_wadden_buggy2_1:
+  - ./origin_buggy_versions2/i2c_slave_model_wadden_buggy2_1/i2c_master_top.v
+  - ./origin_buggy_versions2/i2c_slave_model_wadden_buggy2_1/i2c_master_bit_ctrl.v
+  - ./origin_buggy_versions2/i2c_slave_model_wadden_buggy2_1/i2c_master_defines.v
+  - ./origin_buggy_versions2/i2c_slave_model_wadden_buggy2_1/i2c_slave_model_wadden_buggy2_1.v
+  - ./origin_buggy_versions2/i2c_slave_model_wadden_buggy2_1/wb_master_model.v
+  - ./origin_buggy_versions2/i2c_slave_model_wadden_buggy2_1/timescale.v
+  - ./origin_buggy_versions2/i2c_slave_model_wadden_buggy2_1/i2c_master_byte_ctrl.v
+end_time: 7200
+got_df_matrix_errors: []
+mantra_base_dir: ./overall_coverage_analysis/v0_origin/mantra
+origin_base_dir: ./overall_coverage_analysis/v0_origin
+origin_build_directory: ./overall_coverage_analysis/v0_origin/build
+origin_origin_build_directory: null
+origin_source_files:
+- i2c_master_top.v
+- wb_master_model.v
+- i2c_slave_model.v
+- i2c_master_byte_ctrl.v
+- i2c_master_bit_ctrl.v
+- timescale.v
+- i2c_master_defines.v
+origin_version_name: v0_origin
+output_filename: output_tst_bench_top_t1.txt
+overall_base_dir: ./overall_coverage_analysis
+project_dir: .
+project_name: i2c
+source_dir: ''
+start_time: 0
+testbench: tst_bench_top_t1.v
+testbench_read_only: tst_bench_top_t1.v
+time_step: 100
+versions_got_exam_result:
+- i2c_master_bit_ctrl_kgoliya_buggy1_1
+- i2c_slave_model_wadden_buggy1_1
+- i2c_slave_model_wadden_buggy2_1

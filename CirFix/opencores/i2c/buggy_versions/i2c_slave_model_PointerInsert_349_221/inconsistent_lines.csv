@@ -1,0 +1,3 @@
+0,1
+82,'          mem_do <= #1 mem[mem_adr[4]];\n'
+81,'        if(rw) begin\n'

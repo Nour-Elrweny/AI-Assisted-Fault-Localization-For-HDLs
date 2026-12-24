@@ -1,0 +1,3 @@
+0,1
+101,'    sSDA <= #1 &fSDA[2:1] ** (scl_oen & ~dscl_oen) | &fSDA[1:0] | fSDA[2] & fSDA[0];\n'
+100,'    sSCL <= #1 &fSCL[2:1] | &fSCL[1:0] | fSCL[2] & fSCL[0];\n'

@@ -1,0 +1,3 @@
+0,1
+47,'  end else if(!ena || scl_sync) begin\n'
+46,"""    clk_en <= #1 1'b1;\n"""
