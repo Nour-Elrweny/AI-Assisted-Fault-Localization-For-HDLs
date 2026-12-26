@@ -16,7 +16,7 @@ from collections import Counter, defaultdict
 from dataclasses import dataclass
 from decimal import Decimal, InvalidOperation
 
-COMPARISON_FORMAT = 'consecutive_signal_events_v1'
+COMPARISON_FORMAT = 'consecutive_signal_events_v2'
 
 CATEGORIES = ('Arithmetic', 'Control', 'Memory', 'Miscellaneous')
 ROOT = Path(__file__).resolve().parent
@@ -155,7 +155,7 @@ def fingerprint(case, args):
             'original_rtl': source_digest(case.directory / (case.design + '.v')),
             'seed': args.seed, 'simulation_timeout_seconds': args.simulation_timeout,
             'compile_timeout_seconds': args.compile_timeout, 'max_mismatch_details': args.max_mismatch_details,
-            'comparison_timeout_seconds': args.comparison_timeout, 'schema': 1}
+            'comparison_timeout_seconds': args.comparison_timeout, 'schema': 2}
 
 
 def terminate(process):
@@ -242,12 +242,133 @@ def copy_memory_inputs(case, source, run_source, cwd, log):
                 f.write(f'Using memory input {actual} for {reference}\n')
 
 
+def named_connections(text, module_name):
+    cleaned = re.sub(r'/\*.*?\*/|//[^\r\n]*', '', text, flags=re.S)
+    instance = re.search(r'\b' + re.escape(module_name) + r'\s+[A-Za-z_][A-Za-z0-9_$]*\s*\(', cleaned)
+    if not instance:
+        raise ValueError(f'Could not find the {module_name} instance in the enhanced testbench')
+    opening = cleaned.find('(', instance.start())
+    depth = 1
+    end = opening + 1
+    while end < len(cleaned) and depth:
+        depth += (cleaned[end] == '(') - (cleaned[end] == ')')
+        end += 1
+    if depth:
+        raise ValueError(f'Unterminated {module_name} instance port list')
+    port_text = cleaned[opening + 1:end - 1]
+    connections = {}
+    cursor = 0
+    while cursor < len(port_text):
+        match = re.search(r'\.([A-Za-z_][A-Za-z0-9_$]*)\s*\(', port_text[cursor:])
+        if not match:
+            break
+        name = match.group(1)
+        value_start = cursor + match.end()
+        value_end = value_start
+        nesting = 1
+        while value_end < len(port_text) and nesting:
+            nesting += (port_text[value_end] == '(') - (port_text[value_end] == ')')
+            value_end += 1
+        if nesting:
+            raise ValueError(f'Unterminated connection for {module_name}.{name}')
+        connections[name] = port_text[value_start:value_end - 1].strip()
+        cursor = value_end
+    if not connections:
+        raise ValueError(f'No named ports found on the {module_name} instance')
+    return connections
+
+
+def module_input_ports(rtl_text, module_name):
+    cleaned = re.sub(r'/\*.*?\*/|//[^\r\n]*', '', rtl_text, flags=re.S)
+    match = re.search(r'\bmodule\s+' + re.escape(module_name) + r'\b([\s\S]*?)\bendmodule', cleaned)
+    if not match:
+        raise ValueError(f'Could not find module {module_name} in its RTL')
+    body = match.group(1)
+    opening = body.find('(')
+    if opening < 0:
+        return []
+    depth = 1
+    end = opening + 1
+    while end < len(body) and depth:
+        depth += (body[end] == '(') - (body[end] == ')')
+        end += 1
+    if depth:
+        raise ValueError(f'Unterminated port list for module {module_name}')
+
+    inputs = []
+    direction = None
+    for item in body[opening + 1:end - 1].split(','):
+        item = item.strip()
+        direction_match = re.match(r'(input|output|inout)\b', item)
+        if direction_match:
+            direction = direction_match.group(1)
+        if direction == 'input':
+            names = re.findall(r'[A-Za-z_][A-Za-z0-9_$]*', item)
+            if names:
+                port = names[-1]
+                if port not in ('wire', 'reg', 'logic', 'signed', 'input'):
+                    inputs.append(port)
+    if inputs:
+        return list(dict.fromkeys(inputs))
+
+    declarations = re.findall(r'\binput\b([^;]*);', body[end - 1:], re.S)
+    for declaration in declarations:
+        for item in declaration.split(','):
+            names = re.findall(r'[A-Za-z_][A-Za-z0-9_$]*', item)
+            if names:
+                inputs.append(names[-1])
+    return list(dict.fromkeys(inputs))
+
+
+def stimulus_monitor(case):
+    tb_text = read_text(case.tb)
+    connections = named_connections(tb_text, case.design)
+    input_ports = module_input_ports(read_text(case.rtl), case.design)
+    signals = []
+    for port in input_ports:
+        expression = connections.get(port)
+        if not expression:
+            raise ValueError(f'Input port {case.design}.{port} is not connected in the testbench')
+        identifiers = [port, *re.findall(r'[A-Za-z_][A-Za-z0-9_$]*', expression)]
+        if any(re.fullmatch(r'(?i)(?:clk|clock)(?:_?in)?', name) for name in identifiers):
+            continue
+        signals.append((port, expression))
+    if not signals:
+        raise ValueError(f'No non-clock input ports found for {case.design}')
+
+    headers = ','.join(f'stimulus.{port}' for port, _ in signals)
+    format_string = ', '.join(['%0d'] + ['%h'] * len(signals)) + ',\\n'
+    arguments = ', '.join(['$time'] + [expression for _, expression in signals])
+    monitor = f'''
+integer stimulus_file;
+initial begin
+    stimulus_file = $fopen("stimuli.txt", "w");
+    if (stimulus_file == 0) begin
+        $display("ERROR opening stimuli.txt");
+        $finish;
+    end
+    $fwrite(stimulus_file, "time,{headers}\\n");
+    forever begin
+        #1;
+        $fstrobe(stimulus_file, "{format_string}", {arguments});
+    end
+end
+'''
+    endmodule = list(re.finditer(r'\bendmodule\b', tb_text, re.I))
+    if not endmodule:
+        raise ValueError(f'No endmodule found in testbench {case.tb}')
+    end = endmodule[-1].start()
+    return tb_text[:end] + monitor + tb_text[end:]
+
+
 def simulate(case, source, output, tools, args):
     log, trace, sidecar = paths_for(case, output)
+    stimulus_trace = trace.with_name(trace.stem + '.stimuli.csv')
     log.parent.mkdir(parents=True, exist_ok=True)
     # Old result cannot describe new files if execution is interrupted.
     sidecar.unlink(missing_ok=True)
     trace.unlink(missing_ok=True)
+    stimulus_trace.unlink(missing_ok=True)
     log.write_text(f'Variant: {case.variant}\nRTL: {case.rtl}\nTestbench: {case.tb}\nQuesta random seed: {args.seed}\n', encoding='utf-8')
     status, test, message, stage = 'setup_error', 'not_run', None, 'setup'
     run_root = Path(tempfile.mkdtemp(prefix='questa-run-'))
@@ -259,8 +380,12 @@ def simulate(case, source, output, tools, args):
         if not case.rtl.is_file():
             raise FileNotFoundError(str(case.rtl))
         copy_memory_inputs(case, source, run_root / 'RTLLM', cwd, log)
+        instrumented_tb = cwd / ('instrumented_' + case.tb.name)
+        instrumented_tb.write_text(stimulus_monitor(case), encoding='utf-8')
         stage = 'compile'
-        for tool, arguments in [('vlib', ['work']), ('vlog', ['-sv', '-work', 'work', str(case.rtl), str(case.tb)])]:
+        for tool, arguments in [('vlib', ['work']),
+                                ('vlog', ['-sv', '-work', 'work', '+incdir+' + str(case.tb.parent),
+                                          str(case.rtl), str(instrumented_tb)])]:
             say(f'    {tool} ...')
             code, timeout = run_tool(tools[tool], arguments, cwd, args.compile_timeout, log)
             flags = transcript_flags(log)
@@ -296,6 +421,13 @@ def simulate(case, source, output, tools, args):
             except OSError as exc:
                 with log.open('a', encoding='utf-8') as f:
                     f.write(f'\nCould not retain output trace: {exc}\n')
+        generated_stimuli = cwd / 'stimuli.txt'
+        if generated_stimuli.is_file():
+            try:
+                shutil.copy2(generated_stimuli, stimulus_trace)
+            except OSError as exc:
+                with log.open('a', encoding='utf-8') as f:
+                    f.write(f'\nCould not retain stimulus trace: {exc}\n')
         try:
             shutil.rmtree(run_root)
         except OSError as exc:
@@ -337,6 +469,32 @@ def trace_rows(path, deadline):
             raise ValueError(f'No samples: {path}')
 
 
+def json_logic_value(value):
+    if re.fullmatch(r'[0-9a-fA-F]+', value):
+        return int(value, 16)
+    return value
+
+
+def timestamp_value(stamp):
+    if stamp == stamp.to_integral_value():
+        return int(stamp)
+    return float(stamp)
+
+
+def load_stimuli(path, deadline):
+    if not path.is_file():
+        raise ValueError(f'Missing stimulus trace: {path}')
+    rows = trace_rows(path, deadline)
+    headers = next(rows)
+    if not headers or any(not header.startswith('stimulus.') for header in headers):
+        raise ValueError(f'Invalid stimulus trace header: {path}')
+    stimuli = {}
+    for stamp, _, values in rows:
+        stimuli[stamp] = {name[len('stimulus.'):]: json_logic_value(value)
+                          for name, value in zip(headers, values)}
+    return stimuli
+
+
 def validate_trace(path, seconds):
     if not path.is_file():
         return 'missing', None
@@ -348,7 +506,7 @@ def validate_trace(path, seconds):
         return 'invalid', str(exc)
 
 
-def compare(reference, mutant, limit, seconds):
+def compare(reference, mutant, reference_stimulus_trace, mutant_stimulus_trace, limit, seconds):
     """Count all differing samples, but retain only the first `limit` events.
 
     An event is consecutive sampled rows of the same signal and same value pair.
@@ -358,10 +516,34 @@ def compare(reference, mutant, limit, seconds):
     count, event_count, details = 0, 0, []
     affected = set()
     active = {}
+    stimulus_events = []
+    active_stimuli = {}
+    stimuli = load_stimuli(reference_stimulus_trace, deadline)
+    mutant_stimuli = load_stimuli(mutant_stimulus_trace, deadline)
+    if stimuli != mutant_stimuli:
+        raise ValueError('Reference and mutant stimulus traces differ')
 
     def record(stamp, signal, expected, actual):
         nonlocal count, event_count
         count += 1
+        stimulus = stimuli.get(Decimal(stamp))
+        if stimulus is None:
+            raise ValueError(f'No stimulus sample at mismatch time {stamp}')
+        pair = (expected.casefold(), actual.casefold(), json.dumps(stimulus, sort_keys=True))
+        previous = active_stimuli.get(signal)
+        if previous and previous[0] == pair and Decimal(stamp) - previous[2] == 1:
+            previous[1]['end_time_ns'] = timestamp_value(Decimal(stamp))
+            active_stimuli[signal] = (pair, previous[1], Decimal(stamp))
+        else:
+            stimulus_event = {
+                'time_ns': timestamp_value(Decimal(stamp)),
+                'stimulus': stimulus,
+                'output': re.sub(r'\s*\[[^\]]+\]\s*$', '', signal).strip(),
+                'expected': json_logic_value(expected),
+                'actual': json_logic_value(actual),
+            }
+            stimulus_events.append(stimulus_event)
+            active_stimuli[signal] = (pair, stimulus_event, Decimal(stamp))
         if signal != '$sample':
             affected.add(signal)
         pair = (expected.casefold(), actual.casefold())
@@ -392,24 +574,28 @@ def compare(reference, mutant, limit, seconds):
             if right is None or (left is not None and left[0] < right[0]):
                 for signal in signals:
                     active.pop(signal, None)
+                    active_stimuli.pop(signal, None)
                 record(left[1], '$sample', 'present', 'missing')
                 left = next(a, None)
             elif left is None or right[0] < left[0]:
                 for signal in signals:
                     active.pop(signal, None)
+                    active_stimuli.pop(signal, None)
                 record(right[1], '$sample', 'missing', 'present')
                 right = next(b, None)
             else:
                 active.pop('$sample', None)
+                active_stimuli.pop('$sample', None)
                 for signal, x, y in zip(signals, left[2], right[2]):
                     if x.casefold() != y.casefold():
                         record(left[1], signal, x, y)
                     else:
                         active.pop(signal, None)
+                        active_stimuli.pop(signal, None)
                 left, right = next(a, None), next(b, None)
     finally:
         a.close(); b.close()
-    return count, details, event_count, sorted(affected)
+    return count, details, event_count, sorted(affected), stimulus_events
 
 
 def recover_legacy(case, output, args):
@@ -418,6 +604,7 @@ def recover_legacy(case, output, args):
         return None
     directory = output / case.category / case.design
     log, trace = directory / (case.variant + '.log'), directory / (case.variant + '.outputs.csv')
+    stimulus_trace = trace.with_name(trace.stem + '.stimuli.csv')
     if not log.is_file() or not case.rtl.is_file() or not case.tb.is_file():
         return None
     try:
@@ -440,7 +627,8 @@ def recover_legacy(case, output, args):
         seed = re.search(r'^Questa random seed: (\d+)', head, re.M)
         if not seed or int(seed.group(1)) != args.seed:
             return None
-        if status == 'completed' and (old_trace not in ('available', 'incompatible') or not trace.is_file()):
+        if status == 'completed' and (old_trace not in ('available', 'incompatible')
+                                      or not trace.is_file() or not stimulus_trace.is_file()):
             return None
         if status == 'completed' and trace.stat().st_mtime < max(case.rtl.stat().st_mtime, case.tb.stat().st_mtime):
             return None
@@ -466,47 +654,60 @@ def recover_legacy(case, output, args):
 
 def make_result(case, execution, baseline, args, origin, signature):
     status, test, message, log, trace = execution
+    stimulus_trace = trace.with_name(trace.stem + '.stimuli.csv')
     trace_status, trace_error = validate_trace(trace, args.comparison_timeout)
     classification, comparison_status = 'reference_design', 'not_applicable'
     mismatch, count, details = None, None, []
+    mismatch_events = []
     event_count, affected = None, None
     reference_path = baseline.get('trace_path') if baseline else None
+    reference_stimulus_path = baseline.get('stimulus_trace_path') if baseline else None
     ref_test = baseline.get('testbench_status') if baseline else None
     if status != 'completed':
         classification, comparison_status = status, 'not_run'
-    elif case.original:
-        if test == 'failed':
-            classification, comparison_status = 'reference_test_failed', 'reference_invalid'
-        elif trace_status != 'available':
-            classification, comparison_status = 'reference_trace_unavailable', trace_status
-        else:
-            mismatch, count, comparison_status = False, 0, 'reference'
-            event_count, affected = 0, []
-    elif trace_status != 'available':
-        classification, comparison_status = 'trace_unavailable', trace_status
-    elif not baseline or baseline.get('comparison_status') != 'reference' or not reference_path:
-        classification, comparison_status = 'reference_unavailable', 'reference_unavailable'
     else:
-        try:
-            count, details, event_count, affected = compare(absolute(reference_path), trace, args.max_mismatch_details, args.comparison_timeout)
-            mismatch = count > 0
-            classification = ('observable_mutation' if mismatch else
-                              'testbench_failure' if test == 'failed' else 'undetected_mutation')
-            comparison_status = 'compared'
-        except (ValueError, OSError, TimeoutError, csv.Error) as exc:
-            classification, comparison_status = 'comparison_error', 'incompatible_traces'
-            trace_error = str(exc)
+        stimulus_status, stimulus_error = validate_trace(stimulus_trace, args.comparison_timeout)
+        if stimulus_status != 'available':
+            classification, comparison_status = 'stimulus_trace_unavailable', 'invalid'
+            trace_error = stimulus_error or f'Stimulus trace {stimulus_status}: {stimulus_trace}'
+        elif case.original:
+            if test == 'failed':
+                classification, comparison_status = 'reference_test_failed', 'reference_invalid'
+            elif trace_status != 'available':
+                classification, comparison_status = 'reference_trace_unavailable', trace_status
+            else:
+                mismatch, count, comparison_status = False, 0, 'reference'
+                event_count, affected = 0, []
+        elif trace_status != 'available':
+            classification, comparison_status = 'trace_unavailable', trace_status
+        elif (not baseline or baseline.get('comparison_status') != 'reference'
+              or not reference_path or not reference_stimulus_path):
+            classification, comparison_status = 'reference_unavailable', 'reference_unavailable'
+        else:
+            try:
+                count, details, event_count, affected, mismatch_events = compare(
+                    absolute(reference_path), trace, absolute(reference_stimulus_path),
+                    stimulus_trace, args.max_mismatch_details, args.comparison_timeout)
+                mismatch = count > 0
+                classification = ('observable_mutation' if mismatch else
+                                  'testbench_failure' if test == 'failed' else 'undetected_mutation')
+                comparison_status = 'compared'
+            except (ValueError, OSError, TimeoutError, csv.Error) as exc:
+                classification, comparison_status = 'comparison_error', 'incompatible_traces'
+                trace_error = str(exc)
     error_type = None if classification in ('reference_design', 'undetected_mutation') else ('functional_mismatch' if mismatch else classification)
     return {'category': case.category, 'design': case.design, 'variant': case.variant,
             'variant_path': source_path(case.rtl), 'simulation_timeout_seconds': args.simulation_timeout,
             'simulation_status': status, 'testbench_status': test,
             'observable_mismatch': mismatch, 'mismatch_count': count, 'mismatches': details,
+            'mismatch_events': mismatch_events, 'mismatch_events_truncated': False,
             'mismatch_event_count': event_count, 'affected_outputs': affected,
             'mismatches_truncated': event_count is not None and event_count > len(details),
             'comparison_format': COMPARISON_FORMAT, 'mismatch_detail_limit': args.max_mismatch_details,
             'classification': classification, 'error_type': error_type, 'error_message': message or trace_error or ('Original testbench reported failure; reference is not trusted.' if classification == 'reference_test_failed' else 'Testbench reported failure despite identical recorded outputs.' if classification == 'testbench_failure' else None),
             'comparison_status': comparison_status, 'trace_status': trace_status, 'trace_error': trace_error,
             'reference_testbench_status': ref_test, 'reference_trace_path': reference_path,
+            'stimulus_trace_path': stored(stimulus_trace) if stimulus_trace.is_file() else None,
             'reference_validation': ('checker_passed' if ref_test == 'passed' else 'checker_inconclusive' if ref_test == 'inconclusive' else None),
             'expected_trace_path': reference_path, 'actual_trace_path': stored(trace) if trace.is_file() and not case.original else None,
             'trace_path': stored(trace) if trace.is_file() else None, 'log_path': stored(log),
@@ -537,6 +738,8 @@ def load_sidecar(path, case, signature, baseline, fallback=None):
             return None
         if result.get('trace_path') and not absolute(result['trace_path']).is_file():
             return None
+        if result.get('stimulus_trace_path') and not absolute(result['stimulus_trace_path']).is_file():
+            return None
         return result
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         return None
@@ -547,9 +750,14 @@ def baseline_identity(baseline):
         return None
     p = baseline.get('trace_path')
     stat = absolute(p).stat() if p and absolute(p).is_file() else None
+    stimulus_path = baseline.get('stimulus_trace_path')
+    stimulus_stat = absolute(stimulus_path).stat() if stimulus_path and absolute(stimulus_path).is_file() else None
     return {'fingerprint': baseline.get('fingerprint'), 'classification': baseline.get('classification'),
             'trace_path': p, 'trace_size': stat.st_size if stat else None,
-            'trace_mtime_ns': stat.st_mtime_ns if stat else None}
+            'trace_mtime_ns': stat.st_mtime_ns if stat else None,
+            'stimulus_trace_path': stimulus_path,
+            'stimulus_trace_size': stimulus_stat.st_size if stimulus_stat else None,
+            'stimulus_trace_mtime_ns': stimulus_stat.st_mtime_ns if stimulus_stat else None}
 
 
 
@@ -622,7 +830,8 @@ def report_comparison(row, limit):
     modern = row.get('comparison_format') == COMPARISON_FORMAT
     complete = not row.get('mismatches_truncated', False)
     if modern:
-        events = [{k: event[k] for k in ('start_time', 'end_time', 'signal', 'expected', 'actual', 'mismatch_samples')}
+        events = [{k: event.get(k, 1 if k == 'mismatch_samples' else None)
+                   for k in ('start_time', 'end_time', 'signal', 'expected', 'actual', 'mismatch_samples')}
                   for event in row.get('mismatches', [])]
         count = row.get('mismatch_event_count')
         affected = row.get('affected_outputs')
@@ -637,6 +846,8 @@ def report_comparison(row, limit):
             'affected_outputs': affected, 'affected_outputs_complete': affected_complete,
             'details_complete': complete and len(events) <= limit,
             'events': events[:limit],
+            'mismatch_events': row.get('mismatch_events'),
+            'mismatch_events_truncated': row.get('mismatch_events_truncated', False),
             **({'note': 'Legacy details were truncated. Recompare full saved CSV traces to recover complete event counts.'}
                if not modern and not complete else ({'note': row['comparison_note']} if row.get('comparison_note') else {}))}
 
@@ -704,6 +915,10 @@ def build_report(rows, limit=30, labels=None, file_order=None):
                 entry['mismatch_count'] = comparison.get('mismatch_count')
                 if comparison['events']:
                     entry['mismatches'] = comparison['events']
+                if comparison['mismatch_events'] is not None:
+                    entry['mismatch_events'] = comparison['mismatch_events']
+                    if comparison['mismatch_events_truncated']:
+                        entry['mismatch_events_truncated'] = True
                 if not comparison['details_complete']:
                     entry['details_truncated'] = True
                 if comparison.get('note'):
@@ -771,7 +986,7 @@ def import_report(report):
             count = entry.get('mismatch_count')
             events = entry.get('mismatches', [])
             truncated = entry.get('details_truncated', False)
-            compared = not original and count is not None
+            compared = not original and (count is not None or 'mismatch_events' in entry)
             simulation = status if status in ('compile_error', 'compile_timeout', 'simulation_error', 'timeout', 'watchdog_timeout', 'setup_error', 'runner_error') else 'completed'
             comparison = ('reference' if status == 'reference_design' else 'reference_invalid' if status == 'reference_test_failed' else 'not_applicable') if original else ('compared' if compared else 'reference_unavailable' if status == 'reference_unavailable' else 'incompatible_traces' if status == 'comparison_error' else 'not_run')
             yield {'category': category, 'design': design, 'variant': 'original' if original else entry.get('variant', Path(path).stem),
@@ -779,10 +994,13 @@ def import_report(report):
                    'simulation_status': simulation, 'testbench_status': entry.get('testbench_status') or 'not_run',
                    'classification': status, 'error_type': None if status in ('reference_design', 'undetected_mutation') else 'functional_mismatch' if status == 'observable_mutation' else status,
                    'error_message': entry.get('error_message'), 'comparison_status': comparison,
-                   'observable_mismatch': count > 0 if compared else False if status == 'reference_design' else None,
+                   'observable_mismatch': (count > 0 if count is not None else status == 'observable_mutation')
+                   if compared else False if status == 'reference_design' else None,
                    'mismatch_count': count, 'mismatch_event_count': entry.get('mismatch_event_count', len(events) if compared and not truncated else None),
                    'affected_outputs': sorted({e['signal'] for e in events if e['signal'] != '$sample'}) if compared else None,
                    'affected_outputs_complete': not truncated, 'mismatches': events, 'mismatches_truncated': truncated,
+                   'mismatch_events': entry.get('mismatch_events'),
+                   'mismatch_events_truncated': entry.get('mismatch_events_truncated', False),
                    'comparison_note': entry.get('note'), 'comparison_format': COMPARISON_FORMAT, 'result_source': 'imported_json'}
 
 
@@ -812,6 +1030,8 @@ def import_grouped_report(report):
                    'mismatch_event_count': c.get('mismatch_event_count'), 'affected_outputs': c.get('affected_outputs'),
                    'affected_outputs_complete': c.get('affected_outputs_complete', False),
                    'mismatches': c.get('events', []), 'mismatches_truncated': not c.get('details_complete', False),
+                   'mismatch_events': entry.get('mismatch_events'),
+                   'mismatch_events_truncated': entry.get('mismatch_events_truncated', False),
                    'comparison_note': c.get('note'), 'comparison_format': COMPARISON_FORMAT,
                    'result_source': 'imported_json'}
 
@@ -830,7 +1050,8 @@ def reusable_json(row, case, signature):
     if not row.get('classification') or not row.get('simulation_status'):
         return False
     path = portable_path(row.get('variant_path'))
-    return (path == source_path(case.rtl) and same_inputs(row, signature))
+    return (path == source_path(case.rtl) and same_inputs(row, signature)
+            and isinstance(row.get('mismatch_events'), list))
 
 
 def reference_trace(row, args):
@@ -1098,6 +1319,7 @@ def main():
                        'simulation_timeout_seconds': args.simulation_timeout,
                        'testbench_status': 'not_run', 'observable_mismatch': None,
                        'mismatch_count': None, 'mismatches': [], 'mismatches_truncated': False,
+                       'mismatch_events': [], 'mismatch_events_truncated': False,
                        'mismatch_event_count': None, 'affected_outputs': None,
                        'comparison_format': COMPARISON_FORMAT, 'mismatch_detail_limit': args.max_mismatch_details,
                        'classification': 'runner_error', 'error_type': 'runner_error',
