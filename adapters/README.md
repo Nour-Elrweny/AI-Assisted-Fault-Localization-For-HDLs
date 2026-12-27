@@ -86,3 +86,22 @@ directory for retries or changed inputs. Existing training directories are
 protected from overwriting. Check spec.json for post-tokenization exclusions
 and dataset hash. The comparison guard rejects mismatched inputs. Final
 experiments should also pin the environment and review the family split.
+## V1 Kaggle experiment
+
+Import [V1_LoRA_Complete.ipynb](V1_LoRA_Complete.ipynb) into a private GPU notebook with Internet enabled.
+Add a Hugging Face write token as the Kaggle secret `HF_TOKEN` and grant the notebook access.
+It must be able to create and update a private dataset in your personal namespace.
+The notebook prints a link to `mi-v1-lora-results` after checking its visibility.
+
+Run All with `MODE = "full"`. The screen repeats 28 trials to regenerate raw predictions.
+Study runs 154 family-held-out trials and 66 additional training-seed trials.
+The first seed counts toward the three-seed comparison. Strict family-macro MRR selects the
+adapter, with Top-3, parameter count and name breaking ties. The final pair compares the frozen
+model and the selected adapter on 18 held-out strict RISC-V cases. The final adapter uses all
+128 strict development examples. Other modes are `screen`, `study`, and a tiny local `check`.
+
+Use one session at a time. After a disconnect, repeat Run All on the same GPU type,
+software versions, dataset and settings. Each successful remote trial upload is reusable.
+The interrupted trial can repeat. Writes retry and then stop on failure. Each completed
+stage has a results.zip in its own dataset folder. The final folder contains the adapter.
+These are source-line metrics. The validation cohorts overlap. Keep checkpoint access private.
