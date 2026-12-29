@@ -1,0 +1,3 @@
+0,1
+29,'\n'
+30,'  always @(negedge clk) begin\n'

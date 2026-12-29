@@ -1,0 +1,5 @@
+0,1
+293,'            end else begin\n'
+294,'              cnt2 <= cnt2 - 1;\n'
+292,'              cnt1 <= cnt1 + 1;\n'
+291,'              state <= state13;\n'

@@ -1,0 +1,4 @@
+0,1
+96,"'  end else if(shift) sr <= #1 { sr[6:0], core_rxd }; \n'"
+94,"""  else if(rst) sr <= #1 8'h0; \n"""
+95,'  else if(ld) begin\n'

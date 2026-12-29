@@ -1,0 +1,5 @@
+0,1
+88,'          default: begin\n'
+90,'            cnt203_4 <= cnt203_4 - 1;\n'
+91,'          end\n'
+89,'            xor_reg3 <= xor_reg3 ^ out_GF_dec;\n'

@@ -1,0 +1,4 @@
+0,1
+102,'    end\n'
+101,'    begin\n'
+100,'    sSCL <= #1 &fSCL[2:1] | &fSCL[1:0] | fSCL[2] & fSCL[0];\n'

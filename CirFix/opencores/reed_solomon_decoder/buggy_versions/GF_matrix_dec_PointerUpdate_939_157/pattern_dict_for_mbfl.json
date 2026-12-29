@@ -1,0 +1,207 @@
+{
+    "IOFlip1": [],
+    "ExprInsert": [
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/transport_in2out.v",
+            129
+        ],
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/DP_RAM.v",
+            111
+        ],
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/DP_RAM.v",
+            123
+        ]
+    ],
+    "ExprDelete": [
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/transport_in2out.v",
+            129
+        ],
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/DP_RAM.v",
+            111
+        ],
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/DP_RAM.v",
+            123
+        ]
+    ],
+    "PointerInsert": [
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/transport_in2out.v",
+            127
+        ],
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/transport_in2out.v",
+            130
+        ],
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/DP_RAM.v",
+            108
+        ],
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/DP_RAM.v",
+            112
+        ],
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/DP_RAM.v",
+            118
+        ],
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/DP_RAM.v",
+            119
+        ],
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/DP_RAM.v",
+            121
+        ],
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/DP_RAM.v",
+            124
+        ],
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/DP_RAM.v",
+            129
+        ],
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/DP_RAM.v",
+            132
+        ],
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/DP_RAM.v",
+            133
+        ]
+    ],
+    "PartselectInsert": [
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/transport_in2out.v",
+            127
+        ],
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/transport_in2out.v",
+            130
+        ],
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/DP_RAM.v",
+            108
+        ],
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/DP_RAM.v",
+            112
+        ],
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/DP_RAM.v",
+            118
+        ],
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/DP_RAM.v",
+            119
+        ],
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/DP_RAM.v",
+            121
+        ],
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/DP_RAM.v",
+            124
+        ],
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/DP_RAM.v",
+            129
+        ],
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/DP_RAM.v",
+            132
+        ],
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/DP_RAM.v",
+            133
+        ]
+    ],
+    "IOFlip2": [],
+    "PointerDelete": [
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/DP_RAM.v",
+            117
+        ],
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/DP_RAM.v",
+            131
+        ]
+    ],
+    "PointerUpdate": [],
+    "EdgeInsert": [
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/DP_RAM.v",
+            106
+        ]
+    ],
+    "EdgeDelete": [
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/DP_RAM.v",
+            106
+        ]
+    ],
+    "EdgeFlip": [
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/DP_RAM.v",
+            107
+        ]
+    ],
+    "NSubInsert": [
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/transport_in2out.v",
+            133
+        ]
+    ],
+    "NSubInsert_IF": [
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/DP_RAM.v",
+            110
+        ],
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/DP_RAM.v",
+            122
+        ]
+    ],
+    "NSubMove": [
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/DP_RAM.v",
+            110
+        ],
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/DP_RAM.v",
+            122
+        ]
+    ],
+    "NSubUpdate": [
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/DP_RAM.v",
+            115
+        ],
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/DP_RAM.v",
+            127
+        ]
+    ],
+    "NSubDelete": [
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/DP_RAM.v",
+            115
+        ],
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/DP_RAM.v",
+            127
+        ]
+    ],
+    "PartselectDelete": [],
+    "PartselectUpdate": [],
+    "NSubInsert_Case": [
+        [
+            "./mantra/GF_matrix_dec_PointerUpdate_939_157/transport_in2out.v",
+            132
+        ]
+    ]
+}

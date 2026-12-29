@@ -1,0 +1,4 @@
+0,1
+95,'        end\n'
+93,'        state <= #1 gma_ack;\n'
+94,'        begin\n'

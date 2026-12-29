@@ -1,0 +1,3 @@
+0,1
+124,'    core_txd <= #1 sr;\n'
+123,'  end else begin\n'

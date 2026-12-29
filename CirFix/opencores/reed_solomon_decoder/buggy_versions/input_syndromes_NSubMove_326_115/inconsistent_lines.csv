@@ -1,0 +1,6 @@
+0,1
+88,'        Address_GF_ascending <= input_byte;\n'
+87,'      if(CE) begin\n'
+94,'        input_byte0 <= input_byte;\n'
+93,'      end else begin\n'
+95,'      end\n'

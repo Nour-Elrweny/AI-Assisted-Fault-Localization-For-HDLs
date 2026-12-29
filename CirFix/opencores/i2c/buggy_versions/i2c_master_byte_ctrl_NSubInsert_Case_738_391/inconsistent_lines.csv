@@ -1,0 +1,9 @@
+0,1
+192,'        c_state <= #1 ST_ACK;\n'
+193,'      end\n'
+191,'        end \n'
+186,'      ST_STOP: begin\n'
+190,"""          cmd_ack <= #1 1'b1;\n"""
+187,'        if(core_ack) begin\n'
+188,'          c_state <= #1 ST_IDLE;\n'
+189,"""          core_cmd <= #1 4'b0000;\n"""

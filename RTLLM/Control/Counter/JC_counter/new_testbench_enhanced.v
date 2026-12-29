@@ -2,168 +2,205 @@
 
 module testbench;
 
-// === Global Sync Signal ===
-reg llm_go_signal = 1;
+    // Global synchronization signal
+    reg llm_go_signal = 1;
 
+    parameter CLK_PERIOD = 10;
 
-    // Parameters
-    parameter CLK_PERIOD = 10; // Clock period in simulation time units
-    
-    // Inputs
-    reg clk;
-    reg rst_n;
-    
-    // Outputs
+    // FIX 1: Initialize the clock before enhanced testing
+    reg clk = 0;
+    reg rst_n = 1;
+
     wire [63:0] Q;
 
-    // Instantiate the module
+    integer error = 0;
+    integer file_mantra;
+
+    // Instantiate the DUT
     JC_counter uut (
         .clk(clk),
         .rst_n(rst_n),
         .Q(Q)
     );
-    
-    // Clock generation
-    always #((CLK_PERIOD)/2) clk = ~clk;
-    
-    integer error=0;
-    // Initial block for stimulus generation
-    initial begin
-    wait(llm_go_signal == 0); // [Auto] Handover from LLM to Original TB
 
-        // Initialize inputs
-        clk = 0;
+    // Clock generation
+    always #(CLK_PERIOD/2) clk = ~clk;
+
+
+    // ============================================
+    // Original Testbench
+    // ============================================
+
+    initial begin
+
+        wait(llm_go_signal == 0);
+
+        // FIX 2: Do not reinitialize the running clock
         rst_n = 1;
-        
-        // Wait for a few clock cycles
-        #((CLK_PERIOD) * 2);
-        
-        // Release reset
+
+        #(CLK_PERIOD * 2);
+
+        // Assert reset
         rst_n = 0;
-        #((CLK_PERIOD) * 2);
+
+        #(CLK_PERIOD * 2);
+
+        // Release reset
         rst_n = 1;
-        
-        // Simulate for a number of clock cycles
-        #((CLK_PERIOD) * 20);
-        error = (Q ==64'b 1111111111111111111100000000000000000000000000000000000000000000)? error : error+1;
-        #((CLK_PERIOD) * 44);
-        error = (Q ==64'b 1111111111111111111111111111111111111111111111111111111111111111)? error : error+1;
-        #((CLK_PERIOD) * 1);
-        error = (Q ==64'b 0111111111111111111111111111111111111111111111111111111111111111)? error : error+1;
-        #((CLK_PERIOD) * 62);
-        error = (Q ==64'b 0000000000000000000000000000000000000000000000000000000000000001)? error : error+1;
+
+        // Check after 20 clock cycles
+        #(CLK_PERIOD * 20);
+
+        // FIX 3: Use case inequality to detect X/Z values
+        if (Q !== 64'hFFFFF00000000000)
+            error = error + 1;
+
+        // Check after 64 clock cycles
+        #(CLK_PERIOD * 44);
+
+        if (Q !== 64'hFFFFFFFFFFFFFFFF)
+            error = error + 1;
+
+        // Check after 65 clock cycles
+        #(CLK_PERIOD * 1);
+
+        if (Q !== 64'h7FFFFFFFFFFFFFFF)
+            error = error + 1;
+
+        // Check after 127 clock cycles
+        #(CLK_PERIOD * 62);
+
+        if (Q !== 64'h0000000000000001)
+            error = error + 1;
 
         if (error == 0) begin
             $display("===========Your Design Passed===========");
         end
         else begin
-        $display("===========Error===========");
+            $display("===========Error===========");
         end
-        // $display("Q = %b", Q); 
-        
-        // Finish simulation
+
         $finish;
+
     end
 
 
+    // ============================================
+    // Output Logging
+    // ============================================
 
+    initial begin
 
+        file_mantra = $fopen("output.txt", "w");
 
-        ///////////////////added
-        integer file_mantra;
-        initial begin
-          file_mantra = $fopen("output.txt");//added
-          $fwrite(file_mantra, "time, ");
-      $fwrite(file_mantra, "Q,");
-
-          $fwrite(file_mantra, "\n");//added
-          forever begin
-            #1
-            $fwrite(file_mantra, "%0d, ", $time);
-        $fwrite(file_mantra, "%h, ", Q);
-
-            $fwrite(file_mantra, "\n");
-          end
+        if (file_mantra == 0) begin
+            $display("Error opening output.txt");
+            $finish;
         end
-        
+
+        $fwrite(file_mantra, "time, Q,\n");
+
+        forever begin
+            #1;
+
+            // FIX 4: Sample after nonblocking assignments
+            $fstrobe(file_mantra, "%0d, %h,", $time, Q);
+        end
+
+    end
 
 
+    // ============================================
+    // Enhanced Stimuli
+    // ============================================
 
+    initial begin
 
-// ============================================
-// === LLM Enhanced Stimuli (Phase 1) ===
-initial begin
-    // [Auto-Moved Vars]
         integer i;
 
-    // 1. DECLARE VARIABLES FIRST (Top of block)
+        wait(llm_go_signal == 1);
+
+        $display("LLM: Starting Mutation Tests for JC_counter...");
+
+        // Initialize inputs
+        rst_n = 1;
+
+        #10;
+
+        // ----------------------------------------
+        // Test Case 1: Global Reset Verification
+        // ----------------------------------------
+
+        rst_n = 0;
+
+        #20;
+
+        rst_n = 1;
 
 
-    // 2. THEN WAIT for synchronization
-    wait(llm_go_signal == 1);
+        // ----------------------------------------
+        // Test Case 2: Full Johnson Counter Sequence
+        // ----------------------------------------
 
-    // 3. THEN execute logic
-    $display("LLM: Starting Mutation Tests for JC_counter...");
+        // A 64-bit Johnson counter has 128 states.
+        // Run for 140 cycles to cover the full sequence.
 
-    // Initialize Inputs
-    rst_n = 1;
-    #10;
+        for (i = 0; i < 140; i = i + 1) begin
+            @(posedge clk);
+        end
 
-    // ---------------------------------------------------------
-    // Test Case 1: Global Reset Verification
-    // ---------------------------------------------------------
-    // Assert reset low for sufficient time to cover clock edges
-    rst_n = 0;
-    #20;
-    rst_n = 1;
 
-    // ---------------------------------------------------------
-    // Test Case 2: Full Johnson Counter Sequence (State Coverage)
-    // ---------------------------------------------------------
-    // The 64-bit Johnson counter has a cycle length of 128 states.
-    // Sequence: 0 -> 1..0 -> 1..1 -> 0..1 -> 0
-    // We loop 140 times to ensure full coverage of:
-    // - The 'if(!Q[0])' branch (filling with 1s)
-    // - The 'else' branch (filling with 0s)
-    // - All bit-shift positions [63:1]
-    for (i = 0; i < 140; i = i + 1) begin
-        @(posedge clk);
+        // ----------------------------------------
+        // Test Case 3: Asynchronous Reset Sensitivity
+        // ----------------------------------------
+
+        @(negedge clk);
+
+        rst_n = 0;
+
+        #2;
+
+        rst_n = 1;
+
+
+        // ----------------------------------------
+        // Test Case 4: Recovery Check
+        // ----------------------------------------
+
+        for (i = 0; i < 20; i = i + 1) begin
+            @(posedge clk);
+        end
+
+
+        // ----------------------------------------
+        // Handover to Original Testbench
+        // ----------------------------------------
+
+        // FIX 5: Perform handover away from the rising edge
+        @(negedge clk);
+
+        $display("LLM: Tests Finished. Handing over...");
+
+        llm_go_signal = 0;
+
     end
 
-    // ---------------------------------------------------------
-    // Test Case 3: Asynchronous Reset Sensitivity (Corner Case)
-    // ---------------------------------------------------------
-    // Target: Sensitivity list faults and Sync/Async mutations.
-    // Action: Assert reset on negedge (away from posedge) and release before next posedge.
-    // Expectation: Q should clear immediately. If Sync reset, Q won't change.
-    @(negedge clk);
-    rst_n = 0;
-    #2; // Short pulse between clock edges
-    rst_n = 1;
 
-    // ---------------------------------------------------------
-    // Test Case 4: Recovery Check
-    // ---------------------------------------------------------
-    // Verify the counter resumes correct operation from 0 after async reset.
-    for (i = 0; i < 20; i = i + 1) begin
-        @(posedge clk);
+    // ============================================
+    // Global Safety Watchdog
+    // ============================================
+
+    initial begin
+
+        #200000;
+
+        $display("\n[Watchdog] Timeout triggered at %t!", $time);
+
+        if (file_mantra != 0)
+            $fclose(file_mantra);
+
+        $finish;
+
     end
-
-    // 4. Handover to Original Testbench
-    $display("LLM: Tests Finished. Handing over...");
-    llm_go_signal = 0;
-end
-// ============================================
-
-
-// === Global Watchdog ===
-
-// === Global Safety Watchdog (Injected) ===
-initial begin
-    #200000;
-    $display("\n[Watchdog] Timeout triggered at %t!", $time);
-    if (file_mantra != 0) $fclose(file_mantra);
-    $finish;
-end
 
 endmodule

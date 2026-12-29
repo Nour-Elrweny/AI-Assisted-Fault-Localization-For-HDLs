@@ -1,0 +1,207 @@
+{
+    "IOFlip1": [],
+    "ExprInsert": [
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/transport_in2out.v",
+            129
+        ],
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/DP_RAM.v",
+            111
+        ],
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/DP_RAM.v",
+            123
+        ]
+    ],
+    "ExprDelete": [
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/transport_in2out.v",
+            129
+        ],
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/DP_RAM.v",
+            111
+        ],
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/DP_RAM.v",
+            123
+        ]
+    ],
+    "PointerInsert": [
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/transport_in2out.v",
+            127
+        ],
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/transport_in2out.v",
+            130
+        ],
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/DP_RAM.v",
+            108
+        ],
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/DP_RAM.v",
+            112
+        ],
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/DP_RAM.v",
+            118
+        ],
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/DP_RAM.v",
+            119
+        ],
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/DP_RAM.v",
+            121
+        ],
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/DP_RAM.v",
+            124
+        ],
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/DP_RAM.v",
+            129
+        ],
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/DP_RAM.v",
+            132
+        ],
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/DP_RAM.v",
+            133
+        ]
+    ],
+    "PartselectInsert": [
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/transport_in2out.v",
+            127
+        ],
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/transport_in2out.v",
+            130
+        ],
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/DP_RAM.v",
+            108
+        ],
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/DP_RAM.v",
+            112
+        ],
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/DP_RAM.v",
+            118
+        ],
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/DP_RAM.v",
+            119
+        ],
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/DP_RAM.v",
+            121
+        ],
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/DP_RAM.v",
+            124
+        ],
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/DP_RAM.v",
+            129
+        ],
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/DP_RAM.v",
+            132
+        ],
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/DP_RAM.v",
+            133
+        ]
+    ],
+    "IOFlip2": [],
+    "PointerDelete": [
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/DP_RAM.v",
+            117
+        ],
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/DP_RAM.v",
+            131
+        ]
+    ],
+    "PointerUpdate": [],
+    "EdgeInsert": [
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/DP_RAM.v",
+            106
+        ]
+    ],
+    "EdgeDelete": [
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/DP_RAM.v",
+            106
+        ]
+    ],
+    "EdgeFlip": [
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/DP_RAM.v",
+            107
+        ]
+    ],
+    "NSubInsert": [
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/transport_in2out.v",
+            133
+        ]
+    ],
+    "NSubInsert_IF": [
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/DP_RAM.v",
+            110
+        ],
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/DP_RAM.v",
+            122
+        ]
+    ],
+    "NSubMove": [
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/DP_RAM.v",
+            110
+        ],
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/DP_RAM.v",
+            122
+        ]
+    ],
+    "NSubUpdate": [
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/DP_RAM.v",
+            115
+        ],
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/DP_RAM.v",
+            127
+        ]
+    ],
+    "NSubDelete": [
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/DP_RAM.v",
+            115
+        ],
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/DP_RAM.v",
+            127
+        ]
+    ],
+    "PartselectDelete": [],
+    "PartselectUpdate": [],
+    "NSubInsert_Case": [
+        [
+            "./mantra/lamda_roots_NSubDelete_411_81/transport_in2out.v",
+            132
+        ]
+    ]
+}

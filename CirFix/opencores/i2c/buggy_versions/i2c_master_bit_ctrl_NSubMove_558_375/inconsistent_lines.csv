@@ -1,0 +1,4 @@
+0,1
+115,'    sto_condition <= #1 sSDA & ~dSDA & sSCL;\n'
+117,'    sta_condition <= #1 ~sSDA & dSDA & sSCL;\n'
+118,'  end\n'

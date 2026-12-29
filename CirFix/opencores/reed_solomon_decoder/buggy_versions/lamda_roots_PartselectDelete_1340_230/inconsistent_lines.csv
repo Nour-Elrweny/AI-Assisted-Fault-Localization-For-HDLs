@@ -1,0 +1,3 @@
+0,1
+264,'        add_GF_dec0_reg <= add0[11:8] + add0[7:0];\n'
+265,'        add_GF_dec1_reg <= add1 + add1[7:0];\n'

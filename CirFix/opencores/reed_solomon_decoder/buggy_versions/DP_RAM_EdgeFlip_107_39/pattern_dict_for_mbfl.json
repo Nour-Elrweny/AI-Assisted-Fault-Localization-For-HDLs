@@ -1,0 +1,186 @@
+{
+    "IOFlip1": [],
+    "ExprInsert": [
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            114
+        ],
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            126
+        ]
+    ],
+    "ExprDelete": [
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            114
+        ],
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            126
+        ]
+    ],
+    "PointerInsert": [
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            111
+        ],
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            115
+        ],
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            121
+        ],
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            122
+        ],
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            124
+        ],
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            127
+        ],
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            132
+        ],
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            135
+        ],
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            136
+        ]
+    ],
+    "PartselectInsert": [
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            111
+        ],
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            115
+        ],
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            121
+        ],
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            122
+        ],
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            124
+        ],
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            127
+        ],
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            132
+        ],
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            135
+        ],
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            136
+        ]
+    ],
+    "IOFlip2": [],
+    "PointerDelete": [
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            120
+        ],
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            134
+        ]
+    ],
+    "PointerUpdate": [],
+    "EdgeInsert": [
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            109
+        ]
+    ],
+    "EdgeDelete": [
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            109
+        ]
+    ],
+    "EdgeFlip": [
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            110
+        ]
+    ],
+    "NSubInsert": [
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            112
+        ],
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            117
+        ],
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            129
+        ]
+    ],
+    "NSubInsert_IF": [
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            113
+        ],
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            125
+        ]
+    ],
+    "NSubMove": [
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            113
+        ],
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            125
+        ]
+    ],
+    "NSubUpdate": [
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            118
+        ],
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            130
+        ]
+    ],
+    "NSubDelete": [
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            118
+        ],
+        [
+            "./mantra/DP_RAM_EdgeFlip_107_39/DP_RAM_EdgeFlip_107_39.v",
+            130
+        ]
+    ],
+    "PartselectDelete": [],
+    "PartselectUpdate": [],
+    "NSubInsert_Case": []
+}

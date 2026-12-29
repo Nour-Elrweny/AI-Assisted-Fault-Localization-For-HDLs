@@ -1,0 +1,64 @@
+DEBUG: true
+OUTPUT: cov_test
+REPORT: CoverageReport
+THREAD_NUM: 6
+buggy_versions:
+  tate_pairing_kgoliya_buggy1_1:
+  - ./origin_buggy_versions2/tate_pairing_kgoliya_buggy1_1/inc.v
+  - ./origin_buggy_versions2/tate_pairing_kgoliya_buggy1_1/fun.v
+  - ./origin_buggy_versions2/tate_pairing_kgoliya_buggy1_1/f32m.v
+  - ./origin_buggy_versions2/tate_pairing_kgoliya_buggy1_1/f36m.v
+  - ./origin_buggy_versions2/tate_pairing_kgoliya_buggy1_1/post_route_debug.v
+  - ./origin_buggy_versions2/tate_pairing_kgoliya_buggy1_1/f3m.v
+  - ./origin_buggy_versions2/tate_pairing_kgoliya_buggy1_1/f3.v
+  - ./origin_buggy_versions2/tate_pairing_kgoliya_buggy1_1/f33m.v
+  - ./origin_buggy_versions2/tate_pairing_kgoliya_buggy1_1/tate_pairing_kgoliya_buggy1_1.v
+  tate_pairing_wadden_buggy1_1:
+  - ./origin_buggy_versions2/tate_pairing_wadden_buggy1_1/inc.v
+  - ./origin_buggy_versions2/tate_pairing_wadden_buggy1_1/fun.v
+  - ./origin_buggy_versions2/tate_pairing_wadden_buggy1_1/tate_pairing_wadden_buggy1_1.v
+  - ./origin_buggy_versions2/tate_pairing_wadden_buggy1_1/f32m.v
+  - ./origin_buggy_versions2/tate_pairing_wadden_buggy1_1/f36m.v
+  - ./origin_buggy_versions2/tate_pairing_wadden_buggy1_1/post_route_debug.v
+  - ./origin_buggy_versions2/tate_pairing_wadden_buggy1_1/f3m.v
+  - ./origin_buggy_versions2/tate_pairing_wadden_buggy1_1/f3.v
+  - ./origin_buggy_versions2/tate_pairing_wadden_buggy1_1/f33m.v
+  tate_pairing_wadden_buggy2_1:
+  - ./origin_buggy_versions2/tate_pairing_wadden_buggy2_1/inc.v
+  - ./origin_buggy_versions2/tate_pairing_wadden_buggy2_1/fun.v
+  - ./origin_buggy_versions2/tate_pairing_wadden_buggy2_1/f32m.v
+  - ./origin_buggy_versions2/tate_pairing_wadden_buggy2_1/f36m.v
+  - ./origin_buggy_versions2/tate_pairing_wadden_buggy2_1/post_route_debug.v
+  - ./origin_buggy_versions2/tate_pairing_wadden_buggy2_1/f3m.v
+  - ./origin_buggy_versions2/tate_pairing_wadden_buggy2_1/f3.v
+  - ./origin_buggy_versions2/tate_pairing_wadden_buggy2_1/tate_pairing_wadden_buggy2_1.v
+  - ./origin_buggy_versions2/tate_pairing_wadden_buggy2_1/f33m.v
+end_time: 7200
+got_df_matrix_errors: []
+mantra_base_dir: ./overall_coverage_analysis/v0_origin/mantra
+origin_base_dir: ./overall_coverage_analysis/v0_origin
+origin_build_directory: ./overall_coverage_analysis/v0_origin/build
+origin_origin_build_directory: null
+origin_source_files:
+- f32m.v
+- f33m.v
+- f36m.v
+- f3m.v
+- f3.v
+- fun.v
+- inc.v
+- tate_pairing.v
+origin_version_name: v0_origin
+output_filename: output_test_duursma_lee_algo_t1.txt
+overall_base_dir: ./overall_coverage_analysis
+project_dir: .
+project_name: pairing
+source_dir: ''
+start_time: 0
+testbench: test_duursma_lee_algo_t1.v
+testbench_read_only: test_duursma_lee_algo_t1.v
+time_step: 100
+versions_got_exam_result:
+- tate_pairing_kgoliya_buggy1_1
+- tate_pairing_wadden_buggy1_1
+- tate_pairing_wadden_buggy2_1

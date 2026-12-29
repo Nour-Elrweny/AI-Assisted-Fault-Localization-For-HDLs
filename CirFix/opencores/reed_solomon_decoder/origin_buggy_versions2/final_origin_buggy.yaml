@@ -1,0 +1,63 @@
+DEBUG: true
+OUTPUT: cov_test
+REPORT: CoverageReport
+THREAD_NUM: 6
+buggy_versions:
+  BM_lamda_ssscrazy_buggy1_1:
+  - ./origin_buggy_versions2/BM_lamda_ssscrazy_buggy1_1/DP_RAM.v
+  - ./origin_buggy_versions2/BM_lamda_ssscrazy_buggy1_1/transport_in2out.v
+  - ./origin_buggy_versions2/BM_lamda_ssscrazy_buggy1_1/GF_mult_add_syndromes.v
+  - ./origin_buggy_versions2/BM_lamda_ssscrazy_buggy1_1/GF_matrix_ascending_binary.v
+  - ./origin_buggy_versions2/BM_lamda_ssscrazy_buggy1_1/input_syndromes.v
+  - ./origin_buggy_versions2/BM_lamda_ssscrazy_buggy1_1/BM_lamda_ssscrazy_buggy1_1.v
+  - ./origin_buggy_versions2/BM_lamda_ssscrazy_buggy1_1/Omega_Phy.v
+  - ./origin_buggy_versions2/BM_lamda_ssscrazy_buggy1_1/lamda_roots.v
+  - ./origin_buggy_versions2/BM_lamda_ssscrazy_buggy1_1/error_correction.v
+  - ./origin_buggy_versions2/BM_lamda_ssscrazy_buggy1_1/RS_dec.v
+  - ./origin_buggy_versions2/BM_lamda_ssscrazy_buggy1_1/GF_matrix_dec.v
+  - ./origin_buggy_versions2/BM_lamda_ssscrazy_buggy1_1/out_stage.v
+  out_stage_ssscrazy_buggy1_1:
+  - ./origin_buggy_versions2/out_stage_ssscrazy_buggy1_1/DP_RAM.v
+  - ./origin_buggy_versions2/out_stage_ssscrazy_buggy1_1/out_stage_ssscrazy_buggy1_1.v
+  - ./origin_buggy_versions2/out_stage_ssscrazy_buggy1_1/transport_in2out.v
+  - ./origin_buggy_versions2/out_stage_ssscrazy_buggy1_1/GF_mult_add_syndromes.v
+  - ./origin_buggy_versions2/out_stage_ssscrazy_buggy1_1/GF_matrix_ascending_binary.v
+  - ./origin_buggy_versions2/out_stage_ssscrazy_buggy1_1/input_syndromes.v
+  - ./origin_buggy_versions2/out_stage_ssscrazy_buggy1_1/Omega_Phy.v
+  - ./origin_buggy_versions2/out_stage_ssscrazy_buggy1_1/lamda_roots.v
+  - ./origin_buggy_versions2/out_stage_ssscrazy_buggy1_1/BM_lamda.v
+  - ./origin_buggy_versions2/out_stage_ssscrazy_buggy1_1/error_correction.v
+  - ./origin_buggy_versions2/out_stage_ssscrazy_buggy1_1/RS_dec.v
+  - ./origin_buggy_versions2/out_stage_ssscrazy_buggy1_1/GF_matrix_dec.v
+end_time: 7200
+got_df_matrix_errors: []
+mantra_base_dir: ./overall_coverage_analysis/v0_origin/mantra
+origin_base_dir: ./overall_coverage_analysis/v0_origin
+origin_build_directory: ./overall_coverage_analysis/v0_origin/build
+origin_origin_build_directory: null
+origin_source_files:
+- RS_dec.v
+- BM_lamda.v
+- GF_matrix_dec.v
+- GF_matrix_ascending_binary.v
+- input_syndromes.v
+- lamda_roots.v
+- transport_in2out.v
+- DP_RAM.v
+- out_stage.v
+- error_correction.v
+- Omega_Phy.v
+- GF_mult_add_syndromes.v
+origin_version_name: v0_origin
+output_filename: output_RS_dec_tb_t1.txt
+overall_base_dir: ./overall_coverage_analysis
+project_dir: .
+project_name: reed_solomon_decoder
+source_dir: ''
+start_time: 0
+testbench: RS_dec_tb_t1.v
+testbench_read_only: RS_dec_tb_t1.v
+time_step: 100
+versions_got_exam_result:
+- BM_lamda_ssscrazy_buggy1_1
+- out_stage_ssscrazy_buggy1_1

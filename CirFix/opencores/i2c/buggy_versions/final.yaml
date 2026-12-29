@@ -1,0 +1,382 @@
+DEBUG: true
+OUTPUT: cov_test
+REPORT: CoverageReport
+THREAD_NUM: 6
+buggy_versions:
+  i2c_master_bit_ctrl_ExprDelete_177_273:
+  - ./buggy_versions/i2c_master_bit_ctrl_ExprDelete_177_273/i2c_master_bit_ctrl_ExprDelete_177_273.v
+  - ./buggy_versions/i2c_master_bit_ctrl_ExprDelete_177_273/i2c_master_top.v
+  - ./buggy_versions/i2c_master_bit_ctrl_ExprDelete_177_273/wb_master_model.v
+  - ./buggy_versions/i2c_master_bit_ctrl_ExprDelete_177_273/i2c_slave_model.v
+  - ./buggy_versions/i2c_master_bit_ctrl_ExprDelete_177_273/i2c_master_byte_ctrl.v
+  - ./buggy_versions/i2c_master_bit_ctrl_ExprDelete_177_273/timescale.v
+  - ./buggy_versions/i2c_master_bit_ctrl_ExprDelete_177_273/i2c_master_defines.v
+  i2c_master_bit_ctrl_ExprInsert_470_358:
+  - ./buggy_versions/i2c_master_bit_ctrl_ExprInsert_470_358/i2c_master_bit_ctrl_ExprInsert_470_358.v
+  - ./buggy_versions/i2c_master_bit_ctrl_ExprInsert_470_358/i2c_master_top.v
+  - ./buggy_versions/i2c_master_bit_ctrl_ExprInsert_470_358/wb_master_model.v
+  - ./buggy_versions/i2c_master_bit_ctrl_ExprInsert_470_358/i2c_slave_model.v
+  - ./buggy_versions/i2c_master_bit_ctrl_ExprInsert_470_358/i2c_master_byte_ctrl.v
+  - ./buggy_versions/i2c_master_bit_ctrl_ExprInsert_470_358/timescale.v
+  - ./buggy_versions/i2c_master_bit_ctrl_ExprInsert_470_358/i2c_master_defines.v
+  i2c_master_bit_ctrl_ExprInsert_495_359:
+  - ./buggy_versions/i2c_master_bit_ctrl_ExprInsert_495_359/i2c_master_bit_ctrl_ExprInsert_495_359.v
+  - ./buggy_versions/i2c_master_bit_ctrl_ExprInsert_495_359/i2c_master_top.v
+  - ./buggy_versions/i2c_master_bit_ctrl_ExprInsert_495_359/wb_master_model.v
+  - ./buggy_versions/i2c_master_bit_ctrl_ExprInsert_495_359/i2c_slave_model.v
+  - ./buggy_versions/i2c_master_bit_ctrl_ExprInsert_495_359/i2c_master_byte_ctrl.v
+  - ./buggy_versions/i2c_master_bit_ctrl_ExprInsert_495_359/timescale.v
+  - ./buggy_versions/i2c_master_bit_ctrl_ExprInsert_495_359/i2c_master_defines.v
+  i2c_master_bit_ctrl_ExprInsert_497_359:
+  - ./buggy_versions/i2c_master_bit_ctrl_ExprInsert_497_359/i2c_master_bit_ctrl_ExprInsert_497_359.v
+  - ./buggy_versions/i2c_master_bit_ctrl_ExprInsert_497_359/i2c_master_top.v
+  - ./buggy_versions/i2c_master_bit_ctrl_ExprInsert_497_359/wb_master_model.v
+  - ./buggy_versions/i2c_master_bit_ctrl_ExprInsert_497_359/i2c_slave_model.v
+  - ./buggy_versions/i2c_master_bit_ctrl_ExprInsert_497_359/i2c_master_byte_ctrl.v
+  - ./buggy_versions/i2c_master_bit_ctrl_ExprInsert_497_359/timescale.v
+  - ./buggy_versions/i2c_master_bit_ctrl_ExprInsert_497_359/i2c_master_defines.v
+  i2c_master_bit_ctrl_NSubDelete_491_359:
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubDelete_491_359/i2c_master_bit_ctrl_NSubDelete_491_359.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubDelete_491_359/i2c_master_top.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubDelete_491_359/wb_master_model.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubDelete_491_359/i2c_slave_model.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubDelete_491_359/i2c_master_byte_ctrl.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubDelete_491_359/timescale.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubDelete_491_359/i2c_master_defines.v
+  i2c_master_bit_ctrl_NSubInsert_1031_484:
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubInsert_1031_484/i2c_master_bit_ctrl_NSubInsert_1031_484.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubInsert_1031_484/i2c_master_top.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubInsert_1031_484/wb_master_model.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubInsert_1031_484/i2c_slave_model.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubInsert_1031_484/i2c_master_byte_ctrl.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubInsert_1031_484/timescale.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubInsert_1031_484/i2c_master_defines.v
+  i2c_master_bit_ctrl_NSubInsert_Case_991_473:
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubInsert_Case_991_473/i2c_master_bit_ctrl_NSubInsert_Case_991_473.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubInsert_Case_991_473/i2c_master_top.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubInsert_Case_991_473/wb_master_model.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubInsert_Case_991_473/i2c_slave_model.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubInsert_Case_991_473/i2c_master_byte_ctrl.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubInsert_Case_991_473/timescale.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubInsert_Case_991_473/i2c_master_defines.v
+  i2c_master_bit_ctrl_NSubMove_558_375:
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubMove_558_375/i2c_master_bit_ctrl_NSubMove_558_375.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubMove_558_375/i2c_master_top.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubMove_558_375/wb_master_model.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubMove_558_375/i2c_slave_model.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubMove_558_375/i2c_master_byte_ctrl.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubMove_558_375/timescale.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubMove_558_375/i2c_master_defines.v
+  i2c_master_bit_ctrl_NSubMove_907_452:
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubMove_907_452/i2c_master_bit_ctrl_NSubMove_907_452.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubMove_907_452/i2c_master_top.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubMove_907_452/wb_master_model.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubMove_907_452/i2c_slave_model.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubMove_907_452/i2c_master_byte_ctrl.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubMove_907_452/timescale.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubMove_907_452/i2c_master_defines.v
+  i2c_master_bit_ctrl_NSubUpdate_1294_552:
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubUpdate_1294_552/i2c_master_bit_ctrl_NSubUpdate_1294_552.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubUpdate_1294_552/i2c_master_top.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubUpdate_1294_552/wb_master_model.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubUpdate_1294_552/i2c_slave_model.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubUpdate_1294_552/i2c_master_byte_ctrl.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubUpdate_1294_552/timescale.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubUpdate_1294_552/i2c_master_defines.v
+  i2c_master_bit_ctrl_NSubUpdate_948_462:
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubUpdate_948_462/i2c_master_bit_ctrl_NSubUpdate_948_462.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubUpdate_948_462/i2c_master_top.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubUpdate_948_462/wb_master_model.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubUpdate_948_462/i2c_slave_model.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubUpdate_948_462/i2c_master_byte_ctrl.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubUpdate_948_462/timescale.v
+  - ./buggy_versions/i2c_master_bit_ctrl_NSubUpdate_948_462/i2c_master_defines.v
+  i2c_master_bit_ctrl_PartselectUpdate_480_358:
+  - ./buggy_versions/i2c_master_bit_ctrl_PartselectUpdate_480_358/i2c_master_bit_ctrl_PartselectUpdate_480_358.v
+  - ./buggy_versions/i2c_master_bit_ctrl_PartselectUpdate_480_358/i2c_master_top.v
+  - ./buggy_versions/i2c_master_bit_ctrl_PartselectUpdate_480_358/wb_master_model.v
+  - ./buggy_versions/i2c_master_bit_ctrl_PartselectUpdate_480_358/i2c_slave_model.v
+  - ./buggy_versions/i2c_master_bit_ctrl_PartselectUpdate_480_358/i2c_master_byte_ctrl.v
+  - ./buggy_versions/i2c_master_bit_ctrl_PartselectUpdate_480_358/timescale.v
+  - ./buggy_versions/i2c_master_bit_ctrl_PartselectUpdate_480_358/i2c_master_defines.v
+  i2c_master_bit_ctrl_PointerDelete_381_333:
+  - ./buggy_versions/i2c_master_bit_ctrl_PointerDelete_381_333/i2c_master_bit_ctrl_PointerDelete_381_333.v
+  - ./buggy_versions/i2c_master_bit_ctrl_PointerDelete_381_333/i2c_master_top.v
+  - ./buggy_versions/i2c_master_bit_ctrl_PointerDelete_381_333/wb_master_model.v
+  - ./buggy_versions/i2c_master_bit_ctrl_PointerDelete_381_333/i2c_slave_model.v
+  - ./buggy_versions/i2c_master_bit_ctrl_PointerDelete_381_333/i2c_master_byte_ctrl.v
+  - ./buggy_versions/i2c_master_bit_ctrl_PointerDelete_381_333/timescale.v
+  - ./buggy_versions/i2c_master_bit_ctrl_PointerDelete_381_333/i2c_master_defines.v
+  i2c_master_bit_ctrl_PointerUpdate_488_358:
+  - ./buggy_versions/i2c_master_bit_ctrl_PointerUpdate_488_358/i2c_master_bit_ctrl_PointerUpdate_488_358.v
+  - ./buggy_versions/i2c_master_bit_ctrl_PointerUpdate_488_358/i2c_master_top.v
+  - ./buggy_versions/i2c_master_bit_ctrl_PointerUpdate_488_358/wb_master_model.v
+  - ./buggy_versions/i2c_master_bit_ctrl_PointerUpdate_488_358/i2c_slave_model.v
+  - ./buggy_versions/i2c_master_bit_ctrl_PointerUpdate_488_358/i2c_master_byte_ctrl.v
+  - ./buggy_versions/i2c_master_bit_ctrl_PointerUpdate_488_358/timescale.v
+  - ./buggy_versions/i2c_master_bit_ctrl_PointerUpdate_488_358/i2c_master_defines.v
+  i2c_master_byte_ctrl_NSubDelete_233_238:
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubDelete_233_238/i2c_master_byte_ctrl_NSubDelete_233_238.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubDelete_233_238/i2c_master_top.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubDelete_233_238/wb_master_model.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubDelete_233_238/i2c_slave_model.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubDelete_233_238/i2c_master_bit_ctrl.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubDelete_233_238/timescale.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubDelete_233_238/i2c_master_defines.v
+  i2c_master_byte_ctrl_NSubDelete_565_328:
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubDelete_565_328/i2c_master_byte_ctrl_NSubDelete_565_328.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubDelete_565_328/i2c_master_top.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubDelete_565_328/wb_master_model.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubDelete_565_328/i2c_slave_model.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubDelete_565_328/i2c_master_bit_ctrl.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubDelete_565_328/timescale.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubDelete_565_328/i2c_master_defines.v
+  i2c_master_byte_ctrl_NSubInsert_320_262:
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_320_262/i2c_master_byte_ctrl_NSubInsert_320_262.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_320_262/i2c_master_top.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_320_262/wb_master_model.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_320_262/i2c_slave_model.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_320_262/i2c_master_bit_ctrl.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_320_262/timescale.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_320_262/i2c_master_defines.v
+  i2c_master_byte_ctrl_NSubInsert_539_319:
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_539_319/i2c_master_byte_ctrl_NSubInsert_539_319.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_539_319/i2c_master_top.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_539_319/wb_master_model.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_539_319/i2c_slave_model.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_539_319/i2c_master_bit_ctrl.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_539_319/timescale.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_539_319/i2c_master_defines.v
+  i2c_master_byte_ctrl_NSubInsert_585_337:
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_585_337/i2c_master_byte_ctrl_NSubInsert_585_337.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_585_337/i2c_master_top.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_585_337/wb_master_model.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_585_337/i2c_slave_model.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_585_337/i2c_master_bit_ctrl.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_585_337/timescale.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_585_337/i2c_master_defines.v
+  i2c_master_byte_ctrl_NSubInsert_626_350:
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_626_350/i2c_master_byte_ctrl_NSubInsert_626_350.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_626_350/i2c_master_top.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_626_350/wb_master_model.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_626_350/i2c_slave_model.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_626_350/i2c_master_bit_ctrl.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_626_350/timescale.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_626_350/i2c_master_defines.v
+  i2c_master_byte_ctrl_NSubInsert_677_368:
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_677_368/i2c_master_byte_ctrl_NSubInsert_677_368.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_677_368/i2c_master_top.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_677_368/wb_master_model.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_677_368/i2c_slave_model.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_677_368/i2c_master_bit_ctrl.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_677_368/timescale.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_677_368/i2c_master_defines.v
+  i2c_master_byte_ctrl_NSubInsert_Case_738_391:
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_Case_738_391/i2c_master_byte_ctrl_NSubInsert_Case_738_391.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_Case_738_391/i2c_master_top.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_Case_738_391/wb_master_model.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_Case_738_391/i2c_slave_model.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_Case_738_391/i2c_master_bit_ctrl.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_Case_738_391/timescale.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_Case_738_391/i2c_master_defines.v
+  i2c_master_byte_ctrl_NSubInsert_IF_459_291:
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_IF_459_291/i2c_master_byte_ctrl_NSubInsert_IF_459_291.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_IF_459_291/i2c_master_top.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_IF_459_291/wb_master_model.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_IF_459_291/i2c_slave_model.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_IF_459_291/i2c_master_bit_ctrl.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_IF_459_291/timescale.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_IF_459_291/i2c_master_defines.v
+  i2c_master_byte_ctrl_NSubInsert_IF_675_367:
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_IF_675_367/i2c_master_byte_ctrl_NSubInsert_IF_675_367.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_IF_675_367/i2c_master_top.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_IF_675_367/wb_master_model.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_IF_675_367/i2c_slave_model.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_IF_675_367/i2c_master_bit_ctrl.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_IF_675_367/timescale.v
+  - ./buggy_versions/i2c_master_byte_ctrl_NSubInsert_IF_675_367/i2c_master_defines.v
+  i2c_master_byte_ctrl_PointerDelete_429_284:
+  - ./buggy_versions/i2c_master_byte_ctrl_PointerDelete_429_284/i2c_master_byte_ctrl_PointerDelete_429_284.v
+  - ./buggy_versions/i2c_master_byte_ctrl_PointerDelete_429_284/i2c_master_top.v
+  - ./buggy_versions/i2c_master_byte_ctrl_PointerDelete_429_284/wb_master_model.v
+  - ./buggy_versions/i2c_master_byte_ctrl_PointerDelete_429_284/i2c_slave_model.v
+  - ./buggy_versions/i2c_master_byte_ctrl_PointerDelete_429_284/i2c_master_bit_ctrl.v
+  - ./buggy_versions/i2c_master_byte_ctrl_PointerDelete_429_284/timescale.v
+  - ./buggy_versions/i2c_master_byte_ctrl_PointerDelete_429_284/i2c_master_defines.v
+  i2c_master_top_ExprDelete_617_336:
+  - ./buggy_versions/i2c_master_top_ExprDelete_617_336/i2c_master_top_ExprDelete_617_336.v
+  - ./buggy_versions/i2c_master_top_ExprDelete_617_336/wb_master_model.v
+  - ./buggy_versions/i2c_master_top_ExprDelete_617_336/i2c_slave_model.v
+  - ./buggy_versions/i2c_master_top_ExprDelete_617_336/i2c_master_byte_ctrl.v
+  - ./buggy_versions/i2c_master_top_ExprDelete_617_336/i2c_master_bit_ctrl.v
+  - ./buggy_versions/i2c_master_top_ExprDelete_617_336/timescale.v
+  - ./buggy_versions/i2c_master_top_ExprDelete_617_336/i2c_master_defines.v
+  i2c_master_top_NSubInsert_610_335:
+  - ./buggy_versions/i2c_master_top_NSubInsert_610_335/i2c_master_top_NSubInsert_610_335.v
+  - ./buggy_versions/i2c_master_top_NSubInsert_610_335/wb_master_model.v
+  - ./buggy_versions/i2c_master_top_NSubInsert_610_335/i2c_slave_model.v
+  - ./buggy_versions/i2c_master_top_NSubInsert_610_335/i2c_master_byte_ctrl.v
+  - ./buggy_versions/i2c_master_top_NSubInsert_610_335/i2c_master_bit_ctrl.v
+  - ./buggy_versions/i2c_master_top_NSubInsert_610_335/timescale.v
+  - ./buggy_versions/i2c_master_top_NSubInsert_610_335/i2c_master_defines.v
+  i2c_master_top_NSubInsert_IF_358_261:
+  - ./buggy_versions/i2c_master_top_NSubInsert_IF_358_261/i2c_master_top_NSubInsert_IF_358_261.v
+  - ./buggy_versions/i2c_master_top_NSubInsert_IF_358_261/wb_master_model.v
+  - ./buggy_versions/i2c_master_top_NSubInsert_IF_358_261/i2c_slave_model.v
+  - ./buggy_versions/i2c_master_top_NSubInsert_IF_358_261/i2c_master_byte_ctrl.v
+  - ./buggy_versions/i2c_master_top_NSubInsert_IF_358_261/i2c_master_bit_ctrl.v
+  - ./buggy_versions/i2c_master_top_NSubInsert_IF_358_261/timescale.v
+  - ./buggy_versions/i2c_master_top_NSubInsert_IF_358_261/i2c_master_defines.v
+  i2c_master_top_NSubInsert_IF_380_267:
+  - ./buggy_versions/i2c_master_top_NSubInsert_IF_380_267/i2c_master_top_NSubInsert_IF_380_267.v
+  - ./buggy_versions/i2c_master_top_NSubInsert_IF_380_267/wb_master_model.v
+  - ./buggy_versions/i2c_master_top_NSubInsert_IF_380_267/i2c_slave_model.v
+  - ./buggy_versions/i2c_master_top_NSubInsert_IF_380_267/i2c_master_byte_ctrl.v
+  - ./buggy_versions/i2c_master_top_NSubInsert_IF_380_267/i2c_master_bit_ctrl.v
+  - ./buggy_versions/i2c_master_top_NSubInsert_IF_380_267/timescale.v
+  - ./buggy_versions/i2c_master_top_NSubInsert_IF_380_267/i2c_master_defines.v
+  i2c_master_top_PartselectDelete_187_225:
+  - ./buggy_versions/i2c_master_top_PartselectDelete_187_225/i2c_master_top_PartselectDelete_187_225.v
+  - ./buggy_versions/i2c_master_top_PartselectDelete_187_225/wb_master_model.v
+  - ./buggy_versions/i2c_master_top_PartselectDelete_187_225/i2c_slave_model.v
+  - ./buggy_versions/i2c_master_top_PartselectDelete_187_225/i2c_master_byte_ctrl.v
+  - ./buggy_versions/i2c_master_top_PartselectDelete_187_225/i2c_master_bit_ctrl.v
+  - ./buggy_versions/i2c_master_top_PartselectDelete_187_225/timescale.v
+  - ./buggy_versions/i2c_master_top_PartselectDelete_187_225/i2c_master_defines.v
+  i2c_master_top_PointerInsert_315_252:
+  - ./buggy_versions/i2c_master_top_PointerInsert_315_252/i2c_master_top_PointerInsert_315_252.v
+  - ./buggy_versions/i2c_master_top_PointerInsert_315_252/wb_master_model.v
+  - ./buggy_versions/i2c_master_top_PointerInsert_315_252/i2c_slave_model.v
+  - ./buggy_versions/i2c_master_top_PointerInsert_315_252/i2c_master_byte_ctrl.v
+  - ./buggy_versions/i2c_master_top_PointerInsert_315_252/i2c_master_bit_ctrl.v
+  - ./buggy_versions/i2c_master_top_PointerInsert_315_252/timescale.v
+  - ./buggy_versions/i2c_master_top_PointerInsert_315_252/i2c_master_defines.v
+  i2c_slave_model_NSubDelete_400_248:
+  - ./buggy_versions/i2c_slave_model_NSubDelete_400_248/i2c_slave_model_NSubDelete_400_248.v
+  - ./buggy_versions/i2c_slave_model_NSubDelete_400_248/i2c_master_top.v
+  - ./buggy_versions/i2c_slave_model_NSubDelete_400_248/wb_master_model.v
+  - ./buggy_versions/i2c_slave_model_NSubDelete_400_248/i2c_master_byte_ctrl.v
+  - ./buggy_versions/i2c_slave_model_NSubDelete_400_248/i2c_master_bit_ctrl.v
+  - ./buggy_versions/i2c_slave_model_NSubDelete_400_248/timescale.v
+  - ./buggy_versions/i2c_slave_model_NSubDelete_400_248/i2c_master_defines.v
+  i2c_slave_model_NSubInsert_290_200:
+  - ./buggy_versions/i2c_slave_model_NSubInsert_290_200/i2c_slave_model_NSubInsert_290_200.v
+  - ./buggy_versions/i2c_slave_model_NSubInsert_290_200/i2c_master_top.v
+  - ./buggy_versions/i2c_slave_model_NSubInsert_290_200/wb_master_model.v
+  - ./buggy_versions/i2c_slave_model_NSubInsert_290_200/i2c_master_byte_ctrl.v
+  - ./buggy_versions/i2c_slave_model_NSubInsert_290_200/i2c_master_bit_ctrl.v
+  - ./buggy_versions/i2c_slave_model_NSubInsert_290_200/timescale.v
+  - ./buggy_versions/i2c_slave_model_NSubInsert_290_200/i2c_master_defines.v
+  i2c_slave_model_NSubInsert_450_267:
+  - ./buggy_versions/i2c_slave_model_NSubInsert_450_267/i2c_slave_model_NSubInsert_450_267.v
+  - ./buggy_versions/i2c_slave_model_NSubInsert_450_267/i2c_master_top.v
+  - ./buggy_versions/i2c_slave_model_NSubInsert_450_267/wb_master_model.v
+  - ./buggy_versions/i2c_slave_model_NSubInsert_450_267/i2c_master_byte_ctrl.v
+  - ./buggy_versions/i2c_slave_model_NSubInsert_450_267/i2c_master_bit_ctrl.v
+  - ./buggy_versions/i2c_slave_model_NSubInsert_450_267/timescale.v
+  - ./buggy_versions/i2c_slave_model_NSubInsert_450_267/i2c_master_defines.v
+  i2c_slave_model_NSubInsert_480_273:
+  - ./buggy_versions/i2c_slave_model_NSubInsert_480_273/i2c_slave_model_NSubInsert_480_273.v
+  - ./buggy_versions/i2c_slave_model_NSubInsert_480_273/i2c_master_top.v
+  - ./buggy_versions/i2c_slave_model_NSubInsert_480_273/wb_master_model.v
+  - ./buggy_versions/i2c_slave_model_NSubInsert_480_273/i2c_master_byte_ctrl.v
+  - ./buggy_versions/i2c_slave_model_NSubInsert_480_273/i2c_master_bit_ctrl.v
+  - ./buggy_versions/i2c_slave_model_NSubInsert_480_273/timescale.v
+  - ./buggy_versions/i2c_slave_model_NSubInsert_480_273/i2c_master_defines.v
+  i2c_slave_model_NSubInsert_537_301:
+  - ./buggy_versions/i2c_slave_model_NSubInsert_537_301/i2c_slave_model_NSubInsert_537_301.v
+  - ./buggy_versions/i2c_slave_model_NSubInsert_537_301/i2c_master_top.v
+  - ./buggy_versions/i2c_slave_model_NSubInsert_537_301/wb_master_model.v
+  - ./buggy_versions/i2c_slave_model_NSubInsert_537_301/i2c_master_byte_ctrl.v
+  - ./buggy_versions/i2c_slave_model_NSubInsert_537_301/i2c_master_bit_ctrl.v
+  - ./buggy_versions/i2c_slave_model_NSubInsert_537_301/timescale.v
+  - ./buggy_versions/i2c_slave_model_NSubInsert_537_301/i2c_master_defines.v
+  i2c_slave_model_NSubMove_355_233:
+  - ./buggy_versions/i2c_slave_model_NSubMove_355_233/i2c_slave_model_NSubMove_355_233.v
+  - ./buggy_versions/i2c_slave_model_NSubMove_355_233/i2c_master_top.v
+  - ./buggy_versions/i2c_slave_model_NSubMove_355_233/wb_master_model.v
+  - ./buggy_versions/i2c_slave_model_NSubMove_355_233/i2c_master_byte_ctrl.v
+  - ./buggy_versions/i2c_slave_model_NSubMove_355_233/i2c_master_bit_ctrl.v
+  - ./buggy_versions/i2c_slave_model_NSubMove_355_233/timescale.v
+  - ./buggy_versions/i2c_slave_model_NSubMove_355_233/i2c_master_defines.v
+  i2c_slave_model_NSubUpdate_298_203:
+  - ./buggy_versions/i2c_slave_model_NSubUpdate_298_203/i2c_slave_model_NSubUpdate_298_203.v
+  - ./buggy_versions/i2c_slave_model_NSubUpdate_298_203/i2c_master_top.v
+  - ./buggy_versions/i2c_slave_model_NSubUpdate_298_203/wb_master_model.v
+  - ./buggy_versions/i2c_slave_model_NSubUpdate_298_203/i2c_master_byte_ctrl.v
+  - ./buggy_versions/i2c_slave_model_NSubUpdate_298_203/i2c_master_bit_ctrl.v
+  - ./buggy_versions/i2c_slave_model_NSubUpdate_298_203/timescale.v
+  - ./buggy_versions/i2c_slave_model_NSubUpdate_298_203/i2c_master_defines.v
+  i2c_slave_model_PointerInsert_349_221:
+  - ./buggy_versions/i2c_slave_model_PointerInsert_349_221/i2c_slave_model_PointerInsert_349_221.v
+  - ./buggy_versions/i2c_slave_model_PointerInsert_349_221/i2c_master_top.v
+  - ./buggy_versions/i2c_slave_model_PointerInsert_349_221/wb_master_model.v
+  - ./buggy_versions/i2c_slave_model_PointerInsert_349_221/i2c_master_byte_ctrl.v
+  - ./buggy_versions/i2c_slave_model_PointerInsert_349_221/i2c_master_bit_ctrl.v
+  - ./buggy_versions/i2c_slave_model_PointerInsert_349_221/timescale.v
+  - ./buggy_versions/i2c_slave_model_PointerInsert_349_221/i2c_master_defines.v
+end_time: 7200
+got_df_matrix_errors: []
+mantra_base_dir: ./overall_coverage_analysis/v0_origin/mantra
+origin_base_dir: ./overall_coverage_analysis/v0_origin
+origin_build_directory: ./overall_coverage_analysis/v0_origin/build
+origin_origin_build_directory: null
+origin_origin_project_dir: null
+origin_source_files:
+- i2c_master_top.v
+- wb_master_model.v
+- i2c_slave_model.v
+- i2c_master_byte_ctrl.v
+- i2c_master_bit_ctrl.v
+- timescale.v
+- i2c_master_defines.v
+origin_version_name: v0_origin
+output_filename: output_tst_bench_top_t1.txt
+overall_base_dir: ./overall_coverage_analysis
+project_dir: .
+project_name: i2c
+source_dir: ''
+start_time: 0
+testbench: tst_bench_top_t1.v
+testbench_read_only: tst_bench_top_t1.v
+time_step: 100
+versions_got_exam_result:
+- i2c_master_bit_ctrl_NSubInsert_Case_991_473
+- i2c_master_bit_ctrl_PartselectUpdate_480_358
+- i2c_master_top_PartselectDelete_187_225
+- i2c_slave_model_NSubUpdate_298_203
+- i2c_master_bit_ctrl_ExprDelete_177_273
+- i2c_master_bit_ctrl_ExprInsert_470_358
+- i2c_master_bit_ctrl_ExprInsert_495_359
+- i2c_master_bit_ctrl_ExprInsert_497_359
+- i2c_master_bit_ctrl_NSubDelete_491_359
+- i2c_master_bit_ctrl_NSubInsert_1031_484
+- i2c_master_bit_ctrl_NSubMove_558_375
+- i2c_master_bit_ctrl_NSubMove_907_452
+- i2c_master_bit_ctrl_NSubUpdate_1294_552
+- i2c_master_bit_ctrl_NSubUpdate_948_462
+- i2c_master_bit_ctrl_PointerDelete_381_333
+- i2c_master_bit_ctrl_PointerUpdate_488_358
+- i2c_master_byte_ctrl_NSubDelete_233_238
+- i2c_master_byte_ctrl_NSubDelete_565_328
+- i2c_master_byte_ctrl_NSubInsert_Case_738_391
+- i2c_master_byte_ctrl_NSubInsert_IF_459_291
+- i2c_master_byte_ctrl_NSubInsert_IF_675_367
+- i2c_master_byte_ctrl_PointerDelete_429_284
+- i2c_master_top_ExprDelete_617_336
+- i2c_master_top_NSubInsert_IF_358_261
+- i2c_master_top_NSubInsert_IF_380_267
+- i2c_master_top_PointerInsert_315_252
+- i2c_slave_model_NSubDelete_400_248
+- i2c_slave_model_NSubInsert_480_273
+- i2c_slave_model_NSubMove_355_233
+- i2c_slave_model_PointerInsert_349_221
+- i2c_master_byte_ctrl_NSubInsert_626_350
+- i2c_master_byte_ctrl_NSubInsert_677_368
+- i2c_slave_model_NSubInsert_290_200
+- i2c_master_byte_ctrl_NSubInsert_320_262
+- i2c_master_byte_ctrl_NSubInsert_539_319
+- i2c_master_byte_ctrl_NSubInsert_585_337
+- i2c_master_top_NSubInsert_610_335
+- i2c_slave_model_NSubInsert_450_267
+- i2c_slave_model_NSubInsert_537_301

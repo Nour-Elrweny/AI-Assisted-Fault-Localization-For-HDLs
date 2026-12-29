@@ -1,0 +1,6 @@
+0,1
+100,'  else if(wb_wacc) begin\n'
+104,'    end \n'
+103,"""      ctr <= #1 8'h0;\n"""
+102,'      cr <= #1 wb_dat_i;\n'
+101,"""    if(core_en & (wb_adr_i == 3'b100)) begin\n"""

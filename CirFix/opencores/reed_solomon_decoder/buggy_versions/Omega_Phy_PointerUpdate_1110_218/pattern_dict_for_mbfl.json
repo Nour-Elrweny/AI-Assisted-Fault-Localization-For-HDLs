@@ -1,0 +1,207 @@
+{
+    "IOFlip1": [],
+    "ExprInsert": [
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/transport_in2out.v",
+            129
+        ],
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/DP_RAM.v",
+            111
+        ],
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/DP_RAM.v",
+            123
+        ]
+    ],
+    "ExprDelete": [
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/transport_in2out.v",
+            129
+        ],
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/DP_RAM.v",
+            111
+        ],
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/DP_RAM.v",
+            123
+        ]
+    ],
+    "PointerInsert": [
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/transport_in2out.v",
+            127
+        ],
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/transport_in2out.v",
+            130
+        ],
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/DP_RAM.v",
+            108
+        ],
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/DP_RAM.v",
+            112
+        ],
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/DP_RAM.v",
+            118
+        ],
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/DP_RAM.v",
+            119
+        ],
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/DP_RAM.v",
+            121
+        ],
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/DP_RAM.v",
+            124
+        ],
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/DP_RAM.v",
+            129
+        ],
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/DP_RAM.v",
+            132
+        ],
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/DP_RAM.v",
+            133
+        ]
+    ],
+    "PartselectInsert": [
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/transport_in2out.v",
+            127
+        ],
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/transport_in2out.v",
+            130
+        ],
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/DP_RAM.v",
+            108
+        ],
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/DP_RAM.v",
+            112
+        ],
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/DP_RAM.v",
+            118
+        ],
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/DP_RAM.v",
+            119
+        ],
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/DP_RAM.v",
+            121
+        ],
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/DP_RAM.v",
+            124
+        ],
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/DP_RAM.v",
+            129
+        ],
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/DP_RAM.v",
+            132
+        ],
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/DP_RAM.v",
+            133
+        ]
+    ],
+    "IOFlip2": [],
+    "PointerDelete": [
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/DP_RAM.v",
+            117
+        ],
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/DP_RAM.v",
+            131
+        ]
+    ],
+    "PointerUpdate": [],
+    "EdgeInsert": [
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/DP_RAM.v",
+            106
+        ]
+    ],
+    "EdgeDelete": [
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/DP_RAM.v",
+            106
+        ]
+    ],
+    "EdgeFlip": [
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/DP_RAM.v",
+            107
+        ]
+    ],
+    "NSubInsert": [
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/transport_in2out.v",
+            133
+        ]
+    ],
+    "NSubInsert_IF": [
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/DP_RAM.v",
+            110
+        ],
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/DP_RAM.v",
+            122
+        ]
+    ],
+    "NSubMove": [
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/DP_RAM.v",
+            110
+        ],
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/DP_RAM.v",
+            122
+        ]
+    ],
+    "NSubUpdate": [
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/DP_RAM.v",
+            115
+        ],
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/DP_RAM.v",
+            127
+        ]
+    ],
+    "NSubDelete": [
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/DP_RAM.v",
+            115
+        ],
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/DP_RAM.v",
+            127
+        ]
+    ],
+    "PartselectDelete": [],
+    "PartselectUpdate": [],
+    "NSubInsert_Case": [
+        [
+            "./mantra/Omega_Phy_PointerUpdate_1110_218/transport_in2out.v",
+            132
+        ]
+    ]
+}
