@@ -1,84 +1,218 @@
 #!/usr/bin/env python3
-"""Resumable Questa runner for the cleaned RTLLM layout. Python 3.9+, stdlib only."""
+
+"""Resumable production QuestaSim runner for RTLLM.
+
+Runs only selected unfinished cases by default, retaining existing enriched
+records. No experiment-only limit or test_*.json output. Python 3.9+.
+"""
+
 import argparse
 import csv
 import hashlib
 import json
 import os
-from pathlib import Path
 import re
 import shutil
 import signal
 import subprocess
 import tempfile
 import time
-from collections import Counter, defaultdict
+
+from collections import Counter
 from dataclasses import dataclass
-from decimal import Decimal, InvalidOperation
+from decimal import Decimal
+from pathlib import Path
 
-COMPARISON_FORMAT = 'consecutive_signal_events_v2'
 
-CATEGORIES = ('Arithmetic', 'Control', 'Memory', 'Miscellaneous')
+# ============================================================
+# Configuration
+# ============================================================
+
 ROOT = Path(__file__).resolve().parent
 SOURCE_ROOT = ROOT / "RTLLM"
-ERROR_RE = re.compile(r'^\s*#?\s*\*\*\s*(?:Error|Fatal):.*', re.I | re.M)
-WATCHDOG_RE = re.compile(r'^.*\[Watchdog\].*Timeout.*$', re.I | re.M)
-ITERATION_RE = re.compile(r'^.*(?:iteration limit.*(?:reached|exceeded)|(?:reached|exceeded).*iteration limit).*$' , re.I | re.M)
-FOOTER_RE = re.compile(r'Simulation status: ([^\r\n]+)\r?\nTestbench status: ([^\r\n]+)\r?\nTrace status: ([^\r\n]+)\r?\nClassification: ([^\r\n]+)\s*\Z')
 
+CATEGORIES = (
+    "Arithmetic",
+    "Control",
+    "Memory",
+    "Miscellaneous"
+)
+
+ERROR_RE = re.compile(
+    r"^\s*#?\s*\*\*\s*(?:Error|Fatal):.*",
+    re.I | re.M
+)
+
+WATCHDOG_RE = re.compile(
+    r"^.*\[Watchdog\].*Timeout.*$",
+    re.I | re.M
+)
+
+ITERATION_RE = re.compile(
+    r"^.*(?:iteration limit.*(?:reached|exceeded)"
+    r"|(?:reached|exceeded).*iteration limit).*$",
+    re.I | re.M
+)
+
+
+# ============================================================
+# General helpers
+# ============================================================
 
 def say(message):
     print(message, flush=True)
 
 
 def read_text(path):
-    return path.read_text(encoding='utf-8-sig', errors='replace')
+    return path.read_text(
+        encoding="utf-8-sig",
+        errors="replace"
+    )
 
 
 def atomic_json(path, obj):
-    path.parent.mkdir(parents=True, exist_ok=True)
-    fd, name = tempfile.mkstemp(prefix='.' + path.name + '.', suffix='.tmp', dir=path.parent)
+
+    path.parent.mkdir(
+        parents=True,
+        exist_ok=True
+    )
+
+    fd, name = tempfile.mkstemp(
+        prefix="." + path.name,
+        suffix=".tmp",
+        dir=path.parent
+    )
+
     try:
-        with os.fdopen(fd, 'w', encoding='utf-8') as handle:
-            json.dump(obj, handle, ensure_ascii=False, indent=2, allow_nan=False)
-            handle.write('\n')
+
+        with os.fdopen(
+            fd, "w", encoding="utf-8"
+        ) as handle:
+
+            json.dump(
+                obj,
+                handle,
+                ensure_ascii=False,
+                indent=2,
+                allow_nan=False
+            )
+
+            handle.write("\n")
             handle.flush()
             os.fsync(handle.fileno())
-        # Windows indexing/antivirus may temporarily lock the destination.
+
         for attempt in range(5):
+
             try:
                 os.replace(name, path)
                 break
+
             except PermissionError:
+
                 if attempt == 4:
                     raise
+
                 time.sleep(0.3 * (attempt + 1))
+
     finally:
+
         Path(name).unlink(missing_ok=True)
 
 
-def key(row):
-    return tuple(str(row[x]).casefold() for x in ('category', 'design', 'variant'))
+def positive(value):
 
+    value = int(value)
 
-def stored(path):
-    try:
-        return path.resolve().relative_to(ROOT).as_posix()
-    except ValueError:
-        return str(path.resolve())
+    if value < 1:
+        raise argparse.ArgumentTypeError(
+            "Value must be positive."
+        )
+
+    return value
 
 
 def source_path(path):
-    return 'RTLLM/' + path.resolve().relative_to(SOURCE_ROOT).as_posix()
+
+    return (
+        "RTLLM/"
+        + path.resolve()
+        .relative_to(SOURCE_ROOT.resolve())
+        .as_posix()
+    )
 
 
-def absolute(path):
-    p = Path(path)
-    return p if p.is_absolute() else ROOT / p
+def portable_path(value):
 
+    if not value:
+        return None
+
+    text = str(value).replace("\\", "/")
+
+    marker = re.search(
+        r"(?:^|/)RTLLM/",
+        text,
+        re.I
+    )
+
+    if marker:
+
+        text = "RTLLM/" + text[marker.end():]
+
+    elif text.split("/")[0] in CATEGORIES:
+
+        text = "RTLLM/" + text
+
+    else:
+
+        return None
+
+    if any(
+        part in ("", ".", "..")
+        for part in text.split("/")
+    ):
+        return None
+
+    return text
+
+
+def logic_value(value):
+
+    value = str(value).strip().lower()
+
+    if re.fullmatch(r"[0-9a-f]+", value):
+        return int(value, 16)
+
+    # Preserve Verilog X and Z values
+    return value
+
+
+def timestamp_value(value):
+
+    value = Decimal(value)
+
+    if value == value.to_integral_value():
+        return int(value)
+
+    return float(value)
+
+
+def digest(path):
+
+    if not path.is_file():
+        return None
+
+    return hashlib.sha256(
+        path.read_bytes()
+    ).hexdigest()
+
+
+# ============================================================
+# Discover RTL designs and mutants
+# ============================================================
 
 @dataclass(frozen=True)
 class Case:
+
     category: str
     design: str
     directory: Path
@@ -86,1267 +220,2421 @@ class Case:
     rtl: Path
     variant: str
     top: str
-    legacy_ok: bool = True
-
-    @property
-    def id(self):
-        return (self.category.casefold(), self.design.casefold(), self.variant.casefold())
 
     @property
     def original(self):
-        return self.variant == 'original'
+
+        return self.variant == "original"
 
 
-def discover(source, categories, design, variant):
-    cases = []
-    for tb in sorted(source.rglob('new_testbench_enhanced.v'), key=lambda p: str(p).casefold()):
-        rel = tb.parent.relative_to(source)
-        if len(rel.parts) < 2 or rel.parts[0].casefold() not in categories:
+def discover_designs():
+
+    designs = []
+
+    testbenches = sorted(
+        SOURCE_ROOT.rglob(
+            "new_testbench_enhanced.v"
+        ),
+        key=lambda p: str(p).casefold()
+    )
+
+    for tb in testbenches:
+
+        relative = tb.parent.relative_to(
+            SOURCE_ROOT
+        )
+
+        if len(relative.parts) < 2:
             continue
-        if any(p.casefold() in ('mantra', 'buggy_versions') for p in rel.parts[1:]):
+
+        if relative.parts[0] not in CATEGORIES:
             continue
-        name = tb.parent.name
-        if design and name.casefold() != design.casefold():
+
+        if any(
+            part.casefold() in (
+                "mantra",
+                "buggy_versions"
+            )
+            for part in relative.parts[1:]
+        ):
             continue
-        text = read_text(tb)
-        top = re.search(r'^\s*module\s+([A-Za-z_][A-Za-z0-9_$]*)', text, re.M)
-        top = top.group(1) if top else ''
-        original = Case(rel.parts[0], name, tb.parent, tb, tb.parent / (name + '.v'), 'original', top)
-        mutants = sorted((p for p in tb.parent.rglob('*.v')
-                          if 'mantra' in [x.casefold() for x in p.relative_to(tb.parent).parts[:-1]]
-                          and not p.name.lower().endswith('_origin.v')
-                          and p.name.lower() != 'new_testbench_enhanced.v'), key=lambda p: str(p).casefold())
-        counts = Counter(p.stem.casefold() for p in mutants)
-        selected = []
-        for rtl in mutants:
-            unique = counts[rtl.stem.casefold()] == 1 and rtl.stem.casefold() != 'original'
-            label = rtl.stem if unique else rtl.stem + '__' + hashlib.sha256(rtl.relative_to(tb.parent).as_posix().encode()).hexdigest()[:10]
-            if not variant or variant.casefold() in (rtl.stem.casefold(), label.casefold()):
-                selected.append(Case(rel.parts[0], name, tb.parent, tb, rtl, label, top, unique))
-        if not variant or variant.casefold() == 'original' or selected:
-            cases.append(original)
-        if not variant or variant.casefold() != 'original':
-            cases.extend(selected)
-    if not cases:
-        raise ValueError('No matching new_testbench_enhanced.v testbenches / variants found.')
-    if len({c.id for c in cases}) != len(cases):
-        raise ValueError('Duplicate category/design/variant keys; cannot safely update existing JSON schema.')
-    return cases
+
+        designs.append(tb)
+
+    return designs
 
 
-def paths_for(case, output):
-    directory = output / case.category / case.design
-    # Very long mutation filenames can exceed Windows path limits; use a stable short name.
-    name = case.variant
-    if len(str(directory / (name + '.outputs.csv'))) > 235 or len(name) > 160:
-        name = name[:65] + '__' + hashlib.sha256(name.encode()).hexdigest()[:16]
-    return directory / (name + '.log'), directory / (name + '.outputs.csv'), directory / (name + '.result.json')
+def discover_cases(design_name):
+
+    testbenches = discover_designs()
+
+    matches = [
+        tb for tb in testbenches
+        if tb.parent.name.casefold()
+        == design_name.casefold()
+    ]
+
+    if not matches:
+
+        matches = [
+            tb for tb in testbenches
+            if design_name.casefold()
+            in tb.parent.name.casefold()
+        ]
+
+    if len(matches) != 1:
+
+        say("Could not uniquely identify design.")
+
+        say("Matching designs:")
+
+        for tb in matches:
+            say(f"  {source_path(tb)}")
+
+        say("Available designs:")
+
+        for tb in testbenches:
+            say(f"  {tb.parent.name}")
+
+        raise RuntimeError(
+            "Specify the exact design name."
+        )
+
+    tb = matches[0]
+
+    directory = tb.parent
+
+    relative = directory.relative_to(
+        SOURCE_ROOT
+    )
+
+    category = relative.parts[0]
+    design = directory.name
+
+    tb_text = remove_comments(
+        read_text(tb)
+    )
+
+    top_match = re.search(
+        r"\bmodule\s+([A-Za-z_][A-Za-z0-9_$]*)",
+        tb_text
+    )
+
+    if not top_match:
+        raise RuntimeError(
+            "Could not identify testbench module."
+        )
+
+    top = top_match.group(1)
+
+    original_rtl = directory / f"{design}.v"
+
+    if not original_rtl.is_file():
+        raise FileNotFoundError(original_rtl)
+
+    original = Case(
+        category=category,
+        design=design,
+        directory=directory,
+        tb=tb,
+        rtl=original_rtl,
+        variant="original",
+        top=top
+    )
+
+    mutant_files = sorted(
+        (
+            path
+            for path in directory.rglob("*.v")
+
+            if "mantra" in [
+                part.casefold()
+                for part in path.relative_to(
+                    directory
+                ).parts[:-1]
+            ]
+
+            and not path.name.lower().endswith(
+                "_origin.v"
+            )
+
+            and path.name.lower()
+            != "new_testbench_enhanced.v"
+        ),
+        key=lambda p: str(p).casefold()
+    )
+
+    counts = Counter(
+        path.stem.casefold()
+        for path in mutant_files
+    )
+
+    mutants = []
+
+    for rtl in mutant_files:
+
+        variant = rtl.stem
+
+        if counts[variant.casefold()] > 1:
+
+            suffix = hashlib.sha256(
+                str(
+                    rtl.relative_to(directory)
+                ).encode()
+            ).hexdigest()[:10]
+
+            variant += "__" + suffix
+
+        mutants.append(
+            Case(
+                category=category,
+                design=design,
+                directory=directory,
+                tb=tb,
+                rtl=rtl,
+                variant=variant,
+                top=top
+            )
+        )
+
+    return original, mutants
 
 
-def source_digest(path):
-    if not path.is_file():
-        return None
-    return hashlib.sha256(path.read_bytes()).hexdigest()
+# ============================================================
+# Load historical results and buggy-line labels
+# ============================================================
+
+def load_existing_dataset():
+
+    labels = {}
+    historical = {}
+
+    candidates = [
+        ROOT / "RTLLM_enriched.json",
+        ROOT / "RTLLM.json",
+        ROOT / "RTLLM2.json",
+        ROOT / "RTLLM_original.json",
+        ROOT / "RTLLM.json.before_bug_reports.bak",
+        ROOT / "RTLLM_bug_reports.json",
+        ROOT / "RTLLM_labels.json"
+    ]
+
+    for path in candidates:
+
+        if not path.is_file():
+            continue
+
+        say(f"Reading labels/results: {path.name}")
+
+        with path.open(
+            encoding="utf-8-sig"
+        ) as handle:
+
+            dataset = json.load(handle)
+
+        if not isinstance(dataset, dict):
+            continue
+
+        # Original dataset format
+        for entry in dataset.get("files", []):
+
+            rtl_path = portable_path(
+                entry.get("path")
+            )
+
+            buggy_line = entry.get("buggy_line")
+
+            if rtl_path and buggy_line is not None:
+
+                labels.setdefault(
+                    rtl_path,
+                    buggy_line
+                )
+
+        # Explicit label index
+        for rtl_path, buggy_line in (
+            dataset.get("labels", {}).items()
+        ):
+
+            rtl_path = portable_path(rtl_path)
+
+            if rtl_path and buggy_line is not None:
+
+                labels.setdefault(
+                    rtl_path,
+                    buggy_line
+                )
+
+        # Compact grouped report
+        report = dataset.get(
+            "bug_reports",
+            dataset
+        )
+
+        for group in report.get("designs", []):
+
+            entries = []
+
+            if group.get("reference"):
+                entries.append(
+                    group["reference"]
+                )
+
+            entries.extend(
+                group.get("mutants", [])
+            )
+
+            for entry in entries:
+
+                rtl_path = portable_path(
+                    entry.get("path")
+                )
+
+                if not rtl_path:
+                    continue
+
+                historical.setdefault(
+                    rtl_path,
+                    entry
+                )
+
+                buggy_line = entry.get(
+                    "buggy_line"
+                )
+
+                if buggy_line is not None:
+
+                    labels.setdefault(
+                        rtl_path,
+                        buggy_line
+                    )
+
+    return labels, historical
 
 
-def fingerprint(case, args):
-    # A mutant's result depends on both RTL versions and the common testbench.
-    return {'rtl': source_digest(case.rtl), 'testbench': source_digest(case.tb),
-            'original_rtl': source_digest(case.directory / (case.design + '.v')),
-            'seed': args.seed, 'simulation_timeout_seconds': args.simulation_timeout,
-            'compile_timeout_seconds': args.compile_timeout, 'max_mismatch_details': args.max_mismatch_details,
-            'comparison_timeout_seconds': args.comparison_timeout, 'schema': 2}
+# ============================================================
+# Verilog parsing helpers
+# ============================================================
 
+def remove_comments(text):
+
+    return re.sub(
+        r"/\*.*?\*/|//[^\r\n]*",
+        "",
+        text,
+        flags=re.S
+    )
+
+
+def matching_parenthesis(text, opening):
+
+    depth = 1
+    cursor = opening + 1
+
+    while cursor < len(text):
+
+        char = text[cursor]
+
+        if char == "(":
+            depth += 1
+
+        elif char == ")":
+            depth -= 1
+
+        if depth == 0:
+            return cursor
+
+        cursor += 1
+
+    raise ValueError(
+        "Unterminated parenthesis."
+    )
+
+
+def split_top_level(text):
+
+    parts = []
+    start = 0
+    depth = 0
+
+    for index, char in enumerate(text):
+
+        if char in "([{":
+            depth += 1
+
+        elif char in ")]}":
+            depth -= 1
+
+        elif char == "," and depth == 0:
+
+            parts.append(
+                text[start:index].strip()
+            )
+
+            start = index + 1
+
+    parts.append(text[start:].strip())
+
+    return parts
+
+
+def module_ports(rtl_text, module_name):
+
+    cleaned = remove_comments(rtl_text)
+
+    match = re.search(
+        r"\bmodule\s+"
+        + re.escape(module_name)
+        + r"\b",
+        cleaned
+    )
+
+    if not match:
+
+        raise ValueError(
+            f"Module {module_name} not found."
+        )
+
+    body = cleaned[match.end():]
+
+    # Skip optional parameter declaration
+    body = body.lstrip()
+
+    if body.startswith("#"):
+
+        opening = body.find("(")
+
+        closing = matching_parenthesis(
+            body,
+            opening
+        )
+
+        body = body[closing + 1:]
+
+    opening = body.find("(")
+
+    if opening < 0:
+        raise ValueError("No module port list.")
+
+    closing = matching_parenthesis(
+        body,
+        opening
+    )
+
+    port_text = body[opening + 1:closing]
+
+    ordered_ports = []
+    input_ports = []
+    direction = None
+
+    for item in split_top_level(port_text):
+
+        direction_match = re.match(
+            r"(input|output|inout)\b",
+            item
+        )
+
+        if direction_match:
+
+            direction = direction_match.group(1)
+
+        # Remove packed widths
+        item = re.sub(
+            r"\[[^\]]*\]",
+            "",
+            item
+        )
+
+        # Remove default assignments
+        item = item.split("=")[0]
+
+        identifiers = re.findall(
+            r"[A-Za-z_][A-Za-z0-9_$]*",
+            item
+        )
+
+        if not identifiers:
+            continue
+
+        port = identifiers[-1]
+
+        ordered_ports.append(port)
+
+        if direction == "input":
+            input_ports.append(port)
+
+    # Non-ANSI Verilog declarations
+    if not input_ports:
+
+        module_body = body[closing + 1:]
+
+        module_body = module_body.split(
+            "endmodule",
+            1
+        )[0]
+
+        declarations = re.findall(
+            r"\binput\b([^;]*);",
+            module_body,
+            re.S
+        )
+
+        for declaration in declarations:
+
+            for item in split_top_level(
+                declaration
+            ):
+
+                item = re.sub(
+                    r"\[[^\]]*\]",
+                    "",
+                    item
+                )
+
+                names = re.findall(
+                    r"[A-Za-z_][A-Za-z0-9_$]*",
+                    item
+                )
+
+                if names:
+                    input_ports.append(names[-1])
+
+    return (
+        ordered_ports,
+        list(dict.fromkeys(input_ports))
+    )
+
+
+def testbench_connections(
+    tb_text,
+    module_name,
+    ordered_ports
+):
+
+    cleaned = remove_comments(tb_text)
+
+    pattern = (
+        r"\b"
+        + re.escape(module_name)
+        + r"\b\s*"
+    )
+
+    for instance in re.finditer(
+        pattern,
+        cleaned
+    ):
+
+        remaining = cleaned[
+            instance.end():
+        ].lstrip()
+
+        # Skip optional parameter override
+        if remaining.startswith("#"):
+
+            opening = remaining.find("(")
+
+            if opening < 0:
+                continue
+
+            closing = matching_parenthesis(
+                remaining,
+                opening
+            )
+
+            remaining = remaining[
+                closing + 1:
+            ].lstrip()
+
+        instance_match = re.match(
+            r"[A-Za-z_][A-Za-z0-9_$]*\s*\(",
+            remaining
+        )
+
+        if not instance_match:
+            continue
+
+        opening = remaining.find("(")
+
+        closing = matching_parenthesis(
+            remaining,
+            opening
+        )
+
+        port_text = remaining[
+            opening + 1:closing
+        ]
+
+        connections = {}
+
+        # Named port connections
+        if port_text.lstrip().startswith("."):
+
+            for item in split_top_level(
+                port_text
+            ):
+
+                match = re.match(
+                    r"\.([A-Za-z_][A-Za-z0-9_$]*)"
+                    r"\s*\((.*)\)\s*$",
+                    item,
+                    re.S
+                )
+
+                if match:
+
+                    connections[match.group(1)] = (
+                        match.group(2).strip()
+                    )
+
+        # Positional port connections
+        else:
+
+            expressions = split_top_level(
+                port_text
+            )
+
+            connections = dict(
+                zip(
+                    ordered_ports,
+                    expressions
+                )
+            )
+
+        if connections:
+            return connections
+
+    raise ValueError(
+        f"Could not locate {module_name} "
+        "instance in testbench."
+    )
+
+
+# ============================================================
+# Add stimulus monitor to temporary testbench
+# ============================================================
+
+def stimulus_monitor(case):
+
+    tb_text = read_text(case.tb)
+
+    # Always use original interface to identify
+    # the intended testbench input signals.
+    original_rtl = (
+        case.directory / f"{case.design}.v"
+    )
+
+    ordered_ports, input_ports = module_ports(
+        read_text(original_rtl),
+        case.design
+    )
+
+    connections = testbench_connections(
+        tb_text,
+        case.design,
+        ordered_ports
+    )
+
+    signals = []
+
+    for port in input_ports:
+
+        expression = connections.get(port)
+
+        if not expression:
+
+            raise ValueError(
+                f"Input {port} is not connected."
+            )
+
+        signals.append(
+            (port, expression)
+        )
+
+    if not signals:
+
+        raise ValueError(
+            "No DUT input signals found."
+        )
+
+    headers = ",".join(
+        f"stimulus.{port}"
+        for port, _ in signals
+    )
+
+    format_string = ",".join(
+        ["%0d"] + ["%h"] * len(signals)
+    ) + "\\n"
+
+    arguments = ", ".join(
+        ["$time"]
+        + [
+            expression
+            for _, expression in signals
+        ]
+    )
+
+    monitor = f"""
+
+// Automatically generated stimulus monitor.
+// Does not drive or modify DUT inputs.
+
+integer rtllm_stimulus_file;
+
+initial begin
+
+    rtllm_stimulus_file =
+        $fopen("stimuli.txt", "w");
+
+    if (rtllm_stimulus_file == 0) begin
+        $display("ERROR opening stimuli.txt");
+        $finish;
+    end
+
+    $fwrite(
+        rtllm_stimulus_file,
+        "time,{headers}\\n"
+    );
+
+    // Capture settled initial values.
+    $fstrobe(
+        rtllm_stimulus_file,
+        "{format_string}",
+        {arguments}
+    );
+
+    forever begin
+
+        #1;
+
+        $fstrobe(
+            rtllm_stimulus_file,
+            "{format_string}",
+            {arguments}
+        );
+
+    end
+
+end
+
+"""
+
+    # Locate the endmodule belonging to the
+    # selected testbench top module.
+    module_match = re.search(
+        r"\bmodule\s+"
+        + re.escape(case.top)
+        + r"\b",
+        tb_text
+    )
+
+    if not module_match:
+
+        raise ValueError(
+            "Testbench top module not found."
+        )
+
+    end_match = re.search(
+        r"\bendmodule\b",
+        tb_text[module_match.end():]
+    )
+
+    if not end_match:
+
+        raise ValueError(
+            "Testbench endmodule not found."
+        )
+
+    position = (
+        module_match.end()
+        + end_match.start()
+    )
+
+    return (
+        tb_text[:position]
+        + monitor
+        + tb_text[position:]
+    )
+
+
+# ============================================================
+# QuestaSim execution helpers
+# ============================================================
 
 def terminate(process):
+
     if process.poll() is not None:
         return
-    if os.name == 'nt':
+
+    if os.name == "nt":
+
         try:
-            subprocess.run(['taskkill', '/PID', str(process.pid), '/T', '/F'],
-                           stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=10, check=False)
-        except (OSError, subprocess.TimeoutExpired):
+
+            subprocess.run(
+                [
+                    "taskkill",
+                    "/PID",
+                    str(process.pid),
+                    "/T",
+                    "/F"
+                ],
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+                timeout=10,
+                check=False
+            )
+
+        except (
+            OSError,
+            subprocess.TimeoutExpired
+        ):
             pass
+
     else:
+
         try:
-            os.killpg(process.pid, signal.SIGKILL)
+
+            os.killpg(
+                process.pid,
+                signal.SIGKILL
+            )
+
         except ProcessLookupError:
             pass
+
     if process.poll() is None:
         process.kill()
-    try:
-        process.wait(timeout=10)
-    except subprocess.TimeoutExpired:
-        raise RuntimeError(f'Could not terminate tool PID {process.pid}; inspect it manually.')
+
+    process.wait(timeout=10)
 
 
-def run_tool(exe, arguments, cwd, timeout, transcript):
-    # Redirect to disk instead of accumulating simulator stdout or waiting on pipe readers.
-    with transcript.open('ab', buffering=0) as log:
-        log.write(('\n>>> ' + subprocess.list2cmdline([exe, *arguments]) + '\n').encode())
-        process = subprocess.Popen([exe, *arguments], cwd=str(cwd), stdin=subprocess.DEVNULL,
-                                   stdout=log, stderr=subprocess.STDOUT,
-                                   **({'creationflags': subprocess.CREATE_NEW_PROCESS_GROUP} if os.name == 'nt'
-                                      else {'start_new_session': True}))
+def run_tool(
+    executable,
+    arguments,
+    cwd,
+    timeout,
+    transcript
+):
+
+    with transcript.open(
+        "ab",
+        buffering=0
+    ) as log:
+
+        command = [
+            executable,
+            *arguments
+        ]
+
+        log.write(
+            (
+                "\n>>> "
+                + subprocess.list2cmdline(command)
+                + "\n"
+            ).encode()
+        )
+
+        process = subprocess.Popen(
+            command,
+            cwd=str(cwd),
+            stdin=subprocess.DEVNULL,
+            stdout=log,
+            stderr=subprocess.STDOUT,
+            **(
+                {
+                    "creationflags":
+                    subprocess.CREATE_NEW_PROCESS_GROUP
+                }
+                if os.name == "nt"
+                else {
+                    "start_new_session": True
+                }
+            )
+        )
+
         try:
-            return process.wait(timeout=timeout), False
+
+            return (
+                process.wait(timeout=timeout),
+                False
+            )
+
         except subprocess.TimeoutExpired:
+
             terminate(process)
-            log.write(f'\nTool exceeded {timeout} seconds.\n'.encode())
+
+            log.write(
+                f"\nTimeout after {timeout}s\n"
+                .encode()
+            )
+
             return None, True
+
         except BaseException:
+
             terminate(process)
             raise
 
 
 def transcript_flags(path):
-    # Full transcript stays on disk; only relevant diagnostics are held in memory.
-    result = {'error': None, 'watchdog': None, 'iteration': None, 'test': 'inconclusive'}
-    passed = failed = False
-    with path.open(encoding='utf-8', errors='replace') as log:
-        for line in log:
-            for label, pattern in [('error', ERROR_RE), ('watchdog', WATCHDOG_RE), ('iteration', ITERATION_RE)]:
-                m = pattern.search(line)
-                if m and result[label] is None:
-                    result[label] = m.group().strip()[:2000]
-            if re.search(r'\b(?:test|your design)\s+failed\b|\bfailed at\b|={3,}\s*(?:failed|error)\s*={3,}', line, re.I):
+
+    result = {
+        "error": None,
+        "watchdog": None,
+        "iteration": None,
+        "test": "inconclusive"
+    }
+
+    passed = False
+    failed = False
+
+    with path.open(
+        encoding="utf-8",
+        errors="replace"
+    ) as handle:
+
+        for line in handle:
+
+            patterns = [
+                ("error", ERROR_RE),
+                ("watchdog", WATCHDOG_RE),
+                ("iteration", ITERATION_RE)
+            ]
+
+            for label, pattern in patterns:
+
+                match = pattern.search(line)
+
+                if match and result[label] is None:
+
+                    result[label] = (
+                        match.group().strip()[:2000]
+                    )
+
+            if re.search(r"watchdog timeout", line, re.I):
+                result["watchdog"] = line.strip()
+
+            if re.search(
+                r"\b(?:test|your design)\s+failed\b"
+                r"|\bfail(?:ed)? at\b"
+                r"|={3,}\s*(?:failed|error)\s*={3,}",
+                line,
+                re.I
+            ):
                 failed = True
-            if re.search(r'=+\s*(?:your design passed|test passed)\s*=+', line, re.I):
+
+            if re.search(
+                r"\b(?:your design passed|test passed)\b",
+                line,
+                re.I
+            ):
                 passed = True
-            m = re.search(r'test completed with\s+(\d+)(?:\s*/\s*\d+)?\s+(?:failures?|errors?)', line, re.I)
-            if m:
-                failed |= int(m.group(1)) > 0
-                passed |= int(m.group(1)) == 0
-    result['test'] = 'failed' if failed else 'passed' if passed else 'inconclusive'
+
+            match = re.search(
+                r"test completed with\s+(\d+)"
+                r"(?:\s*/\s*\d+)?"
+                r"\s+(?:failures?|errors?)",
+                line,
+                re.I
+            )
+
+            if match:
+
+                errors = int(match.group(1))
+
+                failed |= errors > 0
+                passed |= errors == 0
+
+    if failed:
+        result["test"] = "failed"
+
+    elif passed:
+        result["test"] = "passed"
+
     return result
 
 
-def copy_memory_inputs(case, source, run_source, cwd, log):
+def copy_memory_inputs(
+    case,
+    run_source,
+    log
+):
+
     for file in (case.rtl, case.tb):
-        for reference in re.findall(r'\$(?:readmemh|readmemb)\s*\(\s*"([^"]+)"', read_text(file)):
-            ref = Path(reference.replace('\\', '/'))
+
+        references = re.findall(
+            r'\$(?:readmemh|readmemb)'
+            r'\s*\(\s*"([^"]+)"',
+            read_text(file)
+        )
+
+        for reference in references:
+
+            ref = Path(
+                reference.replace("\\", "/")
+            )
+
             if ref.is_absolute():
-                raise ValueError(f'Absolute memory input needs manual configuration: {reference}')
-            intended = (case.directory / ref).resolve()
-            rel = intended.relative_to(source)
+
+                raise ValueError(
+                    f"Absolute memory input: "
+                    f"{reference}"
+                )
+
+            intended = (
+                case.directory / ref
+            ).resolve()
+
+            relative = intended.relative_to(
+                SOURCE_ROOT
+            )
+
             actual = intended
+
             if not actual.is_file():
-                candidates = list(case.directory.rglob(ref.name))
-                if len(candidates) != 1 or not candidates[0].is_file():
-                    raise FileNotFoundError(f'Could not uniquely locate simulation input {reference}')
+
+                candidates = list(
+                    case.directory.rglob(ref.name)
+                )
+
+                if len(candidates) != 1:
+
+                    raise FileNotFoundError(
+                        reference
+                    )
+
                 actual = candidates[0]
-            destination = run_source / rel
-            destination.parent.mkdir(parents=True, exist_ok=True)
-            shutil.copy2(actual, destination)
-            with log.open('a', encoding='utf-8') as f:
-                f.write(f'Using memory input {actual} for {reference}\n')
+
+            destination = run_source / relative
+
+            destination.parent.mkdir(
+                parents=True,
+                exist_ok=True
+            )
+
+            shutil.copy2(
+                actual,
+                destination
+            )
+
+            with log.open(
+                "a",
+                encoding="utf-8"
+            ) as handle:
+
+                handle.write(
+                    f"Memory input: {actual}\n"
+                )
 
 
-def named_connections(text, module_name):
-    cleaned = re.sub(r'/\*.*?\*/|//[^\r\n]*', '', text, flags=re.S)
-    instance = re.search(r'\b' + re.escape(module_name) + r'\s+[A-Za-z_][A-Za-z0-9_$]*\s*\(', cleaned)
-    if not instance:
-        raise ValueError(f'Could not find the {module_name} instance in the enhanced testbench')
-    opening = cleaned.find('(', instance.start())
-    depth = 1
-    end = opening + 1
-    while end < len(cleaned) and depth:
-        depth += (cleaned[end] == '(') - (cleaned[end] == ')')
-        end += 1
-    if depth:
-        raise ValueError(f'Unterminated {module_name} instance port list')
-    port_text = cleaned[opening + 1:end - 1]
-    connections = {}
-    cursor = 0
-    while cursor < len(port_text):
-        match = re.search(r'\.([A-Za-z_][A-Za-z0-9_$]*)\s*\(', port_text[cursor:])
-        if not match:
-            break
-        name = match.group(1)
-        value_start = cursor + match.end()
-        value_end = value_start
-        nesting = 1
-        while value_end < len(port_text) and nesting:
-            nesting += (port_text[value_end] == '(') - (port_text[value_end] == ')')
-            value_end += 1
-        if nesting:
-            raise ValueError(f'Unterminated connection for {module_name}.{name}')
-        connections[name] = port_text[value_start:value_end - 1].strip()
-        cursor = value_end
-    if not connections:
-        raise ValueError(f'No named ports found on the {module_name} instance')
-    return connections
+# ============================================================
+# Run one RTL simulation
+# ============================================================
 
+def simulate(case, output, tools, args):
 
-def module_input_ports(rtl_text, module_name):
-    cleaned = re.sub(r'/\*.*?\*/|//[^\r\n]*', '', rtl_text, flags=re.S)
-    match = re.search(r'\bmodule\s+' + re.escape(module_name) + r'\b([\s\S]*?)\bendmodule', cleaned)
-    if not match:
-        raise ValueError(f'Could not find module {module_name} in its RTL')
-    body = match.group(1)
-    opening = body.find('(')
-    if opening < 0:
-        return []
-    depth = 1
-    end = opening + 1
-    while end < len(body) and depth:
-        depth += (body[end] == '(') - (body[end] == ')')
-        end += 1
-    if depth:
-        raise ValueError(f'Unterminated port list for module {module_name}')
+    output.mkdir(
+        parents=True,
+        exist_ok=True
+    )
 
-    inputs = []
-    direction = None
-    for item in body[opening + 1:end - 1].split(','):
-        item = item.strip()
-        direction_match = re.match(r'(input|output|inout)\b', item)
-        if direction_match:
-            direction = direction_match.group(1)
-        if direction == 'input':
-            names = re.findall(r'[A-Za-z_][A-Za-z0-9_$]*', item)
-            if names:
-                port = names[-1]
-                if port not in ('wire', 'reg', 'logic', 'signed', 'input'):
-                    inputs.append(port)
-    if inputs:
-        return list(dict.fromkeys(inputs))
+    name = case.variant
 
-    declarations = re.findall(r'\binput\b([^;]*);', body[end - 1:], re.S)
-    for declaration in declarations:
-        for item in declaration.split(','):
-            names = re.findall(r'[A-Za-z_][A-Za-z0-9_$]*', item)
-            if names:
-                inputs.append(names[-1])
-    return list(dict.fromkeys(inputs))
+    if len(name) > 100 or len(str(output / (name + ".stimuli.csv"))) > 230:
 
+        name = (
+            name[:60]
+            + "__"
+            + hashlib.sha256(
+                name.encode()
+            ).hexdigest()[:16]
+        )
 
-def stimulus_monitor(case):
-    tb_text = read_text(case.tb)
-    connections = named_connections(tb_text, case.design)
-    input_ports = module_input_ports(read_text(case.rtl), case.design)
-    signals = []
-    for port in input_ports:
-        expression = connections.get(port)
-        if not expression:
-            raise ValueError(f'Input port {case.design}.{port} is not connected in the testbench')
-        identifiers = [port, *re.findall(r'[A-Za-z_][A-Za-z0-9_$]*', expression)]
-        if any(re.fullmatch(r'(?i)(?:clk|clock)(?:_?in)?', name) for name in identifiers):
-            continue
-        signals.append((port, expression))
-    if not signals:
-        raise ValueError(f'No non-clock input ports found for {case.design}')
+    log = output / f"{name}.log"
 
-    headers = ','.join(f'stimulus.{port}' for port, _ in signals)
-    format_string = ', '.join(['%0d'] + ['%h'] * len(signals)) + ',\\n'
-    arguments = ', '.join(['$time'] + [expression for _, expression in signals])
-    monitor = f'''
-integer stimulus_file;
-initial begin
-    stimulus_file = $fopen("stimuli.txt", "w");
-    if (stimulus_file == 0) begin
-        $display("ERROR opening stimuli.txt");
-        $finish;
-    end
-    $fwrite(stimulus_file, "time,{headers}\\n");
-    forever begin
-        #1;
-        $fstrobe(stimulus_file, "{format_string}", {arguments});
-    end
-end
-'''
-    endmodule = list(re.finditer(r'\bendmodule\b', tb_text, re.I))
-    if not endmodule:
-        raise ValueError(f'No endmodule found in testbench {case.tb}')
-    end = endmodule[-1].start()
-    return tb_text[:end] + monitor + tb_text[end:]
+    output_trace = (
+        output / f"{name}.outputs.csv"
+    )
 
+    stimulus_trace = (
+        output / f"{name}.stimuli.csv"
+    )
 
-def simulate(case, source, output, tools, args):
-    log, trace, sidecar = paths_for(case, output)
-    stimulus_trace = trace.with_name(trace.stem + '.stimuli.csv')
-    log.parent.mkdir(parents=True, exist_ok=True)
-    # Old result cannot describe new files if execution is interrupted.
-    sidecar.unlink(missing_ok=True)
-    trace.unlink(missing_ok=True)
+    output_trace.unlink(missing_ok=True)
     stimulus_trace.unlink(missing_ok=True)
-    log.write_text(f'Variant: {case.variant}\nRTL: {case.rtl}\nTestbench: {case.tb}\nQuesta random seed: {args.seed}\n', encoding='utf-8')
-    status, test, message, stage = 'setup_error', 'not_run', None, 'setup'
-    run_root = Path(tempfile.mkdtemp(prefix='questa-run-'))
-    cwd = run_root / 'RTLLM' / case.directory.relative_to(source)
+
+    log.write_text(
+        f"Variant: {case.variant}\n"
+        f"RTL: {case.rtl}\n"
+        f"Testbench: {case.tb}\n"
+        f"Questa seed: {args.seed}\n",
+        encoding="utf-8"
+    )
+
+    status = "setup_error"
+    test = "not_run"
+    message = None
+    stage = "setup"
+
+    run_root = Path(
+        tempfile.mkdtemp(
+            prefix="questa-run-"
+        )
+    )
+
+    run_source = run_root / "RTLLM"
+
+    cwd = (
+        run_source
+        / case.directory.relative_to(
+            SOURCE_ROOT
+        )
+    )
+
     try:
-        cwd.mkdir(parents=True)
-        if not case.top:
-            raise ValueError('Could not determine testbench top module')
-        if not case.rtl.is_file():
-            raise FileNotFoundError(str(case.rtl))
-        copy_memory_inputs(case, source, run_root / 'RTLLM', cwd, log)
-        instrumented_tb = cwd / ('instrumented_' + case.tb.name)
-        instrumented_tb.write_text(stimulus_monitor(case), encoding='utf-8')
-        stage = 'compile'
-        for tool, arguments in [('vlib', ['work']),
-                                ('vlog', ['-sv', '-work', 'work', '+incdir+' + str(case.tb.parent),
-                                          str(case.rtl), str(instrumented_tb)])]:
-            say(f'    {tool} ...')
-            code, timeout = run_tool(tools[tool], arguments, cwd, args.compile_timeout, log)
+
+        cwd.mkdir(
+            parents=True,
+            exist_ok=True
+        )
+
+        copy_memory_inputs(
+            case,
+            run_source,
+            log
+        )
+
+        instrumented_tb = (
+            cwd / "instrumented_testbench.v"
+        )
+
+        instrumented_tb.write_text(
+            stimulus_monitor(case),
+            encoding="utf-8"
+        )
+
+        stage = "compile"
+
+        compile_commands = [
+
+            (
+                "vlib",
+                ["work"]
+            ),
+
+            (
+                "vlog",
+                [
+                    "-sv",
+                    "-work",
+                    "work",
+                    "+incdir+" + str(
+                        case.tb.parent
+                    ),
+                    str(case.rtl),
+                    str(instrumented_tb)
+                ]
+            )
+        ]
+
+        for tool, arguments in compile_commands:
+
+            say(f"    {tool} ...")
+
+            code, timeout = run_tool(
+                tools[tool],
+                arguments,
+                cwd,
+                args.compile_timeout,
+                log
+            )
+
             flags = transcript_flags(log)
-            if timeout or code != 0 or flags['error']:
-                status = 'compile_timeout' if timeout else 'compile_error'
-                message = f'{tool} exceeded {args.compile_timeout}s' if timeout else flags['error'] or f'{tool} exit code {code}'
-                break
-        else:
-            stage = 'simulation'
-            say('    vsim ...')
-            code, timeout = run_tool(tools['vsim'], ['-c', '-sv_seed', str(args.seed), '-lib', 'work', case.top,
-                                                     '-do', 'onerror {quit -code 1 -f}; run -all; quit -f'],
-                                     cwd, args.simulation_timeout, log)
-            flags = transcript_flags(log)
+
             if timeout:
-                status, message = 'timeout', f'vsim exceeded {args.simulation_timeout}s (wall clock)'
-            elif flags['watchdog']:
-                status, message = 'watchdog_timeout', flags['watchdog']
-            elif flags['iteration']:
-                status, message = 'simulation_error', flags['iteration']
-            elif code != 0 or flags['error']:
-                status, message = 'simulation_error', flags['error'] or f'vsim exit code {code}'
+
+                status = "compile_timeout"
+
+                message = (
+                    f"{tool} exceeded "
+                    f"{args.compile_timeout}s"
+                )
+
+                break
+
+            if code != 0 or flags["error"]:
+
+                status = "compile_error"
+
+                message = (
+                    flags["error"]
+                    or f"{tool} exit code {code}"
+                )
+
+                break
+
+        else:
+
+            stage = "simulation"
+
+            say("    vsim ...")
+
+            code, timeout = run_tool(
+                tools["vsim"],
+                [
+                    "-c",
+                    "-sv_seed",
+                    str(args.seed),
+                    "-lib",
+                    "work",
+                    case.top,
+                    "-do",
+                    (
+                        "onerror {quit -code 1 -f}; "
+                        "run -all; quit -f"
+                    )
+                ],
+                cwd,
+                args.simulation_timeout,
+                log
+            )
+
+            flags = transcript_flags(log)
+
+            test = flags["test"]
+
+            if timeout:
+
+                status = "timeout"
+
+                message = (
+                    "Simulation exceeded "
+                    f"{args.simulation_timeout}s"
+                )
+
+            elif flags["watchdog"]:
+
+                status = "watchdog_timeout"
+                message = flags["watchdog"]
+
+            elif flags["iteration"]:
+
+                status = "simulation_error"
+                message = flags["iteration"]
+
+            elif code != 0 or flags["error"] or not re.search(r"\$finish\s*:", read_text(log), re.I):
+
+                status = "simulation_error"
+
+                message = (
+                    flags["error"]
+                    or (f"vsim exit code {code}" if code != 0 else "Simulation exited without a testbench finish marker")
+                )
+
             else:
-                status, test = 'completed', flags['test']
+
+                status = "completed"
+
     except Exception as exc:
-        status = {'setup': 'setup_error', 'compile': 'compile_error', 'simulation': 'simulation_error'}[stage]
-        message = f'{type(exc).__name__}: {exc}'
+
+        status = {
+            "setup": "setup_error",
+            "compile": "compile_error",
+            "simulation": "simulation_error"
+        }[stage]
+
+        message = (
+            f"{type(exc).__name__}: {exc}"
+        )
+
     finally:
-        generated = cwd / 'output.txt'
-        if generated.is_file():
-            try:
-                shutil.copy2(generated, trace)
-            except OSError as exc:
-                with log.open('a', encoding='utf-8') as f:
-                    f.write(f'\nCould not retain output trace: {exc}\n')
-        generated_stimuli = cwd / 'stimuli.txt'
+
+        generated_outputs = cwd / "output.txt"
+
+        generated_stimuli = cwd / "stimuli.txt"
+
+        if generated_outputs.is_file():
+
+            shutil.copy2(
+                generated_outputs,
+                output_trace
+            )
+
         if generated_stimuli.is_file():
-            try:
-                shutil.copy2(generated_stimuli, stimulus_trace)
-            except OSError as exc:
-                with log.open('a', encoding='utf-8') as f:
-                    f.write(f'\nCould not retain stimulus trace: {exc}\n')
-        try:
-            shutil.rmtree(run_root)
-        except OSError as exc:
-            say(f'    Warning: temporary directory retained: {run_root}: {exc}')
-    return status, test, message, log, trace
+
+            shutil.copy2(
+                generated_stimuli,
+                stimulus_trace
+            )
+
+        shutil.rmtree(
+            run_root,
+            ignore_errors=True
+        )
+
+    return {
+        "simulation_status": status,
+        "testbench_status": test,
+        "error_message": message,
+        "output_trace": output_trace,
+        "stimulus_trace": stimulus_trace,
+        "log": log
+    }
 
 
-def trace_rows(path, deadline):
-    """Stream rows in timestamp order, allowing insignificant trailing CSV separators."""
-    with path.open(encoding='utf-8-sig', newline='') as file:
-        reader = csv.reader(file)
-        def clean(row):
-            row = [x.strip() for x in row]
-            if row and not row[-1]:
-                row.pop()
-            return row
-        headers = clean(next(reader, []))
-        if len(headers) < 2 or headers[0].casefold() != 'time' or len(set(headers)) != len(headers):
-            raise ValueError(f'Invalid trace header: {path}')
-        yield headers[1:]
-        previous = None
-        for row in reader:
-            if time.monotonic() > deadline:
-                raise TimeoutError('Trace comparison exceeded its time limit')
-            if not row or not any(x.strip() for x in row):
-                continue
-            values = clean(row)
-            if len(values) != len(headers):
-                raise ValueError(f'Malformed trace row {reader.line_num}: {path}')
-            try:
-                stamp = Decimal(values[0])
-            except InvalidOperation as exc:
-                raise ValueError(f'Invalid timestamp {values[0]}') from exc
-            if not stamp.is_finite() or (previous is not None and stamp <= previous):
-                raise ValueError(f'Duplicate or non-increasing timestamp: {values[0]}')
-            previous = stamp
-            yield stamp, values[0], values[1:]
-        if previous is None:
-            raise ValueError(f'No samples: {path}')
+# ============================================================
+# Load simulation traces
+# ============================================================
 
+def load_trace(path, timeout=120):
 
-def json_logic_value(value):
-    if re.fullmatch(r'[0-9a-fA-F]+', value):
-        return int(value, 16)
-    return value
-
-
-def timestamp_value(stamp):
-    if stamp == stamp.to_integral_value():
-        return int(stamp)
-    return float(stamp)
-
-
-def load_stimuli(path, deadline):
     if not path.is_file():
-        raise ValueError(f'Missing stimulus trace: {path}')
-    rows = trace_rows(path, deadline)
-    headers = next(rows)
-    if not headers or any(not header.startswith('stimulus.') for header in headers):
-        raise ValueError(f'Invalid stimulus trace header: {path}')
+
+        raise FileNotFoundError(path)
+
+    deadline = (
+        time.monotonic() + timeout
+    )
+
+    rows = {}
+
+    with path.open(
+        encoding="utf-8-sig",
+        newline=""
+    ) as handle:
+
+        reader = csv.reader(handle)
+
+        def clean(row):
+
+            values = [
+                value.strip()
+                for value in row
+            ]
+
+            if values and not values[-1]:
+                values.pop()
+
+            return values
+
+        headers = clean(
+            next(reader, [])
+        )
+
+        if (
+            len(headers) < 2
+            or headers[0].casefold() != "time"
+        ):
+
+            raise ValueError(
+                f"Invalid trace header: {path}"
+            )
+
+        if len(set(headers)) != len(headers):
+
+            raise ValueError(
+                f"Duplicate trace columns: {path}"
+            )
+
+        previous = None
+
+        for raw in reader:
+
+            if time.monotonic() > deadline:
+
+                raise TimeoutError(
+                    "Trace loading timed out."
+                )
+
+            if not raw or not any(
+                value.strip()
+                for value in raw
+            ):
+                continue
+
+            row = clean(raw)
+
+            if len(row) != len(headers):
+
+                raise ValueError(
+                    f"Malformed CSV row "
+                    f"{reader.line_num}: {path}"
+                )
+
+            stamp = Decimal(row[0])
+
+            if not stamp.is_finite() or stamp < 0 or stamp != stamp.to_integral_value():
+
+                raise ValueError(
+                    "Invalid timestamp."
+                )
+
+            if (
+                previous is not None
+                and stamp != previous + 1
+            ):
+
+                raise ValueError(
+                    f"Missing, duplicate or unordered "
+                    f"timestamp: {stamp}"
+                )
+
+            previous = stamp
+
+            rows[stamp] = dict(
+                zip(
+                    headers[1:],
+                    row[1:]
+                )
+            )
+
+    if not rows:
+
+        raise ValueError(
+            f"Empty trace: {path}"
+        )
+
+    return rows
+
+
+def load_stimuli(path, timeout=120):
+
+    raw = load_trace(
+        path,
+        timeout
+    )
+
     stimuli = {}
-    for stamp, _, values in rows:
-        stimuli[stamp] = {name[len('stimulus.'):]: json_logic_value(value)
-                          for name, value in zip(headers, values)}
+
+    for stamp, values in raw.items():
+
+        inputs = {}
+
+        for name, value in values.items():
+
+            if not name.startswith(
+                "stimulus."
+            ):
+
+                raise ValueError(
+                    f"Invalid stimulus column: "
+                    f"{name}"
+                )
+
+            port = name[len("stimulus."):]
+
+            inputs[port] = logic_value(value)
+
+        stimuli[stamp] = inputs
+
     return stimuli
 
 
-def validate_trace(path, seconds):
-    if not path.is_file():
-        return 'missing', None
-    try:
-        for _ in trace_rows(path, time.monotonic() + seconds):
-            pass
-        return 'available', None
-    except (ValueError, OSError, TimeoutError, csv.Error) as exc:
-        return 'invalid', str(exc)
+def compress_stimuli(stimuli):
+
+    history = []
+    previous = None
+
+    for stamp, values in sorted(
+        stimuli.items()
+    ):
+
+        # Save only changes in input values.
+        if values != previous:
+
+            history.append({
+                "time_ns": timestamp_value(stamp),
+                **values
+            })
+
+        previous = values.copy()
+
+    return history
 
 
-def compare(reference, mutant, reference_stimulus_trace, mutant_stimulus_trace, limit, seconds):
-    """Count all differing samples, but retain only the first `limit` events.
+def is_clock(name):
 
-    An event is consecutive sampled rows of the same signal and same value pair.
-    Matching rows and missing samples break an output signal's event.
-    """
-    deadline = time.monotonic() + seconds
-    count, event_count, details = 0, 0, []
-    affected = set()
-    active = {}
-    stimulus_events = []
-    active_stimuli = {}
-    stimuli = load_stimuli(reference_stimulus_trace, deadline)
-    mutant_stimuli = load_stimuli(mutant_stimulus_trace, deadline)
-    if stimuli != mutant_stimuli:
-        raise ValueError('Reference and mutant stimulus traces differ')
-
-    def record(stamp, signal, expected, actual):
-        nonlocal count, event_count
-        count += 1
-        stimulus = stimuli.get(Decimal(stamp))
-        if stimulus is None:
-            raise ValueError(f'No stimulus sample at mismatch time {stamp}')
-        pair = (expected.casefold(), actual.casefold(), json.dumps(stimulus, sort_keys=True))
-        previous = active_stimuli.get(signal)
-        if previous and previous[0] == pair and Decimal(stamp) - previous[2] == 1:
-            previous[1]['end_time_ns'] = timestamp_value(Decimal(stamp))
-            active_stimuli[signal] = (pair, previous[1], Decimal(stamp))
-        else:
-            stimulus_event = {
-                'time_ns': timestamp_value(Decimal(stamp)),
-                'stimulus': stimulus,
-                'output': re.sub(r'\s*\[[^\]]+\]\s*$', '', signal).strip(),
-                'expected': json_logic_value(expected),
-                'actual': json_logic_value(actual),
-            }
-            stimulus_events.append(stimulus_event)
-            active_stimuli[signal] = (pair, stimulus_event, Decimal(stamp))
-        if signal != '$sample':
-            affected.add(signal)
-        pair = (expected.casefold(), actual.casefold())
-        prior = active.get(signal)
-        if prior is not None and prior[0] == pair:
-            event = prior[1]
-            if event is not None:
-                event['end_time'] = stamp
-                event['mismatch_samples'] += 1
-            return
-        event_count += 1
-        event = None
-        if len(details) < limit:
-            event = {'start_time': stamp, 'end_time': stamp, 'signal': signal,
-                     'expected': expected, 'actual': actual, 'mismatch_samples': 1}
-            details.append(event)
-        active[signal] = (pair, event)
-
-    a, b = trace_rows(reference, deadline), trace_rows(mutant, deadline)
-    try:
-        signals = next(a)
-        if signals != next(b):
-            raise ValueError('Reference and mutant trace columns do not match')
-        left, right = next(a, None), next(b, None)
-        while left is not None or right is not None:
-            if time.monotonic() > deadline:
-                raise TimeoutError('Trace comparison exceeded its time limit')
-            if right is None or (left is not None and left[0] < right[0]):
-                for signal in signals:
-                    active.pop(signal, None)
-                    active_stimuli.pop(signal, None)
-                record(left[1], '$sample', 'present', 'missing')
-                left = next(a, None)
-            elif left is None or right[0] < left[0]:
-                for signal in signals:
-                    active.pop(signal, None)
-                    active_stimuli.pop(signal, None)
-                record(right[1], '$sample', 'missing', 'present')
-                right = next(b, None)
-            else:
-                active.pop('$sample', None)
-                active_stimuli.pop('$sample', None)
-                for signal, x, y in zip(signals, left[2], right[2]):
-                    if x.casefold() != y.casefold():
-                        record(left[1], signal, x, y)
-                    else:
-                        active.pop(signal, None)
-                        active_stimuli.pop(signal, None)
-                left, right = next(a, None), next(b, None)
-    finally:
-        a.close(); b.close()
-    return count, details, event_count, sorted(affected), stimulus_events
+    return bool(
+        re.fullmatch(
+            r"(?:clk|clock)(?:_?(?:in|tb|\d+))?",
+            name,
+            re.I
+        )
+    )
 
 
-def recover_legacy(case, output, args):
-    """Reuse only old logs with the original script's complete final status footer."""
-    if not case.legacy_ok or args.no_recover_legacy:
-        return None
-    directory = output / case.category / case.design
-    log, trace = directory / (case.variant + '.log'), directory / (case.variant + '.outputs.csv')
-    stimulus_trace = trace.with_name(trace.stem + '.stimuli.csv')
-    if not log.is_file() or not case.rtl.is_file() or not case.tb.is_file():
-        return None
-    try:
-        if log.stat().st_mtime < max(case.rtl.stat().st_mtime, case.tb.stat().st_mtime):
-            return None
-        # Old logs could be large; header + footer are sufficient for identification.
-        with log.open('rb') as f:
-            head = f.read(16384).decode('utf-8-sig', errors='replace')
-            f.seek(max(0, log.stat().st_size - 16384))
-            tail = f.read().decode('utf-8', errors='replace')
-        footer = FOOTER_RE.search(tail)
-        if not footer:
-            return None
-        status, test, old_trace, _ = footer.groups()
-        # Check the paths, seed and freshness, not merely the simulation number.
-        for label, expected in [('RTL', case.rtl), ('Testbench', case.tb)]:
-            m = re.search(r'^' + label + r': (.+)$', head, re.M)
-            if not m or os.path.normcase(os.path.normpath(m.group(1).strip())) != os.path.normcase(str(expected)):
-                return None
-        seed = re.search(r'^Questa random seed: (\d+)', head, re.M)
-        if not seed or int(seed.group(1)) != args.seed:
-            return None
-        if status == 'completed' and (old_trace not in ('available', 'incompatible')
-                                      or not trace.is_file() or not stimulus_trace.is_file()):
-            return None
-        if status == 'completed' and trace.stat().st_mtime < max(case.rtl.stat().st_mtime, case.tb.stat().st_mtime):
-            return None
-        flags = transcript_flags(log)
-        message = flags['error'] or flags['iteration'] or flags['watchdog']
-        if flags['watchdog'] and status == 'completed':
-            status, message = 'watchdog_timeout', flags['watchdog']
-        elif flags['iteration'] and status == 'completed':
-            status, message = 'simulation_error', flags['iteration']
-        if status == 'timeout':
-            m = re.search(r'exceeded the (\d+)-second timeout', tail)
-            if not m or int(m.group(1)) != args.simulation_timeout:
-                return None
-            message = f'vsim exceeded {m.group(1)}s (recovered log)'
-        if status not in ('completed', 'compile_error', 'simulation_error', 'timeout', 'watchdog_timeout'):
-            return None
-        if status != 'completed' and not message:
-            message = 'See recovered simulation transcript for details.'
-        return status, test, message, log, trace
-    except (OSError, ValueError):
-        return None
+def clean_signal(name):
+
+    return re.sub(
+        r"\s*\[[^\]]+\]\s*$",
+        "",
+        name
+    ).strip()
 
 
-def make_result(case, execution, baseline, args, origin, signature):
-    status, test, message, log, trace = execution
-    stimulus_trace = trace.with_name(trace.stem + '.stimuli.csv')
-    trace_status, trace_error = validate_trace(trace, args.comparison_timeout)
-    classification, comparison_status = 'reference_design', 'not_applicable'
-    mismatch, count, details = None, None, []
+# ============================================================
+# Compare reference and mutant stimuli
+# ============================================================
+
+def compare_stimuli(
+    reference_stimuli,
+    mutant_stimuli
+):
+
+    common = (
+        set(reference_stimuli)
+        & set(mutant_stimuli)
+    )
+
+    differences = []
+
+    for stamp in sorted(common):
+
+        expected = reference_stimuli[stamp]
+        actual = mutant_stimuli[stamp]
+
+        if expected != actual:
+
+            differences.append({
+                "time_ns": timestamp_value(stamp),
+                "reference": expected,
+                "mutant": actual
+            })
+
+    same_duration = (
+        set(reference_stimuli)
+        == set(mutant_stimuli)
+    )
+
+    return {
+        "match": (
+            bool(common)
+            and not differences
+            and same_duration
+        ),
+        "common_samples_match": (
+            bool(common)
+            and not differences
+        ),
+        "same_duration": same_duration,
+        "difference_count": len(differences),
+        "differences": differences
+    }
+
+
+# ============================================================
+# Compare output traces
+# ============================================================
+
+def compare_outputs(
+    reference_outputs,
+    mutant_outputs,
+    reference_stimuli,
+    mutant_stimuli
+):
+
+    mismatch_count = 0
     mismatch_events = []
-    event_count, affected = None, None
-    reference_path = baseline.get('trace_path') if baseline else None
-    reference_stimulus_path = baseline.get('stimulus_trace_path') if baseline else None
-    ref_test = baseline.get('testbench_status') if baseline else None
-    if status != 'completed':
-        classification, comparison_status = status, 'not_run'
-    else:
-        stimulus_status, stimulus_error = validate_trace(stimulus_trace, args.comparison_timeout)
-        if stimulus_status != 'available':
-            classification, comparison_status = 'stimulus_trace_unavailable', 'invalid'
-            trace_error = stimulus_error or f'Stimulus trace {stimulus_status}: {stimulus_trace}'
-        elif case.original:
-            if test == 'failed':
-                classification, comparison_status = 'reference_test_failed', 'reference_invalid'
-            elif trace_status != 'available':
-                classification, comparison_status = 'reference_trace_unavailable', trace_status
+
+    active = {}
+    affected_outputs = set()
+
+    reference_columns = set(
+        next(iter(reference_outputs.values()))
+    )
+
+    mutant_columns = set(
+        next(iter(mutant_outputs.values()))
+    )
+
+    if reference_columns != mutant_columns:
+
+        raise ValueError(
+            "Reference and mutant output "
+            "columns differ."
+        )
+
+    if set(reference_outputs) != set(mutant_outputs):
+        raise ValueError("Reference and mutant output timestamp coverage differs")
+    if not set(reference_outputs) <= set(reference_stimuli) or not set(mutant_outputs) <= set(mutant_stimuli):
+        raise ValueError("Stimulus trace does not cover every output sample")
+    timestamps = sorted(reference_outputs)
+
+    def record(
+        stamp,
+        output,
+        expected,
+        actual,
+        stimulus
+    ):
+
+        nonlocal mismatch_count
+
+        mismatch_count += 1
+
+        # Clock is retained in the full stimulus
+        # history, but excluded from grouping.
+        grouping_stimulus = {
+            name: value
+            for name, value in stimulus.items()
+            if not is_clock(name)
+        }
+
+        key = (
+            expected,
+            actual,
+            json.dumps(
+                grouping_stimulus,
+                sort_keys=True
+            )
+        )
+
+        previous = active.get(output)
+
+        if (
+            previous is not None
+            and previous["key"] == key
+            and stamp - previous["stamp"] == 1
+        ):
+
+            previous["event"]["end_time_ns"] = (
+                timestamp_value(stamp)
+            )
+
+            previous["stamp"] = stamp
+
+            return
+
+        event = {
+            "start_time_ns": timestamp_value(stamp),
+            "end_time_ns": timestamp_value(stamp),
+            "stimulus": grouping_stimulus,
+            "output": clean_signal(output),
+            "expected": expected,
+            "actual": actual
+        }
+
+        mismatch_events.append(event)
+
+        active[output] = {
+            "key": key,
+            "stamp": stamp,
+            "event": event
+        }
+
+    for stamp in timestamps:
+
+        expected_row = reference_outputs.get(
+            stamp
+        )
+
+        actual_row = mutant_outputs.get(
+            stamp
+        )
+
+        stimulus = mutant_stimuli.get(
+            stamp,
+            reference_stimuli.get(stamp, {})
+        )
+
+        # Preserve missing samples as a separate
+        # type of mismatch.
+        if (
+            expected_row is None
+            or actual_row is None
+        ):
+
+            for output in reference_columns:
+
+                active.pop(output, None)
+
+            record(
+                stamp,
+                "$sample",
+                (
+                    "missing"
+                    if expected_row is None
+                    else "present"
+                ),
+                (
+                    "missing"
+                    if actual_row is None
+                    else "present"
+                ),
+                stimulus
+            )
+
+            continue
+
+        active.pop("$sample", None)
+
+        for output in sorted(reference_columns):
+
+            expected = logic_value(
+                expected_row[output]
+            )
+
+            actual = logic_value(
+                actual_row[output]
+            )
+
+            if expected != actual:
+
+                affected_outputs.add(
+                    clean_signal(output)
+                )
+
+                record(
+                    stamp,
+                    output,
+                    expected,
+                    actual,
+                    stimulus
+                )
+
             else:
-                mismatch, count, comparison_status = False, 0, 'reference'
-                event_count, affected = 0, []
-        elif trace_status != 'available':
-            classification, comparison_status = 'trace_unavailable', trace_status
-        elif (not baseline or baseline.get('comparison_status') != 'reference'
-              or not reference_path or not reference_stimulus_path):
-            classification, comparison_status = 'reference_unavailable', 'reference_unavailable'
-        else:
-            try:
-                count, details, event_count, affected, mismatch_events = compare(
-                    absolute(reference_path), trace, absolute(reference_stimulus_path),
-                    stimulus_trace, args.max_mismatch_details, args.comparison_timeout)
-                mismatch = count > 0
-                classification = ('observable_mutation' if mismatch else
-                                  'testbench_failure' if test == 'failed' else 'undetected_mutation')
-                comparison_status = 'compared'
-            except (ValueError, OSError, TimeoutError, csv.Error) as exc:
-                classification, comparison_status = 'comparison_error', 'incompatible_traces'
-                trace_error = str(exc)
-    error_type = None if classification in ('reference_design', 'undetected_mutation') else ('functional_mismatch' if mismatch else classification)
-    return {'category': case.category, 'design': case.design, 'variant': case.variant,
-            'variant_path': source_path(case.rtl), 'simulation_timeout_seconds': args.simulation_timeout,
-            'simulation_status': status, 'testbench_status': test,
-            'observable_mismatch': mismatch, 'mismatch_count': count, 'mismatches': details,
-            'mismatch_events': mismatch_events, 'mismatch_events_truncated': False,
-            'mismatch_event_count': event_count, 'affected_outputs': affected,
-            'mismatches_truncated': event_count is not None and event_count > len(details),
-            'comparison_format': COMPARISON_FORMAT, 'mismatch_detail_limit': args.max_mismatch_details,
-            'classification': classification, 'error_type': error_type, 'error_message': message or trace_error or ('Original testbench reported failure; reference is not trusted.' if classification == 'reference_test_failed' else 'Testbench reported failure despite identical recorded outputs.' if classification == 'testbench_failure' else None),
-            'comparison_status': comparison_status, 'trace_status': trace_status, 'trace_error': trace_error,
-            'reference_testbench_status': ref_test, 'reference_trace_path': reference_path,
-            'stimulus_trace_path': stored(stimulus_trace) if stimulus_trace.is_file() else None,
-            'reference_validation': ('checker_passed' if ref_test == 'passed' else 'checker_inconclusive' if ref_test == 'inconclusive' else None),
-            'expected_trace_path': reference_path, 'actual_trace_path': stored(trace) if trace.is_file() and not case.original else None,
-            'trace_path': stored(trace) if trace.is_file() else None, 'log_path': stored(log),
-            'result_source': origin, 'fingerprint': signature}
+
+                active.pop(output, None)
+
+    return {
+        "mismatch_count": mismatch_count,
+        "mismatch_events": mismatch_events,
+        "affected_outputs": sorted(
+            affected_outputs
+        )
+    }
 
 
-def simulation_signature(signature):
-    if not isinstance(signature, dict):
-        return signature
-    return {k: v for k, v in signature.items()
-            if k not in ('max_mismatch_details', 'comparison_timeout_seconds')}
+# ============================================================
+# Build reference JSON entry
+# ============================================================
 
+def build_reference(case, execution, args):
 
-def comparable_baseline(identity):
-    if not isinstance(identity, dict):
-        return identity
-    return {**identity, 'fingerprint': simulation_signature(identity.get('fingerprint'))}
+    entry = {
+        "path": source_path(case.rtl),
+        "code": read_text(case.rtl),
+        "status": execution["simulation_status"],
+        "testbench_status":
+            execution["testbench_status"]
+    }
 
+    outputs = None
+    stimuli = None
 
-def load_sidecar(path, case, signature, baseline, fallback=None):
+    if execution["simulation_status"] != "completed":
+
+        if execution["error_message"]:
+
+            entry["error_message"] = (
+                execution["error_message"]
+            )
+
+        return entry, outputs, stimuli
+
     try:
-        result = json.loads(path.read_text(encoding='utf-8')) if path.is_file() else fallback
-        if not isinstance(result, dict):
-            return None
-        if key(result) != case.id or simulation_signature(result.get('fingerprint')) != simulation_signature(signature):
-            return None
-        if not absolute(result['log_path']).is_file():
-            return None
-        if result.get('trace_path') and not absolute(result['trace_path']).is_file():
-            return None
-        if result.get('stimulus_trace_path') and not absolute(result['stimulus_trace_path']).is_file():
-            return None
-        return result
-    except (OSError, ValueError, KeyError, TypeError, AttributeError):
-        return None
 
+        outputs = load_trace(
+            execution["output_trace"],
+            args.comparison_timeout
+        )
 
-def baseline_identity(baseline):
-    if baseline is None:
-        return None
-    p = baseline.get('trace_path')
-    stat = absolute(p).stat() if p and absolute(p).is_file() else None
-    stimulus_path = baseline.get('stimulus_trace_path')
-    stimulus_stat = absolute(stimulus_path).stat() if stimulus_path and absolute(stimulus_path).is_file() else None
-    return {'fingerprint': baseline.get('fingerprint'), 'classification': baseline.get('classification'),
-            'trace_path': p, 'trace_size': stat.st_size if stat else None,
-            'trace_mtime_ns': stat.st_mtime_ns if stat else None,
-            'stimulus_trace_path': stimulus_path,
-            'stimulus_trace_size': stimulus_stat.st_size if stimulus_stat else None,
-            'stimulus_trace_mtime_ns': stimulus_stat.st_mtime_ns if stimulus_stat else None}
+        stimuli = load_stimuli(
+            execution["stimulus_trace"],
+            args.comparison_timeout
+        )
 
+    except Exception as exc:
 
+        entry["status"] = (
+            "reference_trace_unavailable"
+        )
 
-def portable_path(value):
-    """Canonical repo-relative path, never an absolute host location."""
-    if not value:
-        return None
-    text = str(value).replace('\\', '/')
-    if text.startswith('RTLLM/'):
-        path = text
+        entry["error_message"] = str(exc)
+
+        return entry, None, None
+
+    if execution["testbench_status"] != "passed":
+
+        entry["status"] = "reference_test_failed"
+
+        entry["error_message"] = (
+            "Original testbench did not explicitly pass."
+        )
+
     else:
-        marker = re.search(r'(?:^|/)RTLLM/', text, re.I)
-        if marker:
-            path = 'RTLLM/' + text[marker.end():]
-        elif text.split('/')[0] in CATEGORIES:
-            path = 'RTLLM/' + text
-        else:
-            return None
-    if any(part in ('', '.', '..') for part in path.split('/')) or ':' in path:
-        return None
-    return path
+
+        entry["status"] = "reference_design"
+
+    return entry, outputs, stimuli
 
 
-def clean_diagnostic(message):
-    """Keep compiler details but remove personal/temporary directory prefixes.
+# ============================================================
+# Build mutant JSON entry
+# ============================================================
 
-    If an unrecognized absolute path remains, suppress the diagnostic rather
-    than accidentally publishing a machine-specific path. Full logs stay local.
+def build_mutant(
+    case,
+    execution,
+    reference,
+    reference_outputs,
+    reference_stimuli,
+    labels,
+    args
+):
+
+    path = source_path(case.rtl)
+
+    entry = {
+        "path": path,
+        "code": read_text(case.rtl),
+        "buggy_line": labels.get(path),
+        "status": execution["simulation_status"],
+        "testbench_status":
+            execution["testbench_status"],
+        "mismatch_count": None,
+        "mismatch_events": []
+    }
+
+    if execution["simulation_status"] != "completed":
+
+        if execution["error_message"]:
+
+            entry["error_message"] = (
+                execution["error_message"]
+            )
+
+        return entry
+
+    try:
+
+        mutant_outputs = load_trace(
+            execution["output_trace"],
+            args.comparison_timeout
+        )
+
+        mutant_stimuli = load_stimuli(
+            execution["stimulus_trace"],
+            args.comparison_timeout
+        )
+
+    except Exception as exc:
+
+        entry["status"] = "trace_unavailable"
+        entry["error_message"] = str(exc)
+
+        return entry
+
+    if reference_stimuli is not None:
+
+        stimulus_result = compare_stimuli(
+            reference_stimuli,
+            mutant_stimuli
+        )
+
+        entry["stimuli_match_reference"] = (
+            stimulus_result["match"]
+        )
+
+        if not stimulus_result["match"]:
+
+            entry["stimuli"] = compress_stimuli(
+                mutant_stimuli
+            )
+
+            entry["stimulus_comparison"] = (
+                stimulus_result
+            )
+
+    else:
+
+        entry["stimuli_match_reference"] = None
+
+        entry["stimuli"] = compress_stimuli(
+            mutant_stimuli
+        )
+
+    if (
+        reference["status"] != "reference_design"
+        or reference_outputs is None
+        or reference_stimuli is None
+    ):
+
+        entry["status"] = "reference_unavailable"
+
+        return entry
+
+    # Different stimulus values mean the two
+    # output traces are not directly comparable.
+    #
+    # Require the same timestamp coverage as well as input values.
+    if not stimulus_result["match"]:
+
+        entry["status"] = "comparison_error"
+
+        entry["error_message"] = (
+            "Reference and mutant received "
+            "different recorded input values."
+        )
+
+        return entry
+
+    try:
+
+        comparison = compare_outputs(
+            reference_outputs,
+            mutant_outputs,
+            reference_stimuli,
+            mutant_stimuli
+        )
+
+    except Exception as exc:
+
+        entry["status"] = "comparison_error"
+        entry["error_message"] = str(exc)
+
+        return entry
+
+    entry["mismatch_count"] = (
+        comparison["mismatch_count"]
+    )
+
+    entry["mismatch_events"] = (
+        comparison["mismatch_events"]
+    )
+
+    if entry["mismatch_count"] > 0:
+
+        entry["status"] = "observable_mutation"
+
+    elif execution["testbench_status"] == "failed":
+
+        entry["status"] = "testbench_failure"
+
+    elif execution["testbench_status"] == "passed":
+
+        entry["status"] = "undetected_mutation"
+
+    else:
+
+        entry["status"] = "comparison_error"
+        entry["error_message"] = "No recorded mismatches but checker inconclusive"
+
+    return entry
+
+
+# ============================================================
+# Compare against historical JSON
+# ============================================================
+
+def expand_mismatch_events(entry):
+
     """
-    if not message:
-        return None
-    text = str(message).replace('\\', '/')
-    # Known tree names, including a project with spaces in its directory name.
-    text = re.sub(r'(?i)(?:[A-Z]:/|//|(?<![\w/])/(?!/))[^\r\n]*?/(?=(?:RTLLM|questa_results)/)', '', text)
-    # A root path can occur without a child. Unknown absolute paths stay local.
-    if re.search(r'(?i)\b[A-Z]:/|(?<![\w/])//[^\s]|(?<![\w/])/(?:[^\s/]+/)+[^\s]*', text):
-        return 'Diagnostic contains a machine-specific path; see the local simulation log.'
-    return text
+    Expand compressed mismatch intervals into
+    individual signal/time/value observations.
 
+    This allows comparison even if the old and
+    new JSON group their events differently.
+    """
 
-def legacy_events(row):
-    """Conservatively compress saved samples (not the omitted tail of a trace)."""
-    events, active = [], {}
-    for item in row.get('mismatches') or []:
-        signal = item['signal']
-        stamp = str(item['time'])
-        expected = str(item.get('expected', item.get('original')))
-        actual = str(item.get('actual', item.get('mutant')))
-        prior = active.get(signal)
-        contiguous = False
-        if prior:
-            try:
-                contiguous = Decimal(stamp) - Decimal(prior['end_time']) == 1
-            except InvalidOperation:
-                pass
-        if prior and contiguous and prior['expected'] == expected and prior['actual'] == actual:
-            prior['end_time'] = stamp
-            prior['mismatch_samples'] += 1
-        else:
-            event = {'start_time': stamp, 'end_time': stamp, 'signal': signal,
-                     'expected': expected, 'actual': actual, 'mismatch_samples': 1}
-            events.append(event)
-            active[signal] = event
-    return events
+    events = entry.get("mismatch_events")
 
+    if not events:
+        events = entry.get("mismatches", [])
 
-def report_comparison(row, limit):
-    if row.get('comparison_status') != 'compared':
-        return {'status': row.get('comparison_status', 'not_run')}
-    modern = row.get('comparison_format') == COMPARISON_FORMAT
-    complete = not row.get('mismatches_truncated', False)
-    if modern:
-        events = [{k: event.get(k, 1 if k == 'mismatch_samples' else None)
-                   for k in ('start_time', 'end_time', 'signal', 'expected', 'actual', 'mismatch_samples')}
-                  for event in row.get('mismatches', [])]
-        count = row.get('mismatch_event_count')
-        affected = row.get('affected_outputs')
-        affected_complete = row.get('affected_outputs_complete', affected is not None)
-    else:
-        events = legacy_events(row)
-        count = len(events) if complete else None
-        affected = sorted({event['signal'] for event in events if event['signal'] != '$sample'})
-        affected_complete = complete
-    return {'status': 'compared', 'observable_mismatch': row.get('observable_mismatch'),
-            'mismatch_count': row.get('mismatch_count'), 'mismatch_event_count': count,
-            'affected_outputs': affected, 'affected_outputs_complete': affected_complete,
-            'details_complete': complete and len(events) <= limit,
-            'events': events[:limit],
-            'mismatch_events': row.get('mismatch_events'),
-            'mismatch_events_truncated': row.get('mismatch_events_truncated', False),
-            **({'note': 'Legacy details were truncated. Recompare full saved CSV traces to recover complete event counts.'}
-               if not modern and not complete else ({'note': row['comparison_note']} if row.get('comparison_note') else {}))}
+    observations = set()
 
+    for event in events:
 
-def dataset_labels(dataset):
-    """Join ground-truth labels using full repository-relative paths."""
-    labels = {}
-    for entry in dataset.get('files', []):
-        if not isinstance(entry, dict) or 'buggy_line' not in entry:
+        start = event.get(
+            "start_time_ns",
+            event.get(
+                "time_ns",
+                event.get(
+                    "start_time",
+                    event.get("time")
+                )
+            )
+        )
+
+        if start is None:
             continue
-        path = portable_path(entry.get('path'))
-        if path is None:
+
+        end = event.get(
+            "end_time_ns",
+            event.get("end_time", start)
+        )
+
+        output = event.get(
+            "output",
+            event.get("signal")
+        )
+
+        if output is None:
             continue
-        if path in labels and labels[path] != entry['buggy_line']:
-            raise ValueError(f'Conflicting buggy_line labels for {path}')
-        labels[path] = entry['buggy_line']
-    return labels
+
+        expected = event.get(
+            "expected",
+            event.get("original")
+        )
+
+        actual = event.get(
+            "actual",
+            event.get("mutant")
+        )
+
+        if isinstance(expected, str):
+            expected = logic_value(expected)
+
+        if isinstance(actual, str):
+            actual = logic_value(actual)
+
+        stamp = Decimal(str(start))
+        end = Decimal(str(end))
+
+        while stamp <= end:
+
+            observations.add((
+                stamp,
+                clean_signal(output),
+                expected,
+                actual
+            ))
+
+            stamp += 1
+
+    return observations
 
 
-def build_report(rows, limit=30, labels=None, file_order=None):
-    """One original reference followed by its mutants, in dataset order."""
-    labels = labels or {}
-    file_order = file_order or {}
-    rows = list(rows)
-    groups = defaultdict(list)
-    for row in rows:
-        groups[(row['category'], row['design'])].append(row)
+def compare_historical(entry, historical):
 
-    def order(row):
-        path = portable_path(row.get('variant_path')) or ''
-        return (file_order.get(path, len(file_order)), path.casefold())
+    old = historical.get(
+        entry["path"]
+    )
 
-    def group_order(items):
-        original = next((r for r in items if r['variant'] == 'original'), None)
-        return order(original) if original else min(map(order, items))
+    if old is None:
 
-    designs = []
-    for members in sorted(groups.values(), key=group_order):
-        reference = next((r for r in members if r['variant'] == 'original'), None)
-        group = {'reference': None, 'mutants': []}
-        for row in sorted(members, key=lambda r: (r['variant'] != 'original', order(r))):
-            path = portable_path(row.get('variant_path'))
-            if not path:
-                raise ValueError(f"Cannot export case without a repository-relative RTL path: {row['variant']}")
-            original = row['variant'] == 'original'
-            status = row.get('classification') or 'unknown'
-            entry = {'path': path}
-            if not original:
-                entry['buggy_line'] = labels.get(path) if labels.get(path) is not None else row.get('buggy_line')
-            entry['status'] = status
-            # Checker result and output comparison are independent observations.
-            test = row.get('testbench_status')
-            if test and test != 'not_run':
-                entry['testbench_status'] = test
-            if not original and row['variant'] != Path(path).stem:
-                entry['variant'] = row['variant']
-            message = clean_diagnostic(row.get('error_message'))
-            if message and status not in ('reference_design', 'undetected_mutation', 'observable_mutation'):
-                entry['error_message'] = message
-            if original:
-                group['reference'] = entry
-                continue
-            comparison = report_comparison(row, limit)
-            if comparison['status'] == 'compared':
-                entry['mismatch_count'] = comparison.get('mismatch_count')
-                if comparison['events']:
-                    entry['mismatches'] = comparison['events']
-                if comparison['mismatch_events'] is not None:
-                    entry['mismatch_events'] = comparison['mismatch_events']
-                    if comparison['mismatch_events_truncated']:
-                        entry['mismatch_events_truncated'] = True
-                if not comparison['details_complete']:
-                    entry['details_truncated'] = True
-                if comparison.get('note'):
-                    entry['note'] = comparison['note']
-                # The total number of events is useful only if some are omitted.
-                total = comparison.get('mismatch_event_count')
-                if total is not None and total != len(comparison['events']):
-                    entry['mismatch_event_count'] = total
-            group['mutants'].append(entry)
-        designs.append(group)
-    return {'designs': designs}
+        return {
+            "historical_result_available": False
+        }
 
+    old_events = expand_mismatch_events(old)
 
-def positive(value):
-    value = int(value)
-    if value < 1:
-        raise argparse.ArgumentTypeError('must be positive')
-    return value
+    new_events = expand_mismatch_events(entry)
 
+    old_truncated = bool(
+        old.get("details_truncated")
+        or old.get("mismatches_truncated")
+        or old.get("mismatch_events_truncated")
+    )
 
-def import_report(report):
-    """Accept both the old grouped report and the new flat format."""
-    if not isinstance(report, dict):
-        raise ValueError('Bug report must be a JSON object.')
-    if 'designs' in report:
-        # New grouped records use one status field; older grouped records use
-        # classification and nested comparison. Accept either without logs.
-        for group in report['designs']:
-            reference = group.get('reference')
-            mutants = group.get('mutants', [])
-            sample = reference or (mutants[0] if mutants else {})
-            if 'status' in sample:
-                yield from import_report({'references': [reference] if reference else [],
-                                          'mutants': mutants})
-            elif sample:
-                yield from import_grouped_report({'designs': [group]})
-        return
-    if not isinstance(report.get('references'), list) or not isinstance(report.get('mutants'), list):
-        raise ValueError('Expected references and mutants arrays in the report.')
-    reference_dirs = {}
-    for entry in report['references']:
-        path = portable_path(entry.get('path'))
-        if not path:
-            raise ValueError('Invalid reference RTL path.')
-        parts = path.split('/')
-        reference_dirs['/'.join(parts[:-1])] = (parts[1], parts[-2])
-    for original, entries in ((True, report['references']), (False, report['mutants'])):
-        for entry in entries:
-            path = portable_path(entry.get('path'))
-            if not path:
-                raise ValueError('Invalid saved RTL path.')
-            parts = path.split('/')
-            if original:
-                category, design = parts[1], parts[-2]
-            else:
-                matches = [d for d in reference_dirs if path.startswith(d + '/')]
-                if matches:
-                    category, design = reference_dirs[max(matches, key=len)]
-                else:
-                    marker = next((i for i, part in enumerate(parts) if part.lower() in ('mantra', 'buggy_versions')), None)
-                    if marker is None or marker < 3:
-                        raise ValueError(f'Cannot identify design for {path}')
-                    category, design = parts[1], parts[marker-1]
-            status = entry['status']
-            count = entry.get('mismatch_count')
-            events = entry.get('mismatches', [])
-            truncated = entry.get('details_truncated', False)
-            compared = not original and (count is not None or 'mismatch_events' in entry)
-            simulation = status if status in ('compile_error', 'compile_timeout', 'simulation_error', 'timeout', 'watchdog_timeout', 'setup_error', 'runner_error') else 'completed'
-            comparison = ('reference' if status == 'reference_design' else 'reference_invalid' if status == 'reference_test_failed' else 'not_applicable') if original else ('compared' if compared else 'reference_unavailable' if status == 'reference_unavailable' else 'incompatible_traces' if status == 'comparison_error' else 'not_run')
-            yield {'category': category, 'design': design, 'variant': 'original' if original else entry.get('variant', Path(path).stem),
-                   'variant_path': path, 'buggy_line': entry.get('buggy_line'),
-                   'simulation_status': simulation, 'testbench_status': entry.get('testbench_status') or 'not_run',
-                   'classification': status, 'error_type': None if status in ('reference_design', 'undetected_mutation') else 'functional_mismatch' if status == 'observable_mutation' else status,
-                   'error_message': entry.get('error_message'), 'comparison_status': comparison,
-                   'observable_mismatch': (count > 0 if count is not None else status == 'observable_mutation')
-                   if compared else False if status == 'reference_design' else None,
-                   'mismatch_count': count, 'mismatch_event_count': entry.get('mismatch_event_count', len(events) if compared and not truncated else None),
-                   'affected_outputs': sorted({e['signal'] for e in events if e['signal'] != '$sample'}) if compared else None,
-                   'affected_outputs_complete': not truncated, 'mismatches': events, 'mismatches_truncated': truncated,
-                   'mismatch_events': entry.get('mismatch_events'),
-                   'mismatch_events_truncated': entry.get('mismatch_events_truncated', False),
-                   'comparison_note': entry.get('note'), 'comparison_format': COMPARISON_FORMAT, 'result_source': 'imported_json'}
+    old_count = old.get("mismatch_count")
+
+    new_count = entry.get("mismatch_count")
+
+    count_matches = None
+
+    if (
+        old_count is not None
+        and new_count is not None
+    ):
+
+        count_matches = old_count == new_count
+
+    return {
+        "historical_result_available": True,
+
+        "old_status": old.get("status"),
+
+        "new_status": entry.get("status"),
+
+        "status_matches": (
+            old.get("status")
+            == entry.get("status")
+        ),
+
+        "testbench_status_matches": (
+            old.get("testbench_status")
+            == entry.get("testbench_status")
+        ),
+
+        "old_mismatch_count": old_count,
+
+        "new_mismatch_count": new_count,
+
+        "mismatch_count_matches": count_matches,
+
+        "old_details_truncated": old_truncated,
+
+        "old_recorded_mismatches": len(
+            old_events
+        ),
+
+        "new_recorded_mismatches": len(
+            new_events
+        ),
+
+        "matching_mismatch_samples": len(
+            old_events & new_events
+        ),
+
+        "old_samples_missing_from_new": len(
+            old_events - new_events
+        ),
+
+        "new_samples_missing_from_old": len(
+            new_events - old_events
+        ),
+
+        "all_old_mismatches_preserved": (
+            old_events.issubset(new_events)
+        ),
+
+        "exact_mismatch_match": (
+            None
+            if old_truncated
+            else old_events == new_events
+        )
+    }
 
 
-def import_grouped_report(report):
-    """Read the portable grouped report without requiring any simulator artifacts."""
-    if not isinstance(report, dict) or not isinstance(report.get('designs'), list):
-        raise ValueError('Invalid grouped bug report: expected a designs array.')
-    for group in report['designs']:
-        entries = [(True, group.get('reference'))] + [(False, e) for e in group.get('mutants', [])]
-        for original, entry in entries:
-            if entry is None:
-                continue
-            path = portable_path(entry.get('path'))
-            if not path:
-                raise ValueError('Saved report entry lacks a valid repository-relative RTL path.')
-            c = entry.get('comparison') or {}
-            error = entry.get('error') or {}
-            classification = entry.get('classification')
-            yield {'category': group['category'], 'design': group['design'],
-                   'variant': 'original' if original else entry.get('variant', Path(path).stem),
-                   'variant_path': path, 'buggy_line': entry.get('buggy_line'),
-                   'simulation_status': entry.get('simulation_status'),
-                   'testbench_status': entry.get('testbench_status') or 'not_run', 'classification': classification,
-                   'error_type': error.get('type'), 'error_message': error.get('message'),
-                   'comparison_status': ('reference' if classification == 'reference_design' else 'not_applicable') if original else c.get('status', 'not_run'),
-                   'observable_mismatch': c.get('observable_mismatch'), 'mismatch_count': c.get('mismatch_count'),
-                   'mismatch_event_count': c.get('mismatch_event_count'), 'affected_outputs': c.get('affected_outputs'),
-                   'affected_outputs_complete': c.get('affected_outputs_complete', False),
-                   'mismatches': c.get('events', []), 'mismatches_truncated': not c.get('details_complete', False),
-                   'mismatch_events': entry.get('mismatch_events'),
-                   'mismatch_events_truncated': entry.get('mismatch_events_truncated', False),
-                   'comparison_note': c.get('note'), 'comparison_format': COMPARISON_FORMAT,
-                   'result_source': 'imported_json'}
+# ============================================================
+# Main experiment
+# ============================================================
 
 
-def same_inputs(row, signature):
-    # Timeout/detail settings do not invalidate a completed historical run. A
-    # changed source, testbench or seed DOES. Portable reports have no hashes.
-    old = row.get('fingerprint')
-    return not isinstance(old, dict) or all(old.get(k) == signature.get(k)
-        for k in ('rtl', 'testbench', 'original_rtl', 'seed'))
+# ============================================================
+# Resumable production dataset runner
+# ============================================================
+
+RETRY_STATUSES = {
+    "timeout", "watchdog_timeout", "simulation_error", "compile_timeout",
+    "reference_unavailable", "reference_test_failed", "reference_trace_unavailable",
+    "comparison_error", "trace_unavailable", "stimulus_trace_unavailable",
+    "setup_error", "runner_error", "testbench_failure"
+}
+EXCLUDED = {"compile_error", "undetected_mutation"}
 
 
-def reusable_json(row, case, signature):
-    if not isinstance(row, dict) or row.get('classification') in ('runner_error', 'setup_error'):
-        return False
-    if not row.get('classification') or not row.get('simulation_status'):
-        return False
-    path = portable_path(row.get('variant_path'))
-    return (path == source_path(case.rtl) and same_inputs(row, signature)
-            and isinstance(row.get('mismatch_events'), list))
+def read_json(path):
+    return json.loads(read_text(path))
 
 
-def reference_trace(row, args):
-    if not row or row.get('comparison_status') != 'reference' or not row.get('trace_path'):
-        return False
-    # A trace from a different checkout must not be located through old host paths.
-    p = Path(row['trace_path'])
-    return (not p.is_absolute() and not re.match(r'^[A-Za-z]:', str(p))
-            and '..' not in p.parts and validate_trace(absolute(p), args.comparison_timeout)[0] == 'available')
+def object_hash(obj):
+    return hashlib.sha256(json.dumps(obj, sort_keys=True, ensure_ascii=False,
+                                    allow_nan=False).encode("utf-8")).hexdigest()
+
+
+def load_master(path):
+    if not path.exists():
+        return {"designs": []}
+    data = read_json(path)
+    if not isinstance(data, dict):
+        raise ValueError("Dataset must be a JSON object")
+    if isinstance(data.get("designs"), list):
+        return data
+    if isinstance(data.get("bug_reports"), dict):
+        report = data["bug_reports"]
+        if isinstance(report.get("designs"), list):
+            return report
+    if isinstance(data.get("files"), list):
+        # Original label-only dataset. Labels are loaded separately.
+        return {"designs": []}
+    raise ValueError("Expected grouped designs or original files array")
+
+
+def path_key(value):
+    p = portable_path(value)
+    if not p:
+        raise ValueError(f"Invalid RTL path: {value}")
+    return p.casefold()
+
+
+def on_disk(value):
+    p = portable_path(value)
+    if not p:
+        raise ValueError(f"Invalid RTL path: {value}")
+    file = SOURCE_ROOT.joinpath(*p.split("/")[1:])
+    file.resolve().relative_to(SOURCE_ROOT.resolve())
+    return file.is_file()
+
+
+def collect_labels(path, master, explicit=None):
+    labels, historical = load_existing_dataset()
+    candidates = [read_json(path)] if path.is_file() else []
+    if explicit and explicit.is_file():
+        candidates.append(read_json(explicit))
+    candidates.append(master)
+    for dataset in candidates:
+        for p, v in dataset.get("labels", {}).items():
+            if portable_path(p) and v is not None:
+                labels[portable_path(p)] = v
+        for entry in dataset.get("files", []):
+            p = portable_path(entry.get("path"))
+            if p and entry.get("buggy_line") is not None:
+                labels[p] = entry["buggy_line"]
+        for g in dataset.get("bug_reports", dataset).get("designs", []):
+            for entry in g.get("mutants", []):
+                p = portable_path(entry.get("path"))
+                if p and entry.get("buggy_line") is not None:
+                    labels[p] = entry["buggy_line"]
+    return {k.casefold():v for k,v in labels.items()}
+
+
+def fingerprint(case, original, args):
+    return {"schema":3, "rtl":digest(case.rtl), "reference_rtl":digest(original.rtl),
+            "testbench":digest(case.tb), "seed":args.seed,
+            "simulation_timeout":args.simulation_timeout,
+            "compile_timeout":args.compile_timeout,
+            "comparison_timeout":args.comparison_timeout,
+            "assume_ns":case.design.casefold() in {d.casefold() for d in args.assume_ns}}
+
+
+def reference_compatible(group, reference, stimuli, allow_replace=False):
+    old = group.get("reference") or {}
+    if old.get("status") == "reference_design" and old.get("code"):
+        if old["code"].replace("\r\n", "\n") != reference["code"].replace("\r\n", "\n"):
+            if not allow_replace:
+                return False, "Reference RTL changed; refusing to mix historical and new data"
+    if "stimuli" in group:
+        new = compress_stimuli(stimuli)
+        if group["stimuli"] != new:
+            return False, "Shared stimulus history differs from existing enriched data"
+        end = group.get("stimulus_end_time_ns")
+        if end is not None and end != timestamp_value(max(stimuli)):
+            return False, "Shared stimulus duration differs from existing enriched data"
+    return True, None
 
 
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--root', type=Path, default=ROOT / 'RTLLM')
-    parser.add_argument('--json', type=Path, default=ROOT / 'RTLLM.json', help='Existing source dataset; updated only with --single-json.')
-    parser.add_argument('--report', type=Path, default=ROOT / 'RTLLM_bug_reports.json', help='Portable compact report output.')
-    parser.add_argument('--single-json', action='store_true', help='Update RTLLM.json directly; compact reports keep their top-level designs array.')
-    parser.add_argument('--labels-json', type=Path, default=ROOT / 'RTLLM_labels.json', help='Ground-truth path-to-buggy_line index or original full dataset JSON.')
-    parser.add_argument('--export-only', action='store_true', help='Export existing JSON/index records without RTL folders or Questa; legacy truncated details remain incomplete.')
-    parser.add_argument('--output', type=Path, default=ROOT / 'questa_results')
-    parser.add_argument('--category', nargs='+', choices=CATEGORIES, default=CATEGORIES)
-    parser.add_argument('--design')
-    parser.add_argument('--variant')
-    parser.add_argument('--seed', type=positive, default=1)
-    parser.add_argument('--simulation-timeout', type=positive, default=120)
-    parser.add_argument('--compile-timeout', type=positive, default=120)
-    parser.add_argument('--comparison-timeout', type=positive, default=120)
-    parser.add_argument('--checkpoint-every', type=positive, default=100)
-    parser.add_argument('--max-mismatch-details', type=positive, default=30, help='Maximum compressed mismatch events retained per variant (all samples/events are still counted).')
-    parser.add_argument('--recompare-only', action='store_true', help='Update reports from compatible saved results or legacy logs only; never launch Questa.')
-    parser.add_argument('--recover-legacy', action='store_true', help='Optionally recover old PowerShell logs for cases missing from JSON.')
-    parser.add_argument('--no-recover-legacy', action='store_true', help=argparse.SUPPRESS)
-    parser.add_argument('--force', action='store_true', help='Rerun all selected cases; ignore saved results and legacy logs.')
+    parser.add_argument("--root", type=Path, default=ROOT/"RTLLM")
+    parser.add_argument("--json", type=Path, help="Source dataset (default: RTLLM_enriched.json if present, else RTLLM.json)")
+    parser.add_argument("--report", type=Path, help="Output dataset; defaults to a separate updated file")
+    parser.add_argument("--single-json", action="store_true", help="Update --json itself with a backup")
+    parser.add_argument("--labels-json", type=Path)
+    parser.add_argument("--output", type=Path, default=ROOT/"questa_production_results")
+    parser.add_argument("--category", nargs="+", choices=CATEGORIES, default=CATEGORIES)
+    parser.add_argument("--design", help="Run only the exact design directory name")
+    parser.add_argument("--variant", help="Run only an exact MANTRA variant")
+    parser.add_argument("--status", nargs="+", help="Retry only these existing statuses (e.g. timeout watchdog_timeout)")
+    parser.add_argument("--include-new", action="store_true", help="Also discover mutants absent from the input dataset")
+    parser.add_argument("--force", action="store_true", help="Ignore resume state; with no --status also rerun valid mutants")
+    parser.add_argument("--limit", "--mutants", dest="limit", type=positive, help="Optional maximum mutants per design; default unlimited")
+    parser.add_argument("--seed", type=positive, default=1)
+    parser.add_argument("--simulation-timeout", type=positive, default=120)
+    parser.add_argument("--compile-timeout", type=positive, default=120)
+    parser.add_argument("--comparison-timeout", type=positive, default=120)
+    parser.add_argument("--checkpoint-every", type=positive, default=1)
+    parser.add_argument("--assume-ns", action="append", default=[], metavar="DESIGN")
+    parser.add_argument("--list-designs", action="store_true")
+    parser.add_argument("--dry-run", action="store_true", help="Preview selection without running or modifying files")
+    parser.add_argument("--restart", action="store_true", help="Discard resume state and initialize the separate report from --json")
     args = parser.parse_args()
-    args.no_recover_legacy = args.no_recover_legacy or not args.recover_legacy
-    if args.recompare_only and args.force:
-        parser.error('--recompare-only cannot be combined with --force')
     global SOURCE_ROOT
-    source, output, target = args.root.resolve(), args.output.resolve(), args.json.resolve()
-    SOURCE_ROOT = source
-    report_path = args.report.resolve()
-    index_path = output / 'run_index.json'
-    if len({target, report_path, index_path}) != 3:
-        parser.error('Dataset, report and internal index must be distinct files.')
-    with target.open(encoding='utf-8-sig') as file:
-        dataset = json.load(file)
-    if not isinstance(dataset, dict) or not isinstance(dataset.get('questa_runs', []), list):
-        parser.error('RTLLM.json must be an object with an optional questa_runs array.')
-    # A compact report IS the target dataset, not a nested report inside it.
-    direct_report = isinstance(dataset.get('designs'), list) and 'files' not in dataset
-    if direct_report:
-        args.single_json = True
-    labels = dataset_labels(dataset)
-    file_order = {portable_path(entry.get('path')): i for i, entry in enumerate(dataset.get('files', [])) if isinstance(entry, dict)}
-    merged = {}
-    primary_paths = set()
-    primary_rows = {}
-    path_keys = {}
-
-    def merge_rows(rows, primary=False):
-        for row in rows:
-            path = portable_path(row.get('variant_path'))
-            if not path:
-                raise ValueError('Saved run has no repository-relative RTL path.')
-            k = key(row)
-            old_key = path_keys.get(path)
-            if old_key is not None and old_key != k:
-                # Same RTL path is one case even when a legacy variant id differs.
-                k = old_key
-            if k in merged and portable_path(merged[k].get('variant_path')) != path:
-                raise ValueError(f'Different RTL paths share the same case ID: {k}')
-            if primary and path in primary_paths:
-                raise ValueError(f'Duplicate RTL path in the input report: {path}')
-            if k not in merged:
-                merged[k] = row
-                path_keys[path] = k
-            elif not primary:
-                # Only enrich matching saved results with local recovery metadata.
-                # Never overwrite the report with stale index / legacy results.
-                saved = merged[k]
-                def evidence(r):
-                    return (r.get('classification'), r.get('testbench_status'),
-                            None if r.get('variant') == 'original' else r.get('mismatch_count'), r.get('mismatches') or [],
-                            bool(r.get('mismatches_truncated')))
-                if evidence(saved) == evidence(row) and row.get('fingerprint'):
-                    metadata = {name: row[name] for name in (
-                        'fingerprint', 'trace_path', 'log_path', 'baseline_identity',
-                        'mismatch_detail_limit', 'simulation_timeout_seconds') if name in row}
-                    merged[k] = {**saved, **metadata}
-            if primary:
-                primary_paths.add(path)
-                primary_rows[path] = row
-            if row.get('buggy_line') is not None:
-                labels.setdefault(path, row['buggy_line'])
-
-    if direct_report:
-        merge_rows(import_report(dataset), primary=True)
-    elif isinstance(dataset.get('bug_reports'), dict):
-        merge_rows(import_report(dataset['bug_reports']), primary=True)
-    # The explicit label index is authoritative for entries not in the report.
-    label_path = args.labels_json.resolve()
-    if label_path.is_file():
-        with label_path.open(encoding='utf-8-sig') as handle:
-            label_data = json.load(handle)
-        if 'files' in label_data:
-            extra_labels = dataset_labels(label_data)
-        else:
-            extra_labels = {portable_path(p): value for p, value in label_data.get('labels', {}).items()}
-        if not extra_labels:
-            parser.error('Label JSON has no path-to-buggy_line labels.')
-        for path, value in extra_labels.items():
-            if path is not None and (path not in labels or labels[path] is None):
-                labels[path] = value
-    elif direct_report:
-        # A previous full dataset backup can also supply labels.
-        for candidate in (target.with_name(target.name + '.before_bug_reports.bak'), ROOT / 'RTLLM_original.json'):
-            if candidate.is_file():
-                with candidate.open(encoding='utf-8-sig') as handle:
-                    for path, value in dataset_labels(json.load(handle)).items():
-                        if path not in labels or labels[path] is None:
-                            labels[path] = value
-        say('Warning: label index not found. New cases without ground-truth labels will have buggy_line=null.')
-    # A direct compact report is authoritative. Do not silently import another
-    # public report or an obsolete legacy results array into it.
-    if not direct_report:
-        if report_path.is_file():
-            with report_path.open(encoding='utf-8-sig') as handle:
-                merge_rows(import_report(json.load(handle)))
-        merge_rows(dataset.get('questa_runs', []))
-    if index_path.is_file():
-        with index_path.open(encoding='utf-8-sig') as handle:
-            index = json.load(handle)
-        merge_rows(index['questa_runs'])
-    original_keys = set(merged)
-    backup = target.with_name(target.name + '.before_bug_reports.bak')
-    # Preserve the existing group order; within each group preserve the existing
-    # variant order, with newly discovered variants following in discovery order.
-    if direct_report:
-        file_order = {p: i for i, p in enumerate(primary_rows)}
-
-    def write_report():
-        report = build_report(merged.values(), args.max_mismatch_details, labels, file_order)
-        if args.single_json:
-            if not backup.exists():
-                shutil.copy2(target, backup)
-            if direct_report:
-                dataset['designs'] = report['designs']
-            else:
-                dataset['bug_reports'] = report
-                dataset.pop('questa_runs', None)
-            atomic_json(target, dataset)
-        else:
-            atomic_json(report_path, report)
-    if args.export_only:
-        write_report()
-        say(f'Exported {len(merged)} existing runs to {(target if args.single_json else report_path).name}.')
+    SOURCE_ROOT = args.root.resolve()
+    if not SOURCE_ROOT.is_dir():
+        parser.error(f"RTLLM folder not found: {SOURCE_ROOT}")
+    discovered = discover_designs()
+    if not discovered:
+        parser.error("No enhanced testbenches found; check --root")
+    if args.list_designs:
+        for tb in discovered:
+            say(source_path(tb))
         return
-    if not source.is_dir():
-        parser.error(f'RTLLM directory does not exist: {source}')
-    cases = discover(source, {c.casefold() for c in args.category}, args.design, args.variant)
-    case_by_path = {source_path(c.rtl): c for c in cases}
-    for k, row in list(merged.items()):
-        c = case_by_path.get(portable_path(row.get('variant_path')))
-        if c and k != c.id:
-            if c.id in merged and portable_path(merged[c.id].get('variant_path')) != source_path(c.rtl):
-                raise ValueError(f'Conflicting cached RTL paths for {c.id}')
-            merged[c.id] = {**row, 'category': c.category, 'design': c.design, 'variant': c.variant}
-            del merged[k]
-    for c in cases:
-        file_order.setdefault(source_path(c.rtl), len(file_order))
-    unknown_labels = [source_path(c.rtl) for c in cases if not c.original and not labels.get(source_path(c.rtl))]
-    if unknown_labels:
-        say(f'Ground-truth buggy_line unavailable for {len(unknown_labels)} selected mutants; null will be kept rather than guessed.')
-    signatures = {c.id: fingerprint(c, args) for c in cases}
-    needs_reference = {c.id[:2] for c in cases if not c.original and
-                       (args.force or not reusable_json(merged.get(c.id), c, signatures[c.id]))}
-    tools = {name: shutil.which(name) for name in ('vlib', 'vlog', 'vsim')}
-    if not args.recompare_only and not all(tools.values()):
-        parser.error('Questa vlib, vlog and vsim must be on PATH.')
-    output.mkdir(parents=True, exist_ok=True)
-    pending = 0
-    counters = Counter()
-    baseline = None
-    current_design = None
-    def checkpoint(force=False):
+    source = (args.json or (ROOT/"RTLLM_enriched.json" if (ROOT/"RTLLM_enriched.json").is_file() else ROOT/"RTLLM.json")).resolve()
+    if args.single_json and args.report:
+        parser.error("--single-json and --report are mutually exclusive")
+    if args.single_json and source.is_file() and not isinstance(read_json(source).get("designs"), list):
+        parser.error("--single-json requires an existing grouped dataset; use --report for a label-only source")
+    if args.single_json and args.restart:
+        parser.error("--restart is only for a separate report")
+    default_report = ROOT/("RTLLM_enriched_updated.json" if "enriched" in source.stem else "RTLLM_bug_reports.json")
+    target = (source if args.single_json else args.report or default_report).resolve()
+    if target == source and not args.single_json:
+        parser.error("Use --single-json explicitly to write the source dataset")
+    if not args.single_json and target.name in ("RTLLM.json", "RTLLM2.json", "RTLLM_enriched.json"):
+        parser.error("Use a separate report filename to avoid overwriting an input dataset")
+    state_path = target.with_name(target.stem + "_resume.json")
+    audit_path = target.with_name(target.stem + "_run_report.json")
+    if SOURCE_ROOT in target.parents or SOURCE_ROOT in args.output.resolve().parents:
+        parser.error("Output paths must be outside the RTL tree")
+    if args.json and not source.is_file():
+        parser.error(f"Specified source dataset does not exist: {source}")
+    initial_digest = digest(source)
+    state = {"source_sha256":initial_digest, "records":{}}
+    if target.exists() and not args.restart:
+        if state_path.exists():
+            state = read_json(state_path)
+            if not args.single_json and state.get("source_sha256") != initial_digest:
+                parser.error("Source JSON changed since last run. Choose a new --report or use --restart.")
+            master = load_master(target)
+        elif target == source:
+            master = load_master(source)
+        else:
+            parser.error("Report already exists without resume state. Use another --report or --restart.")
+    else:
+        master = load_master(source)
+    existing_groups = {}
+    for g in master["designs"]:
+        p = path_key(g["reference"]["path"])
+        if p in existing_groups:
+            raise ValueError(f"Duplicate reference path: {p}")
+        existing_groups[p] = g
+        seen = set()
+        for m in g.get("mutants", []):
+            k = path_key(m["path"])
+            if k in seen: raise ValueError(f"Duplicate mutant path: {k}")
+            seen.add(k)
+    labels = collect_labels(source, master, args.labels_json)
+    has_saved = bool(existing_groups)
+    state.setdefault("discover_new", not has_saved)
+    if has_saved and not any(on_disk(g["reference"]["path"]) for g in existing_groups.values()):
+        parser.error("No saved references found in this RTLLM tree; refusing to remove all designs")
+    selected_tbs = [tb for tb in discovered if tb.relative_to(SOURCE_ROOT).parts[0] in args.category and
+                    (not args.design or tb.parent.name.casefold() == args.design.casefold())]
+    if not selected_tbs:
+        parser.error("No matching design")
+    if len({tb.parent.name.casefold() for tb in selected_tbs}) != len(selected_tbs):
+        parser.error("Ambiguous duplicate design names")
+    actions, plans = [], []
+    for tb in selected_tbs:
+        original, mutants = discover_cases(tb.parent.name)
+        if not original.rtl.is_file():
+            say(f"SKIP {original.design}: original RTL is missing")
+            continue
+        rp = path_key(source_path(original.rtl))
+        group = existing_groups.get(rp)
+        stored = {path_key(m["path"]):m for m in (group or {}).get("mutants", [])}
+        selected = []
+        for case in mutants:
+            k = path_key(source_path(case.rtl))
+            old = stored.get(k)
+            if args.variant and args.variant.casefold() not in (case.variant.casefold(), case.rtl.stem.casefold()):
+                continue
+            if args.status:
+                if old is None or old.get("status") not in args.status: continue
+            elif old is None:
+                if not state["discover_new"] and not args.include_new and not args.variant: continue
+            elif not args.force and old.get("status") not in RETRY_STATUSES:
+                continue
+            signature = fingerprint(case, original, args)
+            record = state["records"].get(k, {})
+            if (not args.force and record.get("signature")==signature and
+                record.get("entry_sha256")==object_hash(old)):
+                continue
+            selected.append((case,k,signature))
+            if args.limit and len(selected)>=args.limit: break
+        if selected: plans.append((original,rp,group,selected))
+    total=sum(len(x[3]) for x in plans)
+    say(f"Selected {total} mutants in {len(plans)} designs; completed observations are preserved by default.")
+    for original, rp, group, selected in plans:
+        say(f"  {original.design}: {len(selected)} mutants")
+    if args.dry_run: return
+    if not total:
+        say("Nothing to run. Use --force to repeat attempted cases or --include-new to discover new mutants.")
+        if not target.exists() and not args.single_json:
+            atomic_json(target, master)
+            atomic_json(state_path,state)
+        return
+    tools = {n:shutil.which(n) for n in ("vlib","vlog","vsim")}
+    if not all(tools.values()): parser.error("Questa vlib/vlog/vsim must be on PATH")
+    if args.single_json and source.exists():
+        backup = source.with_name(source.name+".before_production.bak")
+        if not backup.exists(): shutil.copy2(source, backup)
+    args.output = args.output.resolve()
+    args.output.mkdir(parents=True, exist_ok=True)
+    # Filter absent files only after verifying this is the correct source tree.
+    removed=0
+    for g in list(master["designs"]):
+        if not on_disk(g["reference"]["path"]):
+            master["designs"].remove(g)
+            removed+=len(g.get("mutants",[]))
+            continue
+        before=len(g["mutants"])
+        g["mutants"]=[m for m in g["mutants"] if on_disk(m["path"]) and m.get("status") not in EXCLUDED]
+        removed+=before-len(g["mutants"])
+    pending=0
+    counters=Counter()
+    assume={d.casefold() for d in args.assume_ns}
+    def checkpoint():
         nonlocal pending
-        if pending or force:
-            atomic_json(index_path, {'questa_runs': list(merged.values())})
-            write_report()
-            say(f'CHECKPOINT: {pending} updated results; {len(merged)} total entries in {(target if args.single_json else report_path).name}')
-            pending = 0
-    say(f'Discovered {len(cases)} simulations (originals + MANTRA variants). Checkpoint every {args.checkpoint_every}.')
+        atomic_json(target, master)
+        atomic_json(state_path, state)
+        atomic_json(audit_path, {"selected_mutants":total,"removed_missing_or_excluded":removed,
+                                 "counts":dict(counters),"actions":actions})
+        pending=0
     try:
-        for index, case in enumerate(cases, 1):
-            if current_design != case.id[:2]:
-                baseline = None
-                current_design = case.id[:2]
-            say(f'[{index}/{len(cases)}] {case.category}/{case.design}/{case.variant}')
-            _, _, sidecar = paths_for(case, output)
-            try:
-                signature = signatures[case.id]
-                cached = merged.get(case.id)
-                need_trace = False
-                # A previously recorded mutant needs no CSV or log to be skipped.
-                # A valid reference is re-created only when new mutants need it.
-                if not args.force and not args.recompare_only and reusable_json(cached, case, signature):
-                    need_trace = (case.original and case.id[:2] in needs_reference
-                                  and cached.get('classification') == 'reference_design'
-                                  and not reference_trace(cached, args))
-                    if not need_trace:
-                        if case.original:
-                            baseline = cached
-                        counters['saved_json'] += 1
-                        say(f"    saved JSON: {cached['classification']} (not simulated again)")
-                        continue
-                    say('    Saved reference has no usable trace; regenerating reference for unfinished mutants ...')
-                row = None if args.force or need_trace else load_sidecar(sidecar, case, signature, baseline, merged.get(case.id))
-                if row is not None:
-                    origin = 'saved'
-                    if (row.get('comparison_format') != COMPARISON_FORMAT
-                            or row.get('variant_path') != source_path(case.rtl)
-                            or (not case.original and comparable_baseline(row.get('baseline_identity')) != comparable_baseline(baseline_identity(baseline)))
-                            or row.get('mismatch_detail_limit') != args.max_mismatch_details
-                            or row.get('fingerprint', {}).get('comparison_timeout_seconds') != args.comparison_timeout):
-                        # Existing raw CSV files are authoritative, including samples omitted
-                        # by the old detail limit. No simulator is launched for this migration.
-                        origin = 'recompared'
-                        say('    Rebuilding compressed report from saved trace ...')
-                        _, default_trace, _ = paths_for(case, output)
-                        execution = (row['simulation_status'], row['testbench_status'],
-                                     row.get('error_message') if row['simulation_status'] != 'completed' else None,
-                                     absolute(row['log_path']),
-                                     absolute(row['trace_path']) if row.get('trace_path') else default_trace)
-                        updated = make_result(case, execution, baseline, args, origin, signature)
-                        if (updated['comparison_status'] == 'incompatible_traces' and row.get('comparison_status') == 'compared'
-                                and comparable_baseline(row.get('baseline_identity')) == comparable_baseline(baseline_identity(baseline))):
-                            # Preserve the old evidence if recomparison fails.
-                            say('    Warning: recomparison failed; retaining previous report: ' + str(updated.get('trace_error')))
-                            origin = 'recompare_failed'
-                        else:
-                            row = {**row, **updated, 'baseline_identity': baseline_identity(baseline)}
-                            atomic_json(sidecar, row)
-                else:
-                    execution = None if args.force else recover_legacy(case, output, args)
-                    if execution is not None:
-                        origin = 'recovered'
-                    else:
-                        if args.recompare_only:
-                            counters['skipped_no_compatible_cache'] += 1
-                            say('    Skipped: no compatible saved result (Questa not started).')
-                            continue
-                        origin = 'simulated'
-                        execution = simulate(case, source, output, tools, args)
-                    say('    Comparing / validating trace ...')
-                    row = make_result(case, execution, baseline, args, origin, signature)
-                    row['baseline_identity'] = baseline_identity(baseline)
-                    atomic_json(sidecar, row)
-            except Exception as exc:
-                # Unexpected per-case filesystem or runner failures must not stop the dataset.
-                # Do not label these as a confirmed RTL defect.
-                origin = 'runner_error'
-                say(f'    Runner error: {type(exc).__name__}: {exc}')
-                row = {'category': case.category, 'design': case.design, 'variant': case.variant,
-                       'variant_path': source_path(case.rtl), 'simulation_status': 'runner_error',
-                       'simulation_timeout_seconds': args.simulation_timeout,
-                       'testbench_status': 'not_run', 'observable_mismatch': None,
-                       'mismatch_count': None, 'mismatches': [], 'mismatches_truncated': False,
-                       'mismatch_events': [], 'mismatch_events_truncated': False,
-                       'mismatch_event_count': None, 'affected_outputs': None,
-                       'comparison_format': COMPARISON_FORMAT, 'mismatch_detail_limit': args.max_mismatch_details,
-                       'classification': 'runner_error', 'error_type': 'runner_error',
-                       'error_message': f'{type(exc).__name__}: {exc}', 'comparison_status': 'not_run',
-                       'trace_status': 'unknown', 'trace_error': None,
-                       'reference_testbench_status': baseline.get('testbench_status') if baseline else None,
-                       'reference_trace_path': baseline.get('trace_path') if baseline else None,
-                       'trace_path': None, 'log_path': None, 'result_source': origin}
-                # Runner errors have no reusable sidecar and will be retried next launch.
-            if case.original:
-                baseline = row
-            # Saved records are also merged if the previous run stopped before its checkpoint.
-            if merged.get(case.id) != row:
-                merged[case.id] = row
-                pending += 1
-            counters[origin] += 1
-            counters[row['classification']] += 1
-            say(f"    {origin}: {row['classification']} | mismatches={row['mismatch_count']} | events={row.get('mismatch_event_count')}")
-            if pending >= args.checkpoint_every:
+        for original,rp,group,selected in plans:
+            if not re.search(r"`timescale\s*1\s*ns\s*/", remove_comments(read_text(original.tb)), re.I) and original.design.casefold() not in assume:
+                actions.append({"design":original.design,"status":"time_unit_unverified"})
+                say(f"SKIP {original.design}: verify timescale; use --assume-ns {original.design} only if confirmed")
+                continue
+            # Unique batch directory prevents replacement of recovered historical CSVs.
+            batch = args.output/original.category/original.design/f"batch_{time.time_ns()}"
+            say(f"REFERENCE {original.design}")
+            execution=simulate(original,batch,tools,args)
+            reference, ref_outputs, ref_stimuli=build_reference(original,execution,args)
+            if reference["status"]!="reference_design":
+                actions.append({"design":original.design,"status":"reference_failed","reference":reference,
+                                "log":str(execution["log"])})
+                say(f"SKIP {original.design}: {reference['status']}; historical entries retained")
                 checkpoint()
+                continue
+            if not set(ref_outputs) <= set(ref_stimuli):
+                actions.append({"design":original.design,"status":"reference_stimuli_incomplete"})
+                checkpoint()
+                continue
+            if group is not None:
+                compatible,why=reference_compatible(group,reference,ref_stimuli)
+                if not compatible:
+                    actions.append({"design":original.design,"status":"incompatible_reference","reason":why})
+                    say(f"SKIP {original.design}: {why}")
+                    checkpoint()
+                    continue
+            else:
+                group={"reference":reference,"mutants":[]}
+                master["designs"].append(group)
+            group["reference"]=reference
+            # Keep existing shared stimulus fields, if any. New entries carry
+            # input values in mismatch_events; complete input CSVs stay on disk.
+            current={path_key(m["path"]):m for m in group["mutants"]}
+            for case,k,sig in selected:
+                counters["attempted"]+=1
+                say(f"[{counters['attempted']}/{total}] {case.design}/{case.variant}")
+                execution=simulate(case,batch,tools,args)
+                # Maintain original path spelling for label lookup.
+                label_map={source_path(case.rtl):labels.get(k)}
+                entry=build_mutant(case,execution,reference,ref_outputs,ref_stimuli,label_map,args)
+                status=entry["status"]
+                old=current.get(k)
+                if old and old.get("status")=="observable_mutation" and status!="observable_mutation":
+                    # A failed retry cannot erase confirmed historical mismatch evidence.
+                    applied=old
+                elif status in EXCLUDED:
+                    current.pop(k,None)
+                    applied=None
+                else:
+                    current[k]=entry
+                    applied=entry
+                group["mutants"]=list(current.values())
+                state["records"][k]={"signature":sig,"entry_sha256":object_hash(applied),
+                                     "new_status":status}
+                actions.append({"path":entry["path"],"old_status":old.get("status") if old else None,
+                                "new_status":status,"retained":applied is not None,
+                                "mismatch_count":entry.get("mismatch_count"),"log":str(execution["log"]),
+                                "error_message":entry.get("error_message")})
+                counters[status]+=1
+                say(f"    {status} | mismatches={entry.get('mismatch_count')}")
+                pending+=1
+                if pending>=args.checkpoint_every: checkpoint()
+            checkpoint()
     except KeyboardInterrupt:
-        say('Interrupted. Saving completed results; incomplete case will be retried.')
+        say("Interrupted: saving completed results.")
     finally:
-        checkpoint(force=True)
-    say('Summary: ' + json.dumps(dict(counters)))
-    say(f'Report: {(target if args.single_json else report_path).name} | Existing entries before run: {len(original_keys)} | Source JSON: {"updated (existing layout preserved)" if args.single_json else "unchanged"}')
+        checkpoint()
+    say("Summary: "+json.dumps(dict(counters)))
+    say(f"Dataset: {target}\nResume: {state_path}\nAudit: {audit_path}")
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()

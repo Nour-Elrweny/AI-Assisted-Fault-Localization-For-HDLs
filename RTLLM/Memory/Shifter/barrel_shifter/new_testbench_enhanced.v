@@ -1,3 +1,4 @@
+`timescale 1ns / 1ps
 module barrel_shifter_tb;
 
 // === Global Sync Signal ===
